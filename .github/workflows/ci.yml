@@ -129,7 +129,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@1.99.1
+      - uses: dtolnay/rust-toolchain@1.120.0
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
@@ -195,7 +195,7 @@ jobs:
           cache: "pnpm"
           cache-dependency-path: js/pnpm-lock.yaml
       - run: pnpm -C js install --frozen-lockfile
-      - uses: dtolnay/rust-toolchain@1.99.1
+      - uses: dtolnay/rust-toolchain@1.120.0
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: rust
