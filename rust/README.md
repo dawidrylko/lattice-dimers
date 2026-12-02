@@ -10,7 +10,7 @@ The Rust implementations of the solvers, the first of the three languages of [`s
 
 ## Quick start
 
-Rust 1.99 ([`Cargo.toml`](Cargo.toml)). CI pins the same release in [`ci.yml`](../.github/workflows/ci.yml), and the pin moves by hand together with `rust-version`: Dependabot skips `dtolnay/rust-toolchain`, whose tags name Rust releases that may not be out yet. The commands run in this directory, and the solver prints 3263262629905, the domicule tilings of the 8 × 8 rectangle:
+Rust 1.99 ([`Cargo.toml`](Cargo.toml)). CI and the benchmark image pin a 1.99 patch release, in [`ci.yml`](../.github/workflows/ci.yml) and [`benchmarks/Dockerfile`](../benchmarks/Dockerfile), and the pins move by hand together with `rust-version`: Dependabot skips `dtolnay/rust-toolchain`, whose tags name Rust releases that may not be out yet. The commands run in this directory, and the solver prints 3263262629905, the domicule tilings of the 8 × 8 rectangle:
 
 ```sh
 git clone https://github.com/dawidrylko/lattice-dimers.git
