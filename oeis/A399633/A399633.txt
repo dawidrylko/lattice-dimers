@@ -1,9 +1,9 @@
-%I A399633 #126 Nov 25 2026 14:15:03
+%I A399633 #128 Dec 01 2026 22:07:02
 %S A399633 1,12,1920,10045824,1635885514752,8215891991390871552,1272474085699328787087360000,6077620026393211843170739995972993024,895175319572867600647189566491699922102072115200,4066048891345305408120794028659207710083821084839402323050496
 %N A399633 Number of perfect matchings in the 2n X 2n toroidal grid graph C_2n X C_2n with the diagonal edges from (i,j) to (i+1 mod 2n, j+1 mod 2n) added, i.e., on a 2n X 2n torus of the triangular lattice.
 %C A399633 For n >= 2 the graph is simple. For n = 1 every two adjacent vertices are joined by two edges, and each of them counts as a separate domino, as in A401670 and A402693.
 %C A399633 Equivalently, the number of tilings of the 2n X 2n torus by dominoes and by diagonal pieces that join two cells sharing a corner, where all diagonal pieces run in the same direction. Compare A402693, the same board with one seam only.
-%H A399633 Dawid Ryłko, <a href="/A399633/b399633_1.txt">Table of n, a(n) for n = 0..36</a>
+%H A399633 Dawid Ryłko, <a href="/A399633/b399633.txt">Table of n, a(n) for n = 0..36</a>
 %H A399633 Dawid Ryłko, <a href="https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/tori.html">Triangular lattice: tilings of tori</a>.
 %H A399633 Eric Weisstein's World of Mathematics, <a href="https://mathworld.wolfram.com/PerfectMatching.html">Perfect Matching</a>.
 %F A399633 Limit_{n->oo} log(a(n))/(4*n^2) = log(A247548)/2.

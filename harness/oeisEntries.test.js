@@ -18,7 +18,7 @@ const note = body => ['# Note', '', '## Verification', '', 'Checked.', '', '## T
 
 test('a notebook with every entry on its own line passes, and a draft needs no reference', () => {
   assert.deepEqual(
-    checkNotebook('note.md', note(['- [OEIS A000129](https://oeis.org/A000129): circumference 2.', '- [OEIS A004253](https://oeis.org/A004253): circumference 3.', '- [OEIS A402693](https://oeis.org/draft/A402693): the square boards, a draft.'])),
+    checkNotebook('note.md', note(['- [OEIS A000129](https://oeis.org/A000129): circumference 2.', '- [OEIS A004253](https://oeis.org/A004253): circumference 3.', '- [OEIS A999999](https://oeis.org/draft/A999999): the square boards, a draft.'])),
     [],
   );
 });
