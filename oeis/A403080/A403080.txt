@@ -1,4 +1,4 @@
-%I A403080 #4 Dec 02 2026 08:33:22
+%I A403080 #6 Dec 02 2026 09:09:06
 %S A403080 1,2,36,16,4,6728,15104,18184,11744,4056,704,48,12988816,76131200,227562976,408660224,472229008,365472640,193616848,70712384,17684400,2961920,317792,19968,576
 %N A403080 Triangle read by rows: T(n,k) is the number of perfect matchings in the 2n X 2n grid graph with the diagonal edges from (i,j) to (i+1,j+1) added that use exactly 2k diagonal edges, 0 <= k <= n*(n-1).
 %C A403080 The graph is a 2n X 2n rhombus of the triangular lattice (see A401988). In a checkerboard coloring a grid edge joins a black and a white cell, while a diagonal edge joins two cells of one color. The board has as many black cells as white ones, so a perfect matching uses as many diagonal edges on black cells as on white cells, and their number is even.

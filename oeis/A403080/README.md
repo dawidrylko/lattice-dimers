@@ -8,7 +8,7 @@
 
 ## Status
 
-Proposed 2 December 2026, revision #4 of the draft.
+Proposed 2 December 2026, revision #6 of the draft.
 
 ## Files
 
