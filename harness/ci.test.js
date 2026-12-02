@@ -350,3 +350,14 @@ test('CI runs every job on master after a merge and cancels only superseded pull
   assert.match(workflow, /^on:\n(?: {2}.*\n)*? {2}push:\n {4}branches: \[master\]$/m);
   assert.match(workflow, /^concurrency:\n {2}group: ci-\$\{\{ github\.ref \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m);
 });
+
+test('CI pins the Rust of rust/Cargo.toml, and Dependabot leaves the pin alone, since the tags of dtolnay/rust-toolchain name Rust releases, some not out yet', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/ci.yml'), 'utf-8');
+  const pins = [...workflow.matchAll(/uses: dtolnay\/rust-toolchain@(\S+)/g)].map(match => match[1]);
+  const rustVersion = /^rust-version = "(\d+\.\d+)"$/m.exec(fs.readFileSync(path.join(ROOT, 'rust/Cargo.toml'), 'utf-8'))[1];
+  assert.ok(pins.length > 0);
+  for (const pin of pins) assert.match(pin, new RegExp(`^${rustVersion.replace('.', '\\.')}\\.\\d+$`));
+  const dependabot = fs.readFileSync(path.join(ROOT, '.github/dependabot.yml'), 'utf-8');
+  const actions = /- package-ecosystem: "github-actions"\n([\s\S]*?)(?=\n  - package-ecosystem|$)/.exec(dependabot)[1];
+  assert.match(actions, /\n {4}ignore:\n {6}- dependency-name: "dtolnay\/rust-toolchain"/);
+});
