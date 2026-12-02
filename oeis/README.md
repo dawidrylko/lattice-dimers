@@ -18,6 +18,18 @@ Entries of the [OEIS](https://oeis.org/) this repository has contributed to. Eac
 | [OEIS A402693](https://oeis.org/A402693) | [tilings of the 2n × 2n cylinder on the triangular lattice](A402693/) | [A402693.txt](A402693/A402693.txt) | [b402693.txt](A402693/b402693.txt) | [A402693.gp](A402693/A402693.gp) |
 | [OEIS A403080](https://oeis.org/draft/A403080) | [tilings of the 2n × 2n board on the triangular lattice by the number of diagonal pieces](A403080/) | [A403080.txt](A403080/A403080.txt) | [b403080.txt](A403080/b403080.txt) | [A403080.gp](A403080/A403080.gp) |
 
+## Conjectures
+
+Lines of these entries that say "Conjecture" or "conjectured", with the route that would turn each into a proved line. The OEIS takes a proof in a comment or a link to one, so a proof needs no Lean. Lean suits a finite combinatorial statement whose hand proof is easy to get wrong, and an asymptotic statement goes into a written proof. The line on the OEIS changes only after the proof is merged here and a reviewer in a fresh context has tried to refute it.
+
+| entry | line | route | state on 2 December 2026 |
+| --- | --- | --- | --- |
+| [A401673](A401673/) | $T(n, n^2) = 1$ and $T(n, n^2 - 1) = n^2 (n + 1)$ | Lean, [`A401673.lean`](../research/king-entropy/formal/A401673.lean) (#186) | proved; the edit of the entry is prepared in its [README](A401673/README.md), not submitted |
+| [A399633](A399633/) | $a(n) \sim 2 \cdot \mathrm{A247548}^{2n^2}$ | written proof in two steps: first the signs of the four Pfaffians, so that $a(n) = (\lvert\mathrm{Pf}_{00}\rvert + \lvert\mathrm{Pf}_{01}\rvert + \lvert\mathrm{Pf}_{10}\rvert + \lvert\mathrm{Pf}_{11}\rvert)/2$, observed for $n \le 40$ and not proved (see its [README](A399633/README.md)); then the size of each, since the triangular dimer model is not critical and the logarithm of each Pfaffian is a Riemann sum of an analytic periodic function, which converges exponentially fast | not written |
+| [A403080](A403080/) | $T(n, n(n-1)) = n!^2$ for even $n$, $(n-1)!\,(n+1)!$ for odd $n$ | written proof of the maximum: at the maximum each line $j - i = d$ with $d$ odd keeps exactly one cell for a grid edge, and what is still to prove is the count of these cells together with the matchings of the lines with $d$ even around them | not written; the draft is proposed, and saving an edit on a proposed draft sends it back to editing, so the proof waits for approval |
+| [A401670](A401670/) | $a(n) \sim 2 \exp(4 s n^2)$ | open: the Pfaffian of the king's graph gives a signed count, with the [crossing sign](../docs/glossary.md), not the number of tilings, and no Pfaffian formula for the number is known | stays a conjecture |
+| [A239273](A239273/) | $a(n) \sim c\, d^{n^2} / f^n$ | open: $f = e^{8\sigma}$, where $\sigma$ is the free energy of a free edge of the king's graph, and no closed form of $\sigma$ is known | stays a conjecture |
+
 ## Files
 
 The entry texts `A*.txt` are in the OEIS internal format. Published lines come from `https://oeis.org/search?q=id:<A-number>&fmt=text`, without the keywords `new` and `changed` that the OEIS sets for a while on its own; a proposed draft exists only as the HTML of its draft page, and its text is reconstructed from that page. A new entry is given in full, with the data on one `%S` line; an existing entry holds only the lines this repository contributed.
