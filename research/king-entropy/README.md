@@ -8,7 +8,7 @@ Scripts, data, outputs, proofs and papers behind the estimate and the rigorous b
 - Lean proofs of part of the lower bound, for width 6: [`formal/`](formal/README.md).
 - Release on Zenodo: [`release/ZENODO.md`](release/ZENODO.md).
 
-The power iteration `src/power.py` and its files `data/power/power_*.json`, `logs/log_power_*.txt` and `logs/time_power_*.txt` were named `src/lean.py`, `data/lean/lean_*.json` and `logs/*_lean_*.txt` until November 2026, so the paper and the `cmd` field and `# cmd` line of the runs made before then still give the old names.
+The power iteration `src/power.py` and its files `data/power/power_*.json`, `logs/log_power_*.txt` and `logs/time_power_*.txt` were named `src/lean.py`, `data/lean/lean_*.json` and `logs/*_lean_*.txt` until November 2026, so the published PDF of the paper and the `cmd` field and `# cmd` line of the runs made before then still give the old names.
 
 All commands below run from this directory with Python 3.13, and paths in the notes and in `paper/NUMBERS.md` are relative to it. The license of each part is in the [root README](../../README.md#license).
 

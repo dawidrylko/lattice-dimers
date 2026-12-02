@@ -29,7 +29,7 @@ not suffice; neither observation shows that the symmetry is necessary.
 ## 0. What is really needed: (L∞), much weaker than (L)
 
 The conditional bound uses only convexity of a_{2q} = log λ_{2q} (free strip of width 2q) for
-2q ≥ 22 (`proofs/lower-bound.md` §6). Call this **(L∞)**. (L) for all m implies (L∞) by m → ∞, not
+2q ≥ 22 (`proofs/lower-bound.md` §6). Call this **(L∞)**; the paper states (L∞) for all q (Conjecture 8.1), of which this is the tail. (L) for all m implies (L∞) by m → ∞, not
 conversely. (L∞) checked on the strip eigenvalues (`src/surface.py` → `data/surface.json`, f(k) column;
 longdouble for k = 14...24, float64 with Collatz-Wielandt bracket for k = 25, 26): the second
 differences Δ²a at 2q = 10, 12, ..., 24 are 4.7e-5, 4.0e-6, 5.5e-7, 5.6e-8, 7.0e-9, 7.6e-10,

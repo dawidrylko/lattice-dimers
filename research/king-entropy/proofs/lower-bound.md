@@ -59,7 +59,7 @@ Audited as well, because it is the conditional bound stated in `notes/calkin-wil
   convex in q. Convex with a_{2q}/(2q) → s ⇒ increments b_q = a_{2q+2} − a_{2q} increase to 2s,
   so b_q ≤ 2s: s ≥ (a_{2q+2} − a_{2q})/2 for every q. **Correct.**
 - Only convexity of a_{2q} for 2q ≥ 22 is used. So the hypothesis actually needed is the much
-  weaker **(L∞): q ↦ log λ_{2q} is convex for 2q ≥ 22**: a statement about leading eigenvalues
+  weaker **(L∞) for 2q ≥ 22: q ↦ log λ_{2q} is convex for 2q ≥ 22**, the tail of the (L∞) that the paper states for all q (Conjecture 8.1): a statement about leading eigenvalues
   of free strips, not about all finite boards. (L) for all m is sufficient, not necessary.
 - Numerics: s ≥ (log λ₂₄^{low} − log λ₂₂^{up})/2 with log λ₂₄^{low} = 24 · (certified per-site
   lower bound stored as a float in `data/bounds.json`) − 10⁻¹⁴ (covers the float storage,

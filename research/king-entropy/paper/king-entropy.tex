@@ -60,7 +60,8 @@ for the matchings across a cut that depends on the runs of crossing cells, prove
 $0.545343749727 \le s \le 0.582767477484$. We also estimate the surface free energy of a free edge,
 $\sigma = 0.242017935766251 \pm 9\cdot 10^{-15}$, the corner free energy, which gives the asymptotics of
 A239273, and the decay length $\xi = 1.236091 \pm 10^{-6}$ of the splitting between the two parity
-sectors, the inverse of a gap of the cylinder transfer with a $\Z_2$ flux. Two sign properties of the strip growth rates, convexity in the even width and a
+sectors, which the data identify with the inverse of a gap of the cylinder transfer with a $\Z_2$
+flux; neither that limit nor the identification is proved. Two sign properties of the strip growth rates, convexity in the even width and a
 one-sided bound on the odd increments, hold numerically and would give
 $0.565511911035 \le s \le 0.565511911049$.
 \end{abstract}
@@ -152,10 +153,10 @@ estimate and the certificates from the same code.
   the corner free energy is $\kappa = 0.36319625605 \pm 3\cdot10^{-10}$, which gives the
   asymptotics of A239273 (\S\ref{sec:surface}).
 \item On even cylinders the two parity sectors split by $\Delta_w \approx e^{-w/\xi}$ with
-  $\xi = 1.236091 \pm 10^{-6}$, the inverse of a gap of the cylinder transfer with a $\Z_2$ flux, and all finite-size corrections we see are exponentially small
+  $\xi = 1.236091 \pm 10^{-6}$, a numerical estimate of the inverse of a gap of the cylinder transfer with a $\Z_2$ flux, and all finite-size corrections we see are exponentially small
   (\S\ref{sec:z2}), in contrast with the critical square lattice.
 \item Convexity of $q \mapsto \log\lambda_{2q}$ (L$_\infty$) and a bound on the odd increments (O)
-  of the strip growth rates hold wherever we can compute and would give
+  of the strip growth rates hold wherever we can compute, (O) in a comparison with the estimate of $s$, and would give
   $0.565511911035 \le s \le 0.565511911049$ (\S\ref{sec:conj}). The stronger log-convexity of the
   finite counts is not structural; a companion note \cite{rylko2026lnote} treats it.
 \end{enumerate}
@@ -736,8 +737,9 @@ For the free strip of width $k$, $\log Z(K, k) = K a_k + O(1)$, and
 where $\sigma$ is the free energy per unit length of a free edge. Even $k$ approach the limit from
 above, odd $k$ from below, and every even value lies above every odd one (Table~\ref{tab:surface};
 $a_k$ from extended-precision power iteration for $k = 14, \dots, 24$ and float64 with a
-Collatz--Wielandt bracket for $k = 25, 26$, valid by Lemmas~\ref{lem:cwlow} and~\ref{lem:cwup},
-the latter at $z = 0$).
+Collatz--Wielandt bracket for $k = 25, 26$, the bracket of Lemmas~\ref{lem:cwlow} and~\ref{lem:cwup},
+the latter at $z = 0$, evaluated in floating point without a rounding analysis, so it is not a
+certificate).
 
 \begin{table}[ht]
 \caption{$g(k) = \log\lambda_k - sk$ for free strips.}\label{tab:surface}
@@ -1054,7 +1056,7 @@ script & output \\
 \texttt{src/tm2.py king cyl 3 13}, \texttt{\dots\ 14 19} & \file{data/sec/sec\_king\_cyl\_*.json} \\
 \texttt{src/cylw.py king cyl \textit{w} \textit{p}}, $w = 20, \dots, 25$ & \file{data/eig/eig\_king\_cyl\_w*\_p*.json} \\
 \texttt{src/estimate.py} & \file{out/out\_estimate.txt}, \file{data/z2.json} \\
-\texttt{src/lean.py king cyl \textit{w} \textit{p} longdouble} & \file{data/lean/lean\_*.json} \\
+\texttt{src/power.py king cyl \textit{w} \textit{p} longdouble} & \file{data/power/power\_*.json} \\
 \texttt{src/errbar.py} & \file{out/out\_errbar.txt}, \file{data/errbar.json} \\
 \texttt{src/bounds.py 24} & \file{out/out\_bounds.txt}, \file{data/bounds.json} \\
 \texttt{src/runweight.py 3state \textit{w}\dots} & \file{out/out\_runweight\_3state.txt} \\
@@ -1084,7 +1086,7 @@ of \S\ref{sec:z2} and \S\ref{sec:conj} (\file{log-convexity/levels.py}, $2.7$\,G
 weights that this paper does not use) and the
 corner transfer matrix check of \S\ref{sec:value} (\file{src/ctmrg.py}, $0.6$\,GiB, $5$ min), both
 float64 only, ran later on an arm64 machine. The extended-precision
-runs use the 64-bit mantissa of the x87 \texttt{long double}, which \file{src/lean.py} asserts. The
+runs use the 64-bit mantissa of the x87 \texttt{long double}, which \file{src/power.py} asserts. The
 algorithms are those of \S\ref{sec:model}; the implementation applies each cell step to reshaped
 views of the state vector, without forming the transfer matrix. The widest
 runs dominate the cost: the cylinder $w = 25$ ($8.4$\,GiB, $22.5$ min), the certified bounds at
