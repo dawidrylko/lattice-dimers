@@ -234,5 +234,5 @@ The two solvers agree with each other in Rust, Python and JavaScript, with A0040
 - [OEIS A401988](https://oeis.org/A401988): its row sums, $P(1)$.
 
 ## References
-1. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entries [OEIS A004003](https://oeis.org/A004003), [OEIS A401988](https://oeis.org/A401988) and [OEIS A403080](https://oeis.org/draft/A403080). [oeis.org](https://oeis.org)
+1. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entries [OEIS A004003](https://oeis.org/A004003) and [OEIS A401988](https://oeis.org/A401988). [oeis.org](https://oeis.org)
 2. P. Fendley, R. Moessner and S. L. Sondhi. Classical dimers on the triangular lattice. *Physical Review B* 66(21):214513, 2002. [doi:10.1103/PhysRevB.66.214513](https://doi.org/10.1103/PhysRevB.66.214513)
