@@ -55,7 +55,7 @@ The gallery numbers the tilings of the tori up to $10 \times 10$ with the cell-b
 
 ## The counts
 
-For $n = 1$ the torus has multiple edges, because on a $2 \times 2$ torus a cell meets its right and its left neighbour in the same cell, and each edge counts as a separate piece. Boards up to $8 \times 8$ go through all three solvers, $10 \times 10$ and $12 \times 12$ through the modular and the Pfaffian one, and $14 \times 14$ to $20 \times 20$ through the Pfaffian one alone. Every count is compared with the one `spec/cases/` stores: the modular solver counted the stored tori up to $16 \times 16$, and the tori $18 \times 18$ and $20 \times 20$ have no count here but the Pfaffian one, which The OEIS entries compares with the b-file of the draft A399633. The last column of the table names, row by row, what the Pfaffian count was compared with. The chart draws the entropy per cell, $\ln a / (2n)^2$, against the side of the torus, with the dashed line at the entropy per site $s$ of the triangular lattice [1], read from `research/king-entropy/out/out_validate.txt`. The ratio falls towards $s$ from above on these boards. The OEIS was searched by terms and by name on 30 October 2026 and by terms again on 1 November 2026. A search by the terms 1, 12, 1920, 10045824 on 25 November 2026 still found no entry for the $2n \times 2n$ tori, and the same day these counts became the draft A399633.
+For $n = 1$ the torus has multiple edges, because on a $2 \times 2$ torus a cell meets its right and its left neighbour in the same cell, and each edge counts as a separate piece. Boards up to $8 \times 8$ go through all three solvers, $10 \times 10$ and $12 \times 12$ through the modular and the Pfaffian one, and $14 \times 14$ to $20 \times 20$ through the Pfaffian one alone. Every count is compared with the one `spec/cases/` stores: the modular solver counted the stored tori up to $16 \times 16$, and the tori $18 \times 18$ and $20 \times 20$ have no count here but the Pfaffian one, which The OEIS entries compares with the b-file of A399633. The last column of the table names, row by row, what the Pfaffian count was compared with. The chart draws the entropy per cell, $\ln a / (2n)^2$, against the side of the torus, with the dashed line at the entropy per site $s$ of the triangular lattice [1], read from `research/king-entropy/out/out_validate.txt`. The ratio falls towards $s$ from above on these boards. The OEIS was searched by terms and by name on 30 October 2026 and by terms again on 1 November 2026. A search by the terms 1, 12, 1920, 10045824 on 25 November 2026 still found no entry for the $2n \times 2n$ tori, and the same day these counts became the draft A399633, approved on 1 December 2026 [2].
 
 ```js run
 const reference = require('./js/solvers/any-lattice-cylinder-torus-bigint.js');
@@ -132,9 +132,9 @@ The three cylinder and torus solvers agree with each other up to $8 \times 8$, t
 
 ## The OEIS entries
 
-- [OEIS A399633](https://oeis.org/draft/A399633): the $2n \times 2n$ tori, a draft.
+- [OEIS A399633](https://oeis.org/A399633): the $2n \times 2n$ tori.
 
-The b-file for the draft, $n = 0, \dots, 36$, is [`oeis/A399633/b399633.txt`](../../oeis/A399633/b399633.txt). The cell checks it against the Pfaffian solver from $2 \times 2$ to $20 \times 20$ and at $40 \times 40$.
+The b-file of the entry, $n = 0, \dots, 36$, is [`oeis/A399633/b399633.txt`](../../oeis/A399633/b399633.txt). The cell checks it against the Pfaffian solver from $2 \times 2$ to $20 \times 20$ and at $40 \times 40$.
 
 ```js run
 const bFile = require('fs')
@@ -162,3 +162,4 @@ table(['board', 'OEIS', 'solver', 'checked at'], [['2n × 2n torus', 'A399633', 
 ## References
 
 1. P. Fendley, R. Moessner and S. L. Sondhi. Classical dimers on the triangular lattice. *Physical Review B* 66(21):214513, 2002. [doi:10.1103/PhysRevB.66.214513](https://doi.org/10.1103/PhysRevB.66.214513)
+2. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entry [OEIS A399633](https://oeis.org/A399633). [oeis.org](https://oeis.org)

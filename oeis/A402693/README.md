@@ -1,6 +1,6 @@
 # A402693
 
-[OEIS A402693](https://oeis.org/draft/A402693): number of tilings of the $2n \times 2n$ cylinder on the triangular lattice.
+[OEIS A402693](https://oeis.org/A402693): number of tilings of the $2n \times 2n$ cylinder on the triangular lattice.
 
 ## Contribution
 
@@ -8,14 +8,14 @@
 
 ## Status
 
-Proposed 25 November 2026, revision #4 of the draft.
+Approved 1 December 2026, revision #8.
 
 ## Files
 
 | file | content |
 | --- | --- |
-| [A402693.txt](A402693.txt) | the full entry text, reconstructed from the draft page, with the links planned for the upload of the b-file as `b402693_1.txt` |
-| [b402693.txt](b402693.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b402693.rs`](b402693.rs), [`b402693.py`](b402693.py) and [`b402693.js`](b402693.js); its terms up to $n = 10$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) and [`spec/cases/any-lattice-cylinder-torus-polynomial-modular.json`](../../spec/cases/any-lattice-cylinder-torus-polynomial-modular.json) |
+| [A402693.txt](A402693.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [b402693.txt](b402693.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b402693.rs`](b402693.rs), [`b402693.py`](b402693.py) and [`b402693.js`](b402693.js); identical to the b-file the OEIS installed on 1 December 2026; its terms up to $n = 10$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) and [`spec/cases/any-lattice-cylinder-torus-polynomial-modular.json`](../../spec/cases/any-lattice-cylinder-torus-polynomial-modular.json) |
 | [A402693.gp](A402693.gp) | the program of the `%o` lines |
 | [b402693.rs](b402693.rs) | the generator of the b-file in Rust |
 | [b402693.py](b402693.py) | the generator of the b-file in Python |
@@ -23,7 +23,7 @@ Proposed 25 November 2026, revision #4 of the draft.
 
 ## Notes
 
-Revision #2 is the saved draft before its b-file and links, revision #3 adds them, and revision #4 submits it unchanged.
+Revision #2 is the saved draft before its b-file and links, revision #3 adds them, and revision #4 submits it unchanged. Revision #5 adds A399633, the $2n \times 2n$ torus, to the cross-references, and revision #6 submits it again. The b-file was uploaded as `b402693_1.txt` and installed as `b402693.txt` on approval (revision #8). The entry was approved at revision #7 with the text of #6.
 
 The three generators are those of [A401988](../A401988/README.md), moved to the cylinder. They compute $\det K$ of the Kasteleyn matrix of the [PARI program](A402693.gp) modulo primes by banded elimination. They do it twice: once with the edges across the seam as they are, once with their signs flipped. The Chinese remainder theorem rebuilds both, and the larger one must be an exact square. The cylinder is planar, so one of the two Pfaffians is the number of tilings up to sign. The other is the difference between the tilings with an even and with an odd number of pieces across the seam.
 

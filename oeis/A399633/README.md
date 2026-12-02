@@ -1,6 +1,6 @@
 # A399633
 
-[OEIS A399633](https://oeis.org/draft/A399633): number of tilings of the $2n \times 2n$ torus on the triangular lattice.
+[OEIS A399633](https://oeis.org/A399633): number of tilings of the $2n \times 2n$ torus on the triangular lattice.
 
 ## Contribution
 
@@ -8,14 +8,14 @@
 
 ## Status
 
-Proposed 25 November 2026, revision #126 of the draft.
+Approved 1 December 2026, revision #128.
 
 ## Files
 
 | file | content |
 | --- | --- |
-| [A399633.txt](A399633.txt) | the full entry text, reconstructed from the draft page, with the link planned for the upload of the b-file as `b399633_1.txt` |
-| [b399633.txt](b399633.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b399633.rs`](b399633.rs), [`b399633.py`](b399633.py) and [`b399633.js`](b399633.js); its terms up to $n = 8$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json), and the [triangular tori notebook](../../notes/triangular-lattice/03-tori.md) checks those up to $n = 10$ and at $n = 20$ against the Pfaffian solver |
+| [A399633.txt](A399633.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [b399633.txt](b399633.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b399633.rs`](b399633.rs), [`b399633.py`](b399633.py) and [`b399633.js`](b399633.js); identical to the b-file the OEIS installed on 1 December 2026; its terms up to $n = 8$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json), and the [triangular tori notebook](../../notes/triangular-lattice/03-tori.md) checks those up to $n = 10$ and at $n = 20$ against the Pfaffian solver |
 | [A399633.gp](A399633.gp) | the program of the `%o` lines |
 | [b399633.rs](b399633.rs) | the generator of the b-file in Rust |
 | [b399633.py](b399633.py) | the generator of the b-file in Python |
@@ -23,7 +23,7 @@ Proposed 25 November 2026, revision #126 of the draft.
 
 ## Notes
 
-A399633 was a recycled number. Revision #119 allocated it for this entry, so the history of the draft counts on from the sequence it held before, revision #120 is the first save of this entry, revision #124 submits it, and revision #126 submits it again with the comment of the program corrected.
+A399633 was a recycled number. Revision #119 allocated it for this entry, so the history of the draft counts on from the sequence it held before, revision #120 is the first save of this entry, revision #124 submits it, and revision #126 submits it again with the comment of the program corrected. The b-file was uploaded as `b399633_1.txt` and installed as `b399633.txt` on approval (revision #128). The entry was approved at revision #127 with the text of #126.
 
 The Kasteleyn matrix is that of [A402693](../A402693/README.md), closed into a torus. Its four Pfaffians $\mathrm{Pf}_{ab}$ keep or negate the edges across each of the two seams. Half of a sum of the four with exactly one of them negated counts every tiling once, with a sign of $+1$ or $-1$, so each such half sum is at most $a(n)$ in absolute value, and by Kasteleyn's theorem for the torus one of the four equals $\pm a(n)$. The generators therefore return the largest of the four in absolute value, as the Pfaffian solver [`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) does.
 
