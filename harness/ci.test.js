@@ -350,3 +350,19 @@ test('CI runs every job on master after a merge and cancels only superseded pull
   assert.match(workflow, /^on:\n(?: {2}.*\n)*? {2}push:\n {4}branches: \[master\]$/m);
   assert.match(workflow, /^concurrency:\n {2}group: ci-\$\{\{ github\.ref \}\}\n {2}cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m);
 });
+
+test('CI and the benchmark image pin the Rust of rust/Cargo.toml, and Dependabot leaves the CI pin alone, since the tags of dtolnay/rust-toolchain name Rust releases, some not out yet', () => {
+  const read = file => fs.readFileSync(path.join(ROOT, file), 'utf-8');
+  const rustVersion = /^rust-version = "(\d+\.\d+)"$/m.exec(read('rust/Cargo.toml'));
+  assert.ok(rustVersion, 'rust/Cargo.toml has no rust-version = "<major>.<minor>"');
+  const release = new RegExp(`^${rustVersion[1].replace('.', '\\.')}\\.\\d+$`);
+  const pins = [
+    ...[...read('.github/workflows/ci.yml').matchAll(/uses: dtolnay\/rust-toolchain@(\S+)/g)].map(match => match[1]),
+    ...[...read('benchmarks/Dockerfile').matchAll(/--from=rust:([\d.]+)-/g)].map(match => match[1]),
+  ];
+  assert.equal(pins.length, 4);
+  for (const pin of pins) assert.match(pin, release);
+  const actions = /- package-ecosystem: "github-actions"\n([\s\S]*?)(?=\n  - package-ecosystem|$)/.exec(read('.github/dependabot.yml'));
+  assert.ok(actions, '.github/dependabot.yml has no github-actions entry');
+  assert.match(actions[1], /\n {4}ignore:\n(?: {6}- .*\n(?: {8}.*\n)*)*? {6}- dependency-name: "dtolnay\/rust-toolchain"/);
+});
