@@ -10,6 +10,22 @@
 
 Approved 9 November 2026, revision #9.
 
+The conjecture of the `%F` line is proved (see Notes). An edit of the entry, prepared 2 December 2026 and not submitted, replaces that line by two:
+
+```
+%F A401673 T(n,n^2) = 1.
+%F A401673 T(n,n^2-1) = A011379(n) = n^2*(n+1) for n >= 1.
+```
+
+The bound $n \ge 1$ is the hypothesis of `T_top_sub_one`; row 0 has no $k = -1$. The edit moves the notebook link to the page that `notes/diagonals.html` redirects to (`links-notes-canonical`) and adds a link after it, pinned to the commit of #186:
+
+```
+%H A401673 Dawid Ryłko, <a href="https://dawidrylko.github.io/lattice-dimers/notes/domicules/rectangles-by-diagonal-pieces.html">Diagonal pieces</a>.
+%H A401673 Dawid Ryłko, <a href="https://github.com/dawidrylko/lattice-dimers/blob/e19e8878699d207fd4163665961c4141e186490b/research/king-entropy/formal/A401673.lean">Lean 4 proof of T(n,n^2) and T(n,n^2-1)</a>, 2026.
+```
+
+On the published text with these lines, `node oeis/editorRules.js --file` gives 1 defect, the comment on how rows 0..10 were computed (`comment-provenance`), which the published entry has too; whether it goes is the author's call. On the OEIS history page, read on 2 December 2026, no editor changed the lines the edit touches (#5 to #8). `A401673.txt` stays the published text until the edit is approved. The sync after approval also drops the row of `ACCEPTED` in [`editorRules.js`](../editorRules.js) for `links-notes-canonical` on `notes/diagonals.html`.
+
 ## Files
 
 | file | content |
