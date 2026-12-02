@@ -45,7 +45,7 @@ The domicule tilings of the $2n \times 2n$ torus counted below are [OEIS A401670
 
 For $n = 1$ the torus has multiple edges, because on a $2 \times 2$ torus a cell meets its right and its left neighbour in the same cell. Each edge is a piece of its own, as in [OEIS A335586](https://oeis.org/A335586) [1]. Boards up to $8 \times 8$ go through both solvers. The modular one counts $10 \times 10$ and $12 \times 12$. The larger boards come from `spec/cases/any-lattice-cylinder-torus-modular.json`, where it wrote them once.
 
-The column `checked against` names what the cell compared each count with, and the cell stops the build on a mismatch: the b-file of A401670, kept in [`oeis/A401670/b401670.txt`](../../oeis/A401670/b401670.txt) with the terms up to $16 \times 16$, and for the boards up to $8 \times 8$ also the `BigInt` solver. The chart draws the entropy per cell, $\ln a(n) / L^2$ with $L = 2n$, against the side $L$. The dashed line is the entropy per site $s = 0.5655\ldots$ of the king's graph, read from `research/king-entropy/data/errbar.json`. A torus has no boundary, so the points lie above it and come down to it, as the next section explains.
+The column `checked against` names what the cell compared each count with, and the cell stops the build on a mismatch: the b-file of A401670, kept in [`oeis/A401670/b401670.txt`](../../oeis/A401670/b401670.txt) with the terms up to $16 \times 16$, and for the boards up to $8 \times 8$ also the `BigInt` solver. The chart draws the entropy per cell, $\ln a(n) / L^2$ with $L = 2n$, against the side $L$. The dashed line is the entropy per site $s = 0.5655\ldots$ of the king's graph, read from `research/king-entropy/data/errbar.json`. A torus has no boundary, so the points lie above it and come down to it, as the next section discusses.
 
 ```js run
 const fs = require('fs');
@@ -125,7 +125,7 @@ chart({
 
 ## Three lattices on the torus
 
-Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ has no surface or corner term, where $s$ is the entropy per site [2].
+Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ is expected to have no surface or corner term, where $s$ is the entropy per site [2]; this is not proved.
 
 The cell divides the torus count by $e^{sL^2}$ on the king's graph and, for comparison, on the square lattice of the [domino tori](../dominoes/03-tori.md) and on the [triangular lattice](../triangular-lattice/03-tori.md), and the chart under the table draws the same ratios with 2 as a dashed line. For the square lattice $s = G/\pi$ ([OEIS A143233](https://oeis.org/A143233) [1], $G$ is Catalan's constant). The triangular value comes from the Kasteleyn computation in `research/king-entropy/out/out_validate.txt`, the king's graph value from `research/king-entropy/data/errbar.json`.
 
@@ -190,9 +190,9 @@ chart({
 });
 ```
 
-The square lattice is critical, and on the boards of the table its ratio stays well above 2, between 2.42 and 2.57, and still changes in the second decimal place from $10 \times 10$ to $12 \times 12$. On the triangular lattice and on the king's graph the ratio tends to 2.
+The square lattice is critical, and on the boards of the table its ratio stays well above 2, between 2.42 and 2.57, and still changes in the second decimal place from $10 \times 10$ to $12 \times 12$. On the triangular lattice and on the king's graph the ratio approaches 2 on these boards.
 
-[The paper](https://dawidrylko.github.io/lattice-dimers/papers/king-entropy.pdf) explains the constant: it splits the cylinder transfer matrix of even circumference $w$ by the parity of the dimers crossing a loop around the axis, and the two sector values $f^{(0)}_w > s > f^{(1)}_w$ approach $s$ exponentially fast. A torus of even side $L$ is the trace of the $L$-th power of that matrix, so each sector contributes about $e^{sL^2}$ and $Z \approx 2 e^{sL^2}$. How fast the ratio gets there is a separate question: on the king's graph the distance to 2 shrinks by a factor of about 8 per step of 2 in $L$. The approach to 2 and the factor 8 are observations on the boards of the table, not proofs.
+[The paper](https://dawidrylko.github.io/lattice-dimers/papers/king-entropy.pdf) suggests where the constant comes from: it splits the cylinder transfer matrix of even circumference $w$ by the parity of the dimers crossing a loop around the axis, and in all its data the two sector values bracket $s$, $f^{(0)}_w > s > f^{(1)}_w$, and approach it exponentially fast. The paper lists the bracket as an open problem. A torus of even side $L$ is the trace of the $L$-th power of that matrix, so each sector contributes about $e^{sL^2}$ and $Z \approx 2 e^{sL^2}$. How fast the ratio gets there is a separate question: on the king's graph the distance to 2 shrinks by a factor of about 8 per step of 2 in $L$. The approach to 2 and the factor 8 are observations on the boards of the table, not proofs.
 
 With no surface term, $\log(Z/2)/L^2$ can be compared with $s$ directly. The difference shrinks exponentially in $L$, with no fit and no extrapolation model. It is a consistency check on the value of $s$ from the paper and not an independent estimate, because the constant 2 was itself read off against $s$; at $16 \times 16$ the two agree to $4.5 \cdot 10^{-10}$.
 
@@ -214,7 +214,7 @@ table(['torus', 'log(Z/2)/L² − s', 'factor per step'], rows);
 
 ## The seam sign
 
-The signed sum counts every tiling of the torus with $(-1)^k$, where $k$ is the number of pieces that cross the seam between the last and the first column. The sum is the difference between the two parities of the pieces crossing a vertical loop. On the king's graph its share of $Z$ falls by a factor per step of 2 in $L$. In the table that factor grows with $L$ and stays below $e^{2/\xi} \approx 5.04$, where $\xi$ is the decay length of the parity splitting from `research/king-entropy/log-convexity/out_levels.txt`. With an odd number of rows the signed sum is 0, because moving every piece one column to the right then changes the parity of the seam crossings.
+The signed sum counts every tiling of the torus with $(-1)^k$, where $k$ is the number of pieces that cross the seam between the last and the first column. The sum is the difference between the two parities of the pieces crossing a vertical loop. On the king's graph its share of $Z$ falls by a factor per step of 2 in $L$. In the table that factor grows with $L$ and stays below $e^{2/\xi} \approx 5.04$, where $\xi$ is the decay length of the parity splitting from `research/king-entropy/log-convexity/out_levels.txt`. With an odd number of rows the signed sum is 0, because moving every piece one column to the right then changes the parity of the seam crossings: the cells left of a vertical cut fill whole columns, so the crossings of two neighbouring cuts differ in parity by the number of rows.
 
 ```js run
 const fs = require('fs');
@@ -266,6 +266,22 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A40
 ## Verification
 
 The two cylinder and torus solvers agree with each other up to $8 \times 8$, the modular solver checks every result against an extra prime, and the PARI/GP program runs in CI against the king's graph tori of the test data. `FULL_CASES=1 node --test js/test/conformance.test.js` runs the king's graph boards of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through both solvers.
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The torus count is the trace of the $h$-th power of the row transfer, and the cell-by-cell scan gives it with one run per class of rotations and mirror images, weighted by the size of the class. | checked | the two solvers agree up to $8 \times 8$, and the modular solver with the b-file of A401670 up to $16 \times 16$ ([The counts](#the-counts)) | Lean: a combinatorial transfer identity |
+| $\log Z(L \times L) = s L^2 + c + o(1)$ on the torus, with no surface or corner term. | open | the ratios of [Three lattices on the torus](#three-lattices-on-the-torus); the paper [2] does not state it | written proof: it needs the sector values of the cylinder transfer to converge to $s$ fast enough |
+| For even $w$ the cylinder transfer conserves the parity of the pieces crossing a loop around the axis; for odd $w$ its square does. | proved in writing | the subsection Parity sectors of [`king-entropy.tex`](../../research/king-entropy/paper/king-entropy.tex) | none |
+| For even $w$ the sector values bracket $s$: $f^{(0)}_w > s > f^{(1)}_w$. | open | the paper [2] finds it in all its data and lists it as an open problem | stays open: the decision of 30 October 2026 keeps the sector bracket open until a new idea |
+| On the triangular lattice and the king's graph, $Z(L \times L) / e^{sL^2}$ tends to 2; on the king's graph its distance to 2 is positive and shrinks, by a factor of about 8 per step of 2 in $L$. | estimated | the king's graph for $4 \le L \le 16$, where the build stops if the distance does not shrink, and the triangular lattice for $L \le 12$, not checked by the build; $s$ from [`errbar.json`](../../research/king-entropy/data/errbar.json) and [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | written proof: it follows from the open torus expansion above with $c = \log 2$ |
+| On the square lattice the ratio stays between 2.42 and 2.57. | estimated | the table of [Three lattices on the torus](#three-lattices-on-the-torus), $L \le 12$ | stays open: it is stated only for the boards shown |
+| $\log(Z/2)/L^2 - s$ shrinks exponentially in $L$, to $4.5 \cdot 10^{-10}$ at $16 \times 16$. | estimated | the cell of [Three lattices on the torus](#three-lattices-on-the-torus), $L \le 16$ | written proof: it follows from the open torus expansion above |
+| The share of the signed sum in $Z$ falls by a factor per step of 2 in $L$ that grows and stays below $e^{2/\xi} \approx 5.04$. | estimated | the table of [The seam sign](#the-seam-sign), $L \le 16$, not checked by the build; $\xi$ from [`out_levels.txt`](../../research/king-entropy/log-convexity/out_levels.txt) | stays open: $\xi$ itself is an estimate |
+| With an odd number of rows the signed sum is 0. | proved in writing | the shift argument of [The seam sign](#the-seam-sign) | none |
 
 ## The OEIS entries
 

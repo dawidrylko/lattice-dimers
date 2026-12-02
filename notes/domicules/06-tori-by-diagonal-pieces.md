@@ -138,6 +138,15 @@ if (!cylinderTorusDiagonalRun) {
 
 The two solvers agree with each other, with the domino count of `any-lattice-cylinder-torus-bigint` at $k = 0$ and with its king's graph count summed over $k$, and on the tori of up to 16 cells with every tiling listed one by one. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $P(0)$ is the domino count and $P(1)$ the domicule count of the same torus, and $P$ is the model of Sandvik and Moessner [1] at fugacity $x$. | proved in writing | the definition of $P$ in [The problem](#the-problem) | none |
+| The polynomial transfer counts the tilings of the torus by their number of diagonal pieces, with one run per rotation class weighted by its size. | checked | the two solvers agree with each other and with a listing of every tiling of the tori up to 16 cells ([Verification](#verification)); for the stored $n \times n$ tori up to $12 \times 12$ the sums agree with the b-file of A401670 and $T(0)$ with the domino count of the modular solver ([The counts](#the-counts)) | Lean: a combinatorial transfer identity |
+
 ## The OEIS entries
 
 - [OEIS A401670](https://oeis.org/A401670): the $2n \times 2n$ tori, the sum of a row.

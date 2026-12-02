@@ -146,13 +146,13 @@ chart({
 });
 ```
 
-Every row the cell lists passes the same checks, and the cell stops the build when one fails: the sum is A239273, $T(n, 0)$ is A004003, every odd number of diagonal pieces has no tiling, exactly one tiling uses only diagonal pieces, and $T(n, n^2 - 1) = n^2(n + 1)$ ([OEIS A011379](https://oeis.org/A011379)). The last two are observations on these rows, not proofs.
+Every row the cell lists passes the same checks, and the cell stops the build when one fails: the sum is A239273, $T(n, 0)$ is A004003, every odd number of diagonal pieces has no tiling, exactly one tiling uses only diagonal pieces, and $T(n, n^2 - 1) = n^2(n + 1)$ ([OEIS A011379](https://oeis.org/A011379)). The last two hold for every $n$: `T_top` and `T_top_sub_one` of [`A401673.lean`](../../research/king-entropy/formal/A401673.lean) prove them in Lean, the second for $n \ge 1$.
 
 The column `checked against` names the other sources the cell compared with: the rows of the b-file of A401673, the sums with the b-file of A239273 and the terms $T(n, 0)$ with the b-file of A004003, all kept under [`oeis/`](../../oeis), and for the rows of the `BigInt` solver the stored rows of [`spec/cases/`](../../spec/cases). The chart draws the mean share of diagonal pieces among the $2n^2$ pieces of a uniformly random tiling against the side $2n$, the share that the section "How many pieces are diagonal" tabulates with its variance. It has no dashed line, since no limit of the share is stated here.
 
 ## How many pieces are diagonal
 
-The cell prints the mean share of diagonal pieces among the $2n^2$ pieces of a uniformly random tiling, and the variance of their number per site. A free board has a boundary. In the table its correction to the share shrinks roughly like $1/n$, so the last rows are not yet the value of the infinite lattice. That value is $2\,\partial s / \partial \log x$ at $x = 1$.
+The cell prints the mean share of diagonal pieces among the $2n^2$ pieces of a uniformly random tiling, and the variance of their number per site. A free board has a boundary. In the table its correction to the share shrinks roughly like $1/n$, so the last rows are not yet the value of the infinite lattice. If the free energy $s(x)$ is differentiable at $x = 1$, that value is $2\,\partial s / \partial \log x$ there.
 
 ```js run
 const rows = Object.entries(nb.rows)
@@ -249,6 +249,21 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A40
 ## Verification
 
 The two solvers agree with each other, with A004003 at $k = 0$ and with A239273 summed over $k$. The PARI/GP program runs in CI against the same data. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $P(0)$ is the domino count and $P(1)$ the domicule count, and $P$ is the partition function of the model of Sandvik and Moessner with the diagonal dimers at fugacity $x$. | proved in writing | the definition of $P$ in [The problem](#the-problem); the model from [2] | none |
+| Every tiling of the $2n \times 2n$ board has as many diagonal pieces on black cells as on white ones, so their number is even. | proved in writing | the chessboard argument of [The counts](#the-counts); the build finds no odd $k$ for $n \le 10$ | none |
+| Exactly one tiling of the $2n \times 2n$ board uses only diagonal pieces: $T(n, n^2) = 1$. | proved in Lean | `T_top` of [`A401673.lean`](../../research/king-entropy/formal/A401673.lean), for every $n$, with no hypothesis; the build checks it for $n \le 10$ | none |
+| $T(n, n^2 - 1) = n^2(n + 1)$, A011379. | proved in Lean | `T_top_sub_one` of [`A401673.lean`](../../research/king-entropy/formal/A401673.lean), with the hypothesis `hn : 1 ≤ n`; the build checks it for $n \le 10$ | none |
+| The polynomial transfer, with the weight $x^{\delta_m}$ on the diagonal moves and not on their offsets, counts the tilings by their number of diagonal pieces. | checked | the two solvers agree with each other, and for $n \le 10$ with A239273 summed over $k$, with A004003 at $k = 0$ and with the b-file of A401673 ([The counts](#the-counts)) | Lean: a combinatorial transfer identity |
+| The boundary correction to the mean share of diagonal pieces shrinks roughly like $1/n$. | estimated | the table of [How many pieces are diagonal](#how-many-pieces-are-diagonal), $n \le 10$ | written proof: the surface term of the weighted free energy, not derived here |
+| If $s(x)$ is differentiable at $x = 1$, the mean share on the infinite lattice is $2\, \partial s / \partial \log x$ there. | open | no proof in the repository | written proof: convexity of $\log P$ in $\log x$ brackets the limit points of the share by the one-sided derivatives |
+| $\log P(x) / (4n^2)$ stays below the free energy per site of the infinite lattice at the same $x$. | proved in writing | the superadditivity argument of [Weighted counts](../triangular-lattice/04-rectangles-by-diagonal-pieces.md#weighted-counts), which holds on the king's graph too, and sections 1 and 5 of [`lower-bound.md`](../../research/king-entropy/proofs/lower-bound.md) at $x = 1$ | none |
 
 ## The OEIS entries
 

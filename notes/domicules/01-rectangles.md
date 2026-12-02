@@ -111,7 +111,7 @@ Up to $14 \times 14$ the gallery numbers every tiling with a table of completion
 
 ### Sampling with a Markov chain
 
-Domicule tilings have no lattice structure like the domino rotations, so [coupling from the past](../dominoes/01-rectangles.md#sampling-with-coupling-from-the-past) does not apply. From $16 \times 16$ to $20 \times 20$ the gallery runs a Markov chain. A step picks a cell $a$ and one of its eight neighbours $c$; when the partner $b$ of $a$ and the partner $d$ of $c$ are neighbours too, the pairs $ab$ and $cd$ become $ac$ and $bd$. Each such move arises from four ordered choices, and so does the move back, so the proposal is symmetric and the uniform distribution is stationary. On every board small enough to check (up to $4 \times 5$) the moves connect all tilings. A chain run for finitely many steps is still only approximately uniform, and the gallery labels its samples as such. Each sample gets its number from the backward scan of the [domino sampling](../dominoes/01-rectangles.md#sampling-with-coupling-from-the-past); a domicule state has $w + 1$ bits there, since no piece reaches further than $w + 1$ cells ahead and the scan shifts before it stores the state.
+Domicule tilings have no lattice structure like the domino rotations, so [coupling from the past](../dominoes/01-rectangles.md#sampling-with-coupling-from-the-past) does not apply. From $16 \times 16$ to $20 \times 20$ the gallery runs a Markov chain. A step picks a cell $a$ and one of its eight neighbours $c$; when the partner $b$ of $a$ and the partner $d$ of $c$ are neighbours too, the pairs $ab$ and $cd$ become $ac$ and $bd$. Each such move arises from four ordered choices, and so does the move back, so the proposal is symmetric and the uniform distribution is stationary. On the boards checked, $2 \times 3$, $3 \times 4$, $4 \times 5$ and $5 \times 4$, the moves connect all tilings. A chain run for finitely many steps is still only approximately uniform, and the gallery labels its samples as such. Each sample gets its number from the backward scan of the [domino sampling](../dominoes/01-rectangles.md#sampling-with-coupling-from-the-past); a domicule state has $w + 1$ bits there, since no piece reaches further than $w + 1$ cells ahead and the scan shifts before it stores the state.
 
 ### Is the Markov chain uniform?
 
@@ -291,6 +291,23 @@ Every count on this page is checked in more than one independent way:
 - the modular solver checks every result against an extra prime.
 
 The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The cell-by-cell scan counts the domicule tilings, with the top bit of its state clear before every cell step, so $2^{w+1}$ states suffice. | checked | the `BigInt` and the modular solver agree with each other up to $18 \times 18$ and with the b-file of A239273 up to $20 \times 20$ ([The counts](#the-counts)), and the table of [Rectangles: A239264](#rectangles-a239264) with the b-file of A239264; the bit argument in [The BigInt solver](#the-bigint-solver) | Lean: a combinatorial transfer identity |
+| A graph with degrees $d(v)$ has at most $\prod_v (d(v)!)^{1/(2d(v))}$ perfect matchings. | cited | the Kahn-Lovász theorem, proved by Alon and Friedland [2] | none |
+| $\lceil (\log_2 B + 1)/30 \rceil$ primes of at least 30 bits rebuild a count below $B$, and seven residues below $2^{61}$ sum to less than $2^{64}$. | proved in writing | [The Modular solver](#the-modular-solver) and [Wide primes](#wide-primes) | none |
+| Unranking by completion counts is a bijection from $\{0, \dots, N - 1\}$ onto the tilings, so a uniformly random number gives an exactly uniform tiling. | checked | against an enumeration of every tiling of the small boards in [`js/test/`](../../js/test) | written proof: the usual ranking argument, short |
+| Domicule tilings have no lattice structure like the domino rotations, so coupling from the past does not apply. | open | no argument in the repository | written proof: a board whose tilings admit no monotone coupling would settle it |
+| A move along a 4-cycle and its move back arise from four ordered choices each, so the proposal is symmetric and the uniform distribution is stationary. | proved in writing | [Sampling with a Markov chain](#sampling-with-a-markov-chain); chi-squared tests on $2 \times 2$ and $4 \times 4$ in [`js/test/render.test.js`](../../js/test/render.test.js) | none |
+| The moves connect all tilings of the $2 \times 3$, $3 \times 4$, $4 \times 5$ and $5 \times 4$ boards. | checked | on these four boards, by sampling until every tiling is reached ([`js/test/render.test.js`](../../js/test/render.test.js)) | written proof: the chain runs on the boards from $16 \times 16$ to $20 \times 20$, where no argument shows that it connects all tilings |
+| $\ln a(n) / (2n)^2$ never exceeds the entropy per site $s$ of the king's graph. | proved in writing | superadditivity and the passage to the limit, sections 1 and 5 of [`lower-bound.md`](../../research/king-entropy/proofs/lower-bound.md) | none |
+| $s = 0.5655\ldots$ | estimated | [`errbar.json`](../../research/king-entropy/data/errbar.json); the certified bounds of [`lower-bound.md`](../../research/king-entropy/proofs/lower-bound.md) and [`upper-bound.md`](../../research/king-entropy/proofs/upper-bound.md) give only $0.5453 \le s \le 0.5828$ | stays open: the decision of 30 October 2026 keeps more rigorous digits open until a new idea |
+| `T(h, w) = T(w, h)`, and a board with an odd number of cells has no tiling. | proved in writing | [Rectangles: A239264](#rectangles-a239264) | none |
 
 ## The OEIS entries
 

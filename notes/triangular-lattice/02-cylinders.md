@@ -15,7 +15,7 @@ figure(svgs, `4 of the ${total} tilings of the triangular lattice on the cylinde
 
 ## The Pfaffian solver
 
-[`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates a matrix of $wh \times wh$ entries. The cylinder is a planar graph, so by Kasteleyn's theorem [2] a sign on every edge makes the number of tilings the absolute value of the Pfaffian of a skew-symmetric matrix. The solver computes two Pfaffians, one with the edges across the seam as they are and one with their signs flipped. One of the two is the count up to sign. The other is the difference between the tilings with an even and with an odd number of pieces across the seam, so the solver returns the larger absolute value. Inside the board it uses the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp), alternating by rows or, when the number of rows is odd, by columns.
+[`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates a matrix of $wh \times wh$ entries. The cylinder is a planar graph, so by Kasteleyn's theorem [2] a sign on every edge makes the number of tilings the absolute value of the Pfaffian of a skew-symmetric matrix. The solver computes two Pfaffians, one with the edges across the seam as they are and one with their signs flipped. On every board checked, one of the two is the count up to sign and the other the difference between the tilings with an even and with an odd number of pieces across the seam, so the solver returns the larger absolute value. Inside the board it uses the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp), alternating by rows or, when the number of rows is odd, by columns.
 
 ```math
 a = \max\bigl( \lvert \mathrm{Pf}\, K_0 \rvert,\ \lvert \mathrm{Pf}\, K_1 \rvert \bigr)
@@ -150,6 +150,18 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A40
 ## Verification
 
 The `BigInt` solver agrees with A002605, and the modular and the Pfaffian solver with the `BigInt` one at $h = 8$. The Pfaffian solver also agrees with A402693 up to $20 \times 20$ and at $40 \times 40$, the largest board it takes. `FULL_CASES=1 node --test js/test/conformance.test.js` runs the triangular cylinders of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three of them.
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| A planar graph has signs on its edges that make its number of perfect matchings $\lvert \mathrm{Pf}\, K \rvert$. | cited | Lovász and Plummer [2], Lemma 8.3.3 and Theorem 8.3.4 | none |
+| With the signs of `A401988.gp` inside the board, one of $\mathrm{Pf}\, K_0$ and $\mathrm{Pf}\, K_1$ is $\pm a$ and the other is the difference between the tilings with an even and with an odd number of pieces across the seam, so $a$ is the larger absolute value. | checked | the Pfaffian solver agrees with the `BigInt` solver at $h = 8$ for $w \le 8$ and on the squares up to $8 \times 8$ ([The counts](#the-counts)); the b-file of A402693, up to $20 \times 20$ and at $40 \times 40$, comes from the same two determinants | written proof: planarity gives some Kasteleyn orientation, not that these signs with the seam flipped are one; the triangular sign rule is the next proof |
+| The row transfer and the cell-by-cell scan count the tilings of the cylinder. | checked | the three solvers agree at $h = 8$ for $w \le 8$ ([The counts](#the-counts)); `FULL_CASES=1` runs [`any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three | Lean: a combinatorial transfer identity |
+| The cylinders of circumference 2 are A002605 shifted by one. | checked | for $h \le 8$ against the recurrence of A002605 ([The counts](#the-counts)) | Lean: a transfer matrix with two states |
+| $\ln a / (2n)^2$ of the $2n \times 2n$ cylinder lies above $s$ at $2 \times 2$ and rises towards $s$ from below from $4 \times 4$ on. | estimated | the chart of [The counts](#the-counts), $2n \le 20$, in floating point, with $s$ from [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | written proof: the surface term of the cylinder, not derived here |
 
 ## The OEIS entries
 

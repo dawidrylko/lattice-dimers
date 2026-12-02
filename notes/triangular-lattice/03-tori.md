@@ -17,7 +17,7 @@ figure(svgs, `4 of the ${total} tilings of the triangular lattice on the 8 × 8 
 
 [`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates matrices of $wh \times wh$ entries. A torus is not planar, so Kasteleyn's theorem gives no single Pfaffian. Fendley, Moessner and Sondhi [1] count the triangular lattice on a torus with four, one per pair of signs on the edges across the two seams: the count is half of the sum of three of them minus the fourth.
 
-Which one is subtracted depends on the choice of the signs, so the solver forms all four such combinations. Each adds the numbers of tilings in four classes, by the parities of the pieces across the two seams, with a sign per class. In one combination the four signs agree, so the solver returns the largest absolute value.
+Which one is subtracted depends on the choice of the signs, so the solver forms all four such combinations. Each adds the numbers of tilings in four classes, by the parities of the pieces across the two seams, with a sign per class. On every board checked, the four signs agree in one combination, so the solver returns the largest absolute value.
 
 ```math
 a = \max_{u, v \in \{0, 1\}} \frac{1}{2} \Bigl\lvert \sum_{u', v' \in \{0, 1\}} \mathrm{Pf}\, K_{u'v'} - 2\, \mathrm{Pf}\, K_{uv} \Bigr\rvert
@@ -120,7 +120,7 @@ chart({
 
 ## PARI/GP
 
-[`oeis/A399633/A399633.gp`](../../oeis/A399633/A399633.gp) counts the $2n \times 2n$ torus from the four Pfaffians of $K$, with and without the sign on each seam. Half of a sum of the four with one of them negated counts every tiling with a sign, and by Kasteleyn's theorem for the torus one of the four half sums is plus or minus the count, so the count is the largest of them in absolute value. CI checks the program against the square triangular tori of the test data up to $16 \times 16$.
+[`oeis/A399633/A399633.gp`](../../oeis/A399633/A399633.gp) counts the $2n \times 2n$ torus from the four Pfaffians of $K$, with and without the sign on each seam. Half of a sum of the four with one of them negated counts every tiling with a sign, and on every torus checked one of the four half sums is plus or minus the count, so the program takes the largest of them in absolute value. That these signs make it so on every torus is not proved here. CI checks the program against the square triangular tori of the test data up to $16 \times 16$.
 
 ```js run
 print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A399633/A399633.gp'), 'utf-8').trim());
@@ -129,6 +129,17 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A39
 ## Verification
 
 The three cylinder and torus solvers agree with each other up to $8 \times 8$, the modular and the Pfaffian one up to $16 \times 16$, and both check every result against an extra prime. The Pfaffian solver also agrees with the eleven tori in Table I of Fendley, Moessner and Sondhi [1], boards of $L_x \times 2L_y$ cells with $L_x$ from 3 to 6 and $2L_y$ from 4 to 12, which [`spec/cases/any-lattice-cylinder-torus-pfaffian.json`](../../spec/cases/any-lattice-cylinder-torus-pfaffian.json) holds. `FULL_CASES=1 node --test js/test/conformance.test.js` runs the triangular tori of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three solvers, those of `spec/cases/any-lattice-cylinder-torus-modular.json` through the modular and the Pfaffian one, and those of the Pfaffian file, up to the $40 \times 40$ torus, through the Pfaffian one.
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| On the triangular lattice torus with the orientation of Fendley, Moessner and Sondhi, the count is half of the sum of three of the four Pfaffians minus the fourth. | cited | Fendley, Moessner and Sondhi [1] | none |
+| With the signs of `A401988.gp` inside the board, one of the four combinations gives the four classes of seam parities the same sign, so $a$ is the largest absolute value. | checked | the Pfaffian and the modular solver agree up to $16 \times 16$, and the Pfaffian solver with the eleven tori of Table I of [1] ([Verification](#verification)); the b-file of A399633 comes from the same Pfaffians | written proof: [1] covers its own orientation, not these signs |
+| The torus count is the trace of the $h$-th power of the row transfer, and the cell-by-cell scan gives it with one run per rotation class, weighted by its size; mirror images are not used, since they turn the diagonals. | checked | the three solvers agree up to $8 \times 8$, the modular and the Pfaffian one up to $16 \times 16$ ([Verification](#verification)) | Lean: a combinatorial transfer identity |
+| $\ln a / (2n)^2$ falls towards $s$ from above. | estimated | the chart of [The counts](#the-counts), $2n \le 20$, in floating point, with $s$ from [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | written proof: the torus expansion of [Three lattices on the torus](../domicules/03-tori.md#three-lattices-on-the-torus), itself open |
 
 ## The OEIS entries
 

@@ -260,6 +260,21 @@ Every count on this page is checked in more than one independent way:
 
 The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The $2n \times 2n$ board has $a(n) = \prod_{j=1}^{n} \prod_{k=1}^{n} \bigl( 4\cos^2\frac{j\pi}{2n+1} + 4\cos^2\frac{k\pi}{2n+1} \bigr)$ domino tilings. | cited | Kasteleyn [2] and Fisher [3]; the formula solver agrees with the b-file of A004003 for $2n \le 20$ ([The counts](#the-counts)) | none |
+| $a(n) = (-1)^n \mathrm{Res}\bigl(P(x), P(-x)\bigr)$, where $P$ is monic in $\mathbb{Z}[x]$ of degree $n$ with $P(x^2) = U_{2n}(x/2)$ and roots $4\cos^2(j\pi/(2n+1))$. | checked | for $2n \le 20$: the formula solver against the b-file of A004003 ([The counts](#the-counts)) and [`A004003.gp`](../../oeis/A004003/A004003.gp) against A004003 in CI | written proof: the resultant is the product of $P(-x_j)$ over the roots, a few lines |
+| The row transfer counts the tilings: $a(h, w) = (T^{h})_{\varnothing,\varnothing}$. | checked | the `BigInt` solver agrees with the formula solver for $2n \le 14$ ([The counts](#the-counts)) and with the modular solver on every board of [Rectangles](#rectangles) | Lean: a combinatorial identity whose hand proof is easy to get wrong |
+| Unranking by completion counts is a bijection from $\{0, \dots, N - 1\}$ onto the tilings, so a uniformly random number gives an exactly uniform tiling. | checked | against an enumeration of every tiling of the small boards in [`js/test/`](../../js/test) | written proof: the usual ranking argument, short |
+| The domino tilings of a simply connected region form a distributive lattice under the rotation of two parallel dominoes in a $2 \times 2$ square. | open | no reference of this notebook proves it: [5] is cited for coupling from the past | written proof, by citing it: E. Rémila, Theoretical Computer Science 322(2), 2004, doi:10.1016/j.tcs.2004.03.020, once its record is in `harness/references.json` |
+| Monotone coupling from the past on that lattice returns an exactly uniform tiling. | cited | Propp and Wilson [5]; chi-squared tests on $2 \times 2$ and $4 \times 4$ in [`js/test/render.test.js`](../../js/test/render.test.js) | none |
+| $\ln a(n) / (2n)^2$ never exceeds its limit $G/\pi$. | proved in writing | the superadditivity argument of [Weighted counts](../triangular-lattice/04-rectangles-by-diagonal-pieces.md#weighted-counts) at $x = 0$; the limit from Kasteleyn [2] | none |
+| `T(h, w) = T(w, h)`. | proved in writing | [Rectangles](#rectangles): swapping rows and columns maps a tiling to a tiling | none |
+
 ## The OEIS entries
 
 - [OEIS A004003](https://oeis.org/A004003): the domino tilings of the $2n \times 2n$ board, the counts of this notebook.

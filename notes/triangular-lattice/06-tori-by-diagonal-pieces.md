@@ -122,6 +122,18 @@ for (const { side, diagonals } of stored.slice(0, 4)) {
 
 The two solvers agree with each other in Rust, Python and JavaScript, with the domino count of `any-lattice-cylinder-torus-bigint` at $k = 0$ and with its triangular count summed over $k$, on the tori of up to 20 cells with every tiling listed one by one, and on the king's graph with the domicule polynomial. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $P(0)$ is the domino count and $P(1)$ the count of the triangular lattice on the same torus. | proved in writing | the definition of $P$ in [The problem](#the-problem) | none |
+| On a torus with even sides the number of diagonal pieces is even. | proved in writing | the chessboard argument of [The counts](#the-counts); the build finds no odd $k$ for even $n \le 12$ | none |
+| The $n \times n$ torus with $n$ even has $2^n$ tilings with only diagonal pieces. | proved in writing | the cycle argument of [The counts](#the-counts), with each edge of the $2 \times 2$ torus a separate piece; the build checks it for even $n \le 12$ | none |
+| $(r, c) \mapsto (c, c - r)$ maps horizontal pieces to diagonal ones, diagonal to vertical and vertical to horizontal, so the $n \times n$ torus has as many tilings with $k$ diagonal pieces as with $k$ horizontal and with $k$ vertical ones, and the mean share of diagonal pieces is exactly $1/3$. | proved in writing | the argument of [The counts](#the-counts); the build checks $6 \sum_k k\, T(k) = n^2 \sum_k T(k)$ exactly for even $n \le 12$ | none |
+| The polynomial transfer, with the weight $x$ on the move down and to the right, counts the tilings by their number of diagonal pieces. | checked | the two solvers agree in three languages and with a listing of every tiling of the tori up to 20 cells ([Verification](#verification)); for even $n \le 12$ the sums agree with the Pfaffian solver on the triangular lattice and $T(0)$ with it on the square lattice ([The counts](#the-counts)) | Lean: a combinatorial transfer identity |
+
 ## The OEIS entries
 
 The OEIS has no entry for these counts.
