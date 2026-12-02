@@ -20,6 +20,8 @@ const LAST_TRIANGULAR_CYLINDER = 10;
 const LAST_TRIANGULAR_TORUS = 8;
 const TRIANGULAR_POLYNOMIAL_FILE = 'spec/cases/any-lattice-cylinder-torus-polynomial-modular.json';
 const TRIANGULAR_STRIP = 4;
+const TRIANGULAR_DIAGONAL_FILE = 'spec/cases/any-lattice-rectangle-polynomial-modular.json';
+const LAST_TRIANGULAR_DIAGONAL_ROW = 8;
 const LAST_TERMS = {
   A004003: 44,
   A239264: 1127,
@@ -32,6 +34,7 @@ const LAST_TERMS = {
   A402163: 11,
   A402345: 44,
   A402693: 36,
+  A403080: 340,
 };
 const SOURCES = {
   'A004003/b004003.txt': 'js/solvers/domino-rectangle-formula.js',
@@ -45,6 +48,7 @@ const SOURCES = {
   'A402163/b402163.txt': `${TORUS_FILE} and ${path.relative(ROOT_DIRECTORY, ZEX_DIRECTORY)}`,
   'A402345/b402345.txt': TORUS_FILE,
   'A402693/b402693.txt': `${TORUS_FILE} and ${TRIANGULAR_POLYNOMIAL_FILE}`,
+  'A403080/b403080.txt': TRIANGULAR_DIAGONAL_FILE,
 };
 
 function readStrips(lattice, boundary = 'free') {
@@ -147,6 +151,34 @@ function readCylinders() {
     }
 
     return stored ?? computed;
+  });
+}
+
+function readTriangularDiagonalRows() {
+  const rows = new Map();
+
+  for (const { rowCount, colCount, lattice, expectedResult } of readTestCases(TRIANGULAR_DIAGONAL_FILE)) {
+    if (lattice !== 'triangular' || rowCount !== colCount || rowCount % 2 === 1) {
+      continue;
+    }
+
+    const coefficients = expectedResult.split(',');
+    const n = rowCount / 2;
+    const length = n * (n - 1) + 1;
+
+    if (coefficients.some((coefficient, index) => (index % 2 === 1 || index >= 2 * length) && coefficient !== '0')) {
+      throw new Error(`The ${rowCount} X ${rowCount} board has tilings with an odd number or more than ${2 * (length - 1)} diagonal pieces in ${TRIANGULAR_DIAGONAL_FILE}.`);
+    }
+
+    rows.set(n, coefficients.filter((_, index) => index % 2 === 0).slice(0, length));
+  }
+
+  return Array.from({ length: LAST_TRIANGULAR_DIAGONAL_ROW + 1 }, (_, n) => {
+    if (!rows.has(n)) {
+      throw new Error(`No diagonal counts for the ${2 * n} X ${2 * n} board in ${TRIANGULAR_DIAGONAL_FILE}.`);
+    }
+
+    return rows.get(n);
   });
 }
 
@@ -299,6 +331,7 @@ function readCheckedTerms() {
     'A402163/b402163.txt': formatBFile(readCylinders()),
     'A402345/b402345.txt': formatBFile(readDominoCylinders()),
     'A402693/b402693.txt': formatBFile(readTriangularCylinders()),
+    'A403080/b403080.txt': formatBFile(readTriangularDiagonalRows().flat()),
   };
 }
 

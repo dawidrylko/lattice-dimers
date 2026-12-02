@@ -1204,6 +1204,12 @@ const ACCEPTED = [
     match: 'A transfer matrix in exact integers gives the same terms.',
     reason: `${APPROVED_AS_IS} (#15, Sean A. Irvine, 2026-11-23), after Andrew Howroyd removed the same comment from A402163`,
   },
+  {
+    entry: 'A403080',
+    rule: 'crossrefs-reverse',
+    match: 'Row sums give A401988.',
+    reason: 'the draft A403080 names A401988, whose converse sentence "Row sums of A403080." goes into its own draft; the copy of A401988 keeps the published text until that draft is approved',
+  },
 ];
 
 function leadingPeople(authors) {

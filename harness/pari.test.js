@@ -69,6 +69,16 @@ const PROGRAMS = [
       .concat({ call: 'row(2)', expectedResult: '[36, 126, 105, 12, 1]' }),
   },
   {
+    files: ['oeis/A403080/A403080.gp'],
+    testCases: testCasesOf('any-lattice-rectangle-polynomial-modular')
+      .filter(({ lattice, rowCount, colCount }) => lattice === 'triangular' && Math.max(rowCount, colCount) <= MAX_DIAGONAL_SIDE)
+      .map(({ rowCount, colCount, expectedResult }) => ({
+        call: `(q -> vector(${rowCount * colCount}\\2 + 1, k, polcoef(q, k-1)))(P(${rowCount}, ${colCount}))`,
+        expectedResult: `[${expectedResult.split(',').join(', ')}]`,
+      }))
+      .concat({ call: 'row(3)', expectedResult: '[6728, 15104, 18184, 11744, 4056, 704, 48]' }),
+  },
+  {
     files: ['oeis/A401988/A401988.gp'],
     testCases: testCasesOf('any-lattice-rectangle-modular')
       .filter(({ lattice, rowCount, colCount }) => lattice === 'triangular' && rowCount === colCount && rowCount % 2 === 0 && rowCount <= MAX_TRIANGULAR_SIDE)
@@ -103,6 +113,7 @@ const ENTRY_PROGRAMS = {
   A402163: 'vector(5, n, a(n-1))',
   A402345: 'vector(12, n, a(n-1))',
   A402693: 'vector(6, n, a(n-1))',
+  A403080: 'concat(vector(4, n, row(n-1)))',
 };
 
 function runGp(programs, calls) {

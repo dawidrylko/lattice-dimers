@@ -53,6 +53,8 @@ A diagonal piece joins two cells of the same colour of the chessboard and a domi
 At most $2n^2 - 2n$ of the $2n^2$ pieces are diagonal. The cells with $r - c = d$ form a line that a diagonal piece never leaves, and the $2n$ lines with $d$ odd have an odd number of cells, $2n - |d|$. A domino covers two cells whose values of $r - c$ differ by one, so exactly one of its cells lies on an odd line, and every odd line needs a domino. A tiling therefore has at least $2n$ dominoes, and $j$ runs from $0$ to $n^2 - n$. When the OEIS was searched on 17 November 2026 by the terms of the rows for $n = 2$ and $n = 3$, and by the counts of the tilings with the most diagonal pieces, it had none of them.
 
 ```js run
+const fs = require('fs');
+const path = require('path');
 const reference = require('./js/solvers/any-lattice-rectangle-polynomial-bigint.js');
 const data = require('./js/core/cases');
 const stored = side =>
@@ -61,15 +63,24 @@ const total = side =>
   data.testCasesOf('any-lattice-rectangle-modular').find(t => t.lattice === 'triangular' && t.rowCount === side && t.colCount === side).expectedResult;
 const domino = side => data.testCasesOf('domino-rectangle-formula').find(t => t.rowCount === side && t.colCount === side).expectedResult;
 const factorial = m => (m <= 1 ? 1n : BigInt(m) * factorial(m - 1));
+const triangle = fs
+  .readFileSync(path.join(nb.context.root, 'oeis/A403080/b403080.txt'), 'utf-8')
+  .trim()
+  .split('\n')
+  .map(line => BigInt(line.split(' ')[1]));
 
 nb.rows = {};
 const rows = [];
+let offset = 0;
 
 for (let n = 0; n <= 10; n++) {
   const side = 2 * n;
   const board = { rowCount: side, colCount: side, lattice: 'triangular' };
+  const published = triangle.slice(offset, offset + n * n - n + 1);
   let coefficients;
   let source;
+
+  offset += n * n - n + 1;
 
   if (n <= 5) {
     coefficients = reference.calculateDiagonalPolynomial(board);
@@ -88,6 +99,7 @@ for (let n = 0; n <= 10; n++) {
     String(coefficients[0]) !== domino(side) && 'T(n, 0) is not A004003',
     coefficients.some((c, k) => k % 2 === 1 && c !== 0n) && 'an odd number of diagonal pieces',
     row.some((c, j) => j > last && c !== 0n) && `a tiling with more than ${2 * last} diagonal pieces`,
+    row.slice(0, last + 1).join() !== published.join() && 'the row differs from the A403080 b-file',
     row[last] !== factorial(2 * Math.floor(n / 2)) * factorial(2 * Math.ceil(n / 2)) && `T(n, n² − n) = ${row[last]}`,
     source === 'BigInt' && stored(side) && stored(side).expectedResult !== coefficients.join(',') && 'the BigInt row differs from spec/cases/',
   ].filter(Boolean);
@@ -107,7 +119,7 @@ for (let n = 0; n <= 10; n++) {
     peak,
     String(shown[peak]).length,
     source === 'BigInt' ? 'BigInt solver' : 'spec/cases/',
-    source === 'BigInt' && stored(side) ? 'the stored row, A401988 and A004003 (spec/cases/)' : 'A401988 and A004003 (spec/cases/)',
+    source === 'BigInt' && stored(side) ? 'A403080 b-file, the stored row, A401988 and A004003 (spec/cases/)' : 'A403080 b-file, A401988 and A004003 (spec/cases/)',
   ]);
 }
 
@@ -148,7 +160,7 @@ chart({
 });
 ```
 
-Every row the cell lists passes the same checks, and the cell stops the build when one fails: the sum is A401988, $T(n, 0)$ is A004003, every odd number of diagonal pieces has no tiling, no tiling has more than $2n^2 - 2n$ diagonal pieces, and the tilings with exactly that many number $(2\lfloor n/2 \rfloor)!\,(2\lceil n/2 \rceil)!$. The bound is proved above; the factorial count is an observation on these rows, not a proof. The last column of the table names what each row was compared with: a row the `BigInt` solver counted is also compared with the stored row of the same board. The chart draws the mean share of diagonal pieces among the $2n^2$ pieces of a uniformly random tiling against the side of the board; the section below tabulates it with the variance. The share rises with the side on these boards, and no limit is stated for the free board.
+Every row the cell lists passes the same checks, and the cell stops the build when one fails: the sum is A401988, $T(n, 0)$ is A004003, every odd number of diagonal pieces has no tiling, no tiling has more than $2n^2 - 2n$ diagonal pieces, and the tilings with exactly that many number $(2\lfloor n/2 \rfloor)!\,(2\lceil n/2 \rceil)!$. The bound is proved above; the factorial count is an observation on these rows, not a proof. The last column of the table names what each row was compared with: every row with its row of the b-file of A403080 under [`oeis/`](../../oeis), and a row the `BigInt` solver counted is also compared with the stored row of the same board. The chart draws the mean share of diagonal pieces among the $2n^2$ pieces of a uniformly random tiling against the side of the board; the section below tabulates it with the variance. The share rises with the side on these boards, and no limit is stated for the free board.
 
 ## How many pieces are diagonal
 
@@ -223,14 +235,21 @@ chart({
 });
 ```
 
+## PARI/GP
+
+The polynomial $P_{h,w}(x)$ and the rows of the triangle in [`oeis/A403080/A403080.gp`](../../oeis/A403080/A403080.gp), checked in CI against the test data up to $8 \times 8$.
+
+```js run
+print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A403080/A403080.gp'), 'utf-8').trim());
+```
+
 ## Verification
 
-The two solvers agree with each other in Rust, Python and JavaScript, with A004003 at $k = 0$ and with A401988 summed over $k$, on the rectangles of up to 20 cells with every tiling listed one by one, and on the king's graph and the square lattice with the domicule polynomial and the domino count. The numbering by diagonal pieces is checked against these counts up to $6 \times 6$, its first and last tiling of every $k$ for coverage, for the number of diagonal pieces and for the missing down-left diagonal, and on the $4 \times 4$ board for the order of the full numbering. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
+The two solvers agree with each other in Rust, Python and JavaScript, with A004003 at $k = 0$ and with A401988 summed over $k$, on the rectangles of up to 20 cells with every tiling listed one by one, and on the king's graph and the square lattice with the domicule polynomial and the domino count. The numbering by diagonal pieces is checked against these counts up to $6 \times 6$, its first and last tiling of every $k$ for coverage, for the number of diagonal pieces and for the missing down-left diagonal, and on the $4 \times 4$ board for the order of the full numbering. The PARI/GP program runs in CI against the same data. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
 ## The OEIS entries
 
-The triangle of these counts is not in the OEIS. Its column $k = 0$ and its row sums are:
-
+- [OEIS A403080](https://oeis.org/draft/A403080): the triangle of these counts on the $2n \times 2n$ board, a draft. Its b-file, rows $0, \dots, 10$, is [`oeis/A403080/b403080.txt`](../../oeis/A403080/b403080.txt).
 - [OEIS A004003](https://oeis.org/A004003): its column $k = 0$, $P(0)$.
 - [OEIS A401988](https://oeis.org/A401988): its row sums, $P(1)$.
 

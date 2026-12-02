@@ -138,6 +138,10 @@ name = "b402693"
 path = "../oeis/A402693/b402693.rs"
 
 [[bin]]
+name = "b403080"
+path = "../oeis/A403080/b403080.rs"
+
+[[bin]]
 name = "b399633"
 path = "../oeis/A399633/b399633.rs"
 
