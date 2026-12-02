@@ -187,10 +187,10 @@ const NOTES = [
   },
   {
     slug: 'triangular-lattice/rectangles-by-diagonal-pieces',
-    cells: 4, figures: 1,
+    cells: 5, figures: 1,
     group: 'Triangular lattice',
     h1: 'Diagonal pieces: triangular lattice tilings of the 2n × 2n board by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/cylinders-by-diagonal-pieces',
