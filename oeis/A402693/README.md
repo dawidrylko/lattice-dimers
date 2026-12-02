@@ -23,7 +23,7 @@ Approved 1 December 2026, revision #8.
 
 ## Notes
 
-Revision #2 is the saved draft before its b-file and links, revision #3 adds them, and revision #4 submits it unchanged. Revision #5 adds A399633, the $2n \times 2n$ torus, to the cross-references, and revision #6 submits it again. The b-file was uploaded as `b402693_1.txt` and installed as `b402693.txt` on approval (revision #8). The entry was approved at revision #7 with the text of #6.
+Revision #2 is the saved draft before its b-file and links, revision #3 adds them, and revision #4 submits it unchanged. Revision #5 adds A399633, the $2n \times 2n$ torus, to the cross-references. Revision #6 submits it again. The b-file was uploaded as `b402693_1.txt` and installed as `b402693.txt` on approval (revision #8). The entry was approved at revision #7 with the text of #6.
 
 The three generators are those of [A401988](../A401988/README.md), moved to the cylinder. They compute $\det K$ of the Kasteleyn matrix of the [PARI program](A402693.gp) modulo primes by banded elimination. They do it twice: once with the edges across the seam as they are, once with their signs flipped. The Chinese remainder theorem rebuilds both, and the larger one must be an exact square. The cylinder is planar, so one of the two Pfaffians is the number of tilings up to sign. The other is the difference between the tilings with an even and with an odd number of pieces across the seam.
 
