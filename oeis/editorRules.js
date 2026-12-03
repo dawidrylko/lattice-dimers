@@ -1169,22 +1169,10 @@ const ACCEPTED = [
     reason: `${APPROVED_AS_IS} (#6, Sean A. Irvine, 2026-11-09), before Andrew Howroyd removed the same formula from A402163`,
   },
   {
-    entry: 'A401670',
-    rule: 'links-notes-canonical',
-    match: 'notes/tori.html',
-    reason: "the published link names notes/tori.html, Jason Yuen's fix (#4); the notebook has since moved to notes/domicules/tori.html, to which tori.html redirects",
-  },
-  {
     entry: 'A401673',
     rule: 'comment-provenance',
     match: 'come from a transfer matrix in exact integers',
     reason: `${APPROVED_AS_IS} (#8, Sean A. Irvine, 2026-11-09), before Andrew Howroyd removed the same comment from A402163`,
-  },
-  {
-    entry: 'A401673',
-    rule: 'links-notes-canonical',
-    match: 'notes/diagonals.html',
-    reason: 'the published link names notes/diagonals.html, which redirects to notes/domicules/rectangles-by-diagonal-pieces.html',
   },
   {
     entry: 'A401988',
