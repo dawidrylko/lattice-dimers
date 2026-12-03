@@ -14,3 +14,7 @@ name = "A401673"
 
 [[lean_lib]]
 name = "TriangularKasteleyn"
+
+[[lean_lib]]
+name = "AxiomFixture"
+srcDir = "test"

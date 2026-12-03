@@ -1,46 +1,53 @@
-import KingEntropy
-import A401673
-import TriangularKasteleyn
-#print axioms KingEntropy.one_lt_c
-#print axioms KingEntropy.log_c_pos
-#print axioms KingEntropy.certV_one_le
-#print axioms KingEntropy.growth_log
-#print axioms KingEntropy.entropy_lower
-#print axioms KingEntropy.bound_lt_log_c_div_w
-#print axioms KingEntropy.mulVec_mono
-#print axioms KingEntropy.pow_entries_nonneg
-#print axioms KingEntropy.cw_iterate
-#print axioms KingEntropy.cw_lower
-#print axioms KingEntropy.pow_mulVec_iterate
-#print axioms KingEntropy.certV_eq_iterate_apply
-#print axioms KingEntropy.certV_eq_iterate
-#print axioms KingEntropy.cert_check
-#print axioms KingEntropy.certV_pos
-#print axioms KingEntropy.certV_eq_pow
-#print axioms KingEntropy.count_eq
-#print axioms KingEntropy.TR_mulVec
-#print axioms KingEntropy.TR_pow
-#print axioms KingEntropy.TR_nonneg
-#print axioms KingEntropy.c_nonneg
-#print axioms KingEntropy.cw_hyp
-#print axioms KingEntropy.transfer_growth
-#print axioms KingEntropy.pmCount_A239273
-#print axioms KingEntropy.transfer_eq_pmCount_w2
-#print axioms KingEntropy.transfer_eq_pmCount_w3
-#print axioms KingEntropy.transfer_eq_pmCount_w4
-#print axioms KingEntropy.superadditive_small
-#print axioms KingEntropy.transfer_eq_pmCount_w6
-#print axioms KingEntropy.superadditive_w6
-#print axioms A401673.count_zero
-#print axioms A401673.count_two
-#print axioms A401673.T_top
-#print axioms A401673.T_top_sub_one
-#print axioms A401673.four_dvd_hCount
-#print axioms A401673.row_partner
-#print axioms A401673.band_two
-#print axioms TriangularKasteleyn.row_upper
-#print axioms TriangularKasteleyn.row_lower
-#print axioms TriangularKasteleyn.col_upper
-#print axioms TriangularKasteleyn.col_lower
-#print axioms TriangularKasteleyn.row_hole
-#print axioms TriangularKasteleyn.col_hole
+import Lean
+
+open Lean
+
+def allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+
+def moduleOf (f : System.FilePath) : Option Name := do
+  guard (f.extension == some "lean" && f.toString != "./Axioms.lean")
+  let stem ← f.fileStem
+  let dirs := ((f.parent.map (·.components)).getD []).filter (· != ".")
+  return (dirs ++ [stem]).foldl Name.mkStr .anonymous
+
+def discover : IO (Array Name) := do
+  let files ← System.FilePath.walkDir "." fun d =>
+    pure !((d.fileName.getD "").startsWith "." || d.toString == "./test")
+  return (files.filterMap moduleOf).qsort (·.toString < ·.toString)
+
+abbrev GateM := StateT Environment IO
+
+instance : MonadEnv GateM where
+  getEnv := get
+  modifyEnv := modify
+
+def main (args : List String) : IO UInt32 := do
+  let mods ← if args.isEmpty then discover else pure (args.toArray.map String.toName)
+  if mods.isEmpty then
+    IO.eprintln "no modules to check"
+    return 1
+  IO.println s!"modules: {mods.toList}"
+  initSearchPath (← findSysroot)
+  let env ← importModules (mods.map ({ module := · })) {}
+  let names := env.header.moduleNames
+  let decls := env.constants.fold (init := #[]) fun acc n _ =>
+    match env.getModuleIdxFor? n with
+    | some i => if mods.contains names[i.toNat]! then acc.push n else acc
+    | none => acc
+  let decls := decls.qsort (·.toString < ·.toString)
+  let mut bad := #[]
+  let mut used : NameSet := {}
+  for n in decls do
+    let axs ← (collectAxioms n : GateM _).run' env
+    for a in axs do used := used.insert a
+    if let some (.thmInfo _) := env.find? n then
+      if !n.isInternalDetail then IO.println s!"{n}: {axs.toList}"
+    let off := axs.filter (!allowed.contains ·)
+    if !off.isEmpty then bad := bad.push (n, off)
+  for (n, off) in bad do IO.println s!"FAIL {n} depends on {off.toList}"
+  IO.println s!"checked {decls.size} declarations in {mods.size} modules, axioms used: {used.toList}"
+  if bad.isEmpty then
+    IO.println s!"every declaration stays within {allowed.toList}"
+    return 0
+  IO.println s!"{bad.size} declarations depend on an axiom outside {allowed.toList}"
+  return 1
