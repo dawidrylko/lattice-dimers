@@ -29,7 +29,7 @@ def lower (h x y : Nat) : List (Edge × Bool) :=
 def hole (w : Nat) : List (Edge × Bool) :=
   (List.range w).map (fun y => (⟨0, y, 1⟩, true))
 
-theorem row_upper (h w x y : Nat) (fr fc : Bool) (hy : y < w) (hw : y + 1 < w ∨ w % 2 = 0) :
+theorem row_upper (h w x y : Nat) (fr fc : Bool) (hy : y < w) :
     ccwCount (fwd rowRule h w fr fc) (upper w x y) % 2 = 1 := by
   by_cases hl : y + 1 < w
   · have hc : (y + 1) % w = y + 1 := Nat.mod_eq_of_lt hl
@@ -39,12 +39,10 @@ theorem row_upper (h w x y : Nat) (fr fc : Bool) (hy : y < w) (hw : y + 1 < w �
     cases fr <;> cases fc <;>
     simp [ccwCount, upper, fwd, rowRule, crossesRows, crossesCols, hc, hx, hn, hr]
   · have he : y + 1 = w := by omega
-    have hc : (y + 1) % w = 0 := by rw [he, Nat.mod_self]
-    have hn : 0 + 1 ≠ w := by omega
     by_cases hr : x + 1 = h <;>
     rcases Nat.mod_two_eq_zero_or_one x with hx | hx <;>
     cases fr <;> cases fc <;>
-    simp [ccwCount, upper, fwd, rowRule, crossesRows, crossesCols, hx, he, hn, hr]
+    simp [ccwCount, upper, fwd, rowRule, crossesRows, crossesCols, hx, he, hr]
 
 theorem col_upper (h w x y : Nat) (fr fc : Bool) (hy : y < w) (hw : y + 1 < w ∨ w % 2 = 0) :
     ccwCount (fwd colRule h w fr fc) (upper w x y) % 2 = 0 := by
@@ -80,7 +78,7 @@ theorem row_lower (h w x y : Nat) (fr fc : Bool) (hx : x < h) (hh : x + 1 < h �
     cases fr <;> cases fc <;>
     simp [ccwCount, lower, fwd, rowRule, crossesRows, crossesCols, hx2, he, hn, hr]
 
-theorem col_lower (h w x y : Nat) (fr fc : Bool) (hx : x < h) (hh : x + 1 < h ∨ h % 2 = 0) :
+theorem col_lower (h w x y : Nat) (fr fc : Bool) (hx : x < h) :
     ccwCount (fwd colRule h w fr fc) (lower h x y) % 2 = 0 := by
   by_cases hl : x + 1 < h
   · have hc : (x + 1) % h = x + 1 := Nat.mod_eq_of_lt hl
@@ -90,11 +88,10 @@ theorem col_lower (h w x y : Nat) (fr fc : Bool) (hx : x < h) (hh : x + 1 < h �
     cases fr <;> cases fc <;>
     simp [ccwCount, lower, fwd, colRule, crossesRows, crossesCols, hc, hy2, hn, hr]
   · have he : x + 1 = h := by omega
-    have hn : 0 + 1 ≠ h := by omega
     by_cases hr : y + 1 = w <;>
     rcases Nat.mod_two_eq_zero_or_one y with hy2 | hy2 <;>
     cases fr <;> cases fc <;>
-    simp [ccwCount, lower, fwd, colRule, crossesRows, crossesCols, hy2, he, hn, hr]
+    simp [ccwCount, lower, fwd, colRule, crossesRows, crossesCols, hy2, he, hr]
 
 theorem ccwCount_append (o : Edge → Bool) (a b : List (Edge × Bool)) :
     ccwCount o (a ++ b) = ccwCount o a + ccwCount o b := by
