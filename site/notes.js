@@ -313,6 +313,10 @@ async function renderNote(markdown, { resolveLink, context, sectionAliases = {} 
       continue;
     }
 
+    if (/^#{4,} /.test(line)) {
+      throw new Error(`Note "${title}" has a heading deeper than ###, which the notes do not render: ${line}`);
+    }
+
     const heading = line.match(/^(#{1,3}) (.*)$/);
 
     if (heading) {

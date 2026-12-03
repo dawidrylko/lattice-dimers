@@ -762,6 +762,14 @@ const figureTestCases = [
     run: () => figureCell("figure('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"20\"></svg>', 'a <b>', { highlight: true });").then(({ html }) => /<figure id="figure-\d+" class="tiling output highlight" style="--width: 40px; --pad: 12px"><div class="sheet"><svg/.test(html) && html.includes('<figcaption>a &lt;b&gt;</figcaption>')),
   },
   {
+    name: 'a heading deeper than ###, which used to loop until the heap ran out',
+    run: () =>
+      renderNote(['# Note', '', '#### Deep', '', 'Text.', ''].join('\n'), { resolveLink: target => target, context: {} }).then(
+        () => false,
+        error => error.message.includes('deeper than ###'),
+      ),
+  },
+  {
     name: 'something that is not a drawing',
     run: () => figureCell("figure('<script>alert(1)</script>');").then(() => false, error => error.message.includes('takes an SVG drawing')),
   },
