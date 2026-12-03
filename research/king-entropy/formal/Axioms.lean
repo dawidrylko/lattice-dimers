@@ -1,5 +1,6 @@
 import KingEntropy
 import A401673
+import TriangularKasteleyn
 #print axioms KingEntropy.one_lt_c
 #print axioms KingEntropy.log_c_pos
 #print axioms KingEntropy.certV_one_le
@@ -37,3 +38,9 @@ import A401673
 #print axioms A401673.four_dvd_hCount
 #print axioms A401673.row_partner
 #print axioms A401673.band_two
+#print axioms TriangularKasteleyn.row_upper
+#print axioms TriangularKasteleyn.row_lower
+#print axioms TriangularKasteleyn.col_upper
+#print axioms TriangularKasteleyn.col_lower
+#print axioms TriangularKasteleyn.row_hole
+#print axioms TriangularKasteleyn.col_hole

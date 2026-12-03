@@ -1,5 +1,5 @@
 name = "KingEntropy"
-defaultTargets = ["KingEntropy", "A401673"]
+defaultTargets = ["KingEntropy", "A401673", "TriangularKasteleyn"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,6 @@ name = "KingEntropy"
 
 [[lean_lib]]
 name = "A401673"
+
+[[lean_lib]]
+name = "TriangularKasteleyn"

@@ -1,4 +1,4 @@
-# Lean proofs: the king entropy lower bound (pilot) and A401673
+# Lean proofs: the king entropy lower bound (pilot), A401673 and the triangular sign rule
 
 A Lean 4 and Mathlib formalization of part of the lower bound in [`proofs/lower-bound.md`](../proofs/lower-bound.md), for one strip width, w = 6. It builds with Lean v4.36.0 and Mathlib v4.36.0, and every theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound` (`Axioms.lean`). There is no `sorry` and no `native_decide`: every computation is checked by the kernel with `decide +kernel` or by `norm_num`.
 
@@ -47,6 +47,21 @@ Without horizontal pieces, rows 2k and 2k + 1 match each other (`row_partner`), 
 The tilings with two vertical pieces are then the boards `Ψ (k, s, t)` with s ≤ t < n, vertical pieces at columns 2s and 2t + 1 of band k, which gives m · n(n + 1)/2 of them.
 
 `check_a401673.py` counts the same tilings independently, by a transfer over the cells in row order that keeps the number of straight pieces up to 2: `python3 -I check_a401673.py 12` checks all 144 boards up to 24 x 24 in about 11 s on an Apple M4, and the `Lean` job of CI runs it.
+
+## The triangular sign rule
+
+`TriangularKasteleyn.lean` checks the face counts of the written proof in [Kasteleyn orientation](../../../notes/triangular-lattice/01-rectangles.md#kasteleyn-orientation) and [The seam](../../../notes/triangular-lattice/02-cylinders.md#the-seam): that the signs of [`A401988.gp`](../../../oeis/A401988/A401988.gp) and of the Pfaffian solver give every triangle an odd number of edges oriented one way around it. It imports nothing beyond the Lean core.
+
+An edge is a cell (x, y) and a step k: 0 down to (x + 1, y), 1 right to (x, y + 1), 2 diagonal to (x + 1, y + 1). `rowRule` is true when the program puts +1 on the edge, so that it points along its step: every step except down and right from an even row. `colRule` is the same with the column in place of the row, the rule the solver takes when the number of rows is odd. `fwd` negates the edges across the row seam when `fr` is set and across the column seam when `fc` is set. A face is a list of its edges in counterclockwise order, each with a flag that is true when the counterclockwise walk follows the step, and `ccwCount` counts the edges that point counterclockwise. `upper w x y` and `lower h x y` are the two triangles of the unit square at (x, y), with the next column and row taken modulo w and h, and `hole w` is row 0 walked with y increasing.
+
+| Theorem | Statement |
+| --- | --- |
+| `row_upper`, `row_lower` | under `rowRule` every triangle has an odd number of counterclockwise edges, for any seam signs |
+| `col_upper`, `col_lower` | under `colRule` every triangle has an even number of counterclockwise edges, so an odd number of clockwise ones |
+| `row_hole` | under `rowRule` row 0 has one edge pointing along y with the column seam negated and none without |
+| `col_hole` | under `colRule`, with w even, row 0 has w/2 − 1 edges pointing along y with the column seam negated and w/2 without |
+
+The hypotheses: the triangle lies on the board (y < w, x < h), and where it crosses a seam, the circumference w (`upper`, the column rule) or the number of rows h (`lower`) is even, so that the pattern of period 2 closes. A rectangle is the case where no triangle crosses a seam. Two steps stay in the written proof: that these lists are the faces of the board in counterclockwise order, and Lemma 8.3.3 of Lovász and Plummer, which turns the face counts into the Pfaffian.
 
 ## Build
 
