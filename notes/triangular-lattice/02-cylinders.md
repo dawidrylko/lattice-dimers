@@ -15,13 +15,13 @@ figure(svgs, `4 of the ${total} tilings of the triangular lattice on the cylinde
 
 ## The Pfaffian solver
 
-[`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates a matrix of $wh \times wh$ entries. The cylinder is a planar graph, so by Kasteleyn's theorem [2] a sign on every edge makes the number of tilings the absolute value of the Pfaffian of a skew-symmetric matrix. The solver computes two Pfaffians, one with the edges across the seam as they are and one with their signs flipped. On every board checked, one of the two is the count up to sign and the other the difference between the tilings with an even and with an odd number of pieces across the seam, so the solver returns the larger absolute value. Inside the board it uses the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp), alternating by rows or, when the number of rows is odd, by columns.
+[`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates a matrix of $wh \times wh$ entries. The cylinder is a planar graph, so by Kasteleyn's theorem [2] a sign on every edge makes the number of tilings the absolute value of the Pfaffian of a skew-symmetric matrix. The solver computes two Pfaffians, one with the edges across the seam as they are and one with their signs flipped. One of the two is the count up to sign and the other the difference between the tilings with an even and with an odd number of pieces across the seam ([The seam](#the-seam) proves it), so the solver returns the larger absolute value. Inside the board it uses the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp), alternating by rows or, when the number of rows is odd, by columns.
 
 ```math
 a = \max\bigl( \lvert \mathrm{Pf}\, K_0 \rvert,\ \lvert \mathrm{Pf}\, K_1 \rvert \bigr)
 ```
 
-Here $K_0$ is the skew-symmetric matrix of the edge signs of the board, $wh \times wh$ entries with $K_{uv} = -K_{vu} = \pm 1$ on every edge $uv$, and $K_1$ is $K_0$ with the signs of the edges across the seam flipped. $\mathrm{Pf}$ is the Pfaffian, and $a$ is the number of tilings.
+Here $K_0$ is the skew-symmetric matrix of the edge signs of the board, $wh \times wh$ entries with $K_{uv} = -K_{vu}$ the sum of the signs $\pm 1$ of the edges from $u$ to $v$ (one edge, except at circumference 2), and $K_1$ is $K_0$ with the signs of the edges across the seam flipped. $\mathrm{Pf}$ is the Pfaffian, and $a$ is the number of tilings.
 
 The solver counts modulo primes. They are below $2^{31}$ in Rust and Python and below $2^{26}$ in JavaScript, where a sum of two products of residues has to stay exact in a double. The Chinese remainder theorem rebuilds the count, and one more prime checks it.
 
@@ -147,6 +147,42 @@ chart({
 print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A402693/A402693.gp'), 'utf-8').trim());
 ```
 
+### The seam
+
+This section proves the statement of [The Pfaffian solver](#the-pfaffian-solver): one of the two Pfaffians is $\pm a$, and the other is the signed difference by the parity of the pieces across the seam. The same holds for the two determinants of [`A402693.gp`](../../oeis/A402693/A402693.gp).
+
+Two sign rules occur. The row rule of `A401988.gp` puts $-1$ on the steps down and right out of a cell of an even row. The column rule does the same for a cell of an even column. The solver takes the row rule when the number of rows $h$ is even and the column rule when it is odd. In the second case a tiling needs an even circumference $w$.
+
+The cell $(x, y)$ is drawn at radius $1 + x$ and at the angle $2\pi y / w$ counterclockwise from the bottom of the circle. The rows go outwards and the columns counterclockwise. This drawing is the image of the drawing at $(u, v) = (y, -x)$ of [Kasteleyn orientation](01-rectangles.md#kasteleyn-orientation) under the map $(u, v) \mapsto (1 - v)(\sin(2\pi u/w), -\cos(2\pi u/w))$. The map is one to one on $0 \le u < w$, and its Jacobian is $2\pi(1 - v)/w > 0$. So it keeps the counterclockwise order of every triangle, at the seam as anywhere else.
+
+The steps right and down-right out of column $w - 1$ cross the seam into column 0. The bounded faces are the triangles of every unit square, those across the seam included, and the disc inside row 0. The face outside row $h - 1$ is unbounded.
+
+The triangles keep the counts of the rectangle. The row rule does not look at the column. Under the column rule $w$ is even, so columns $w - 1$ and 0 have the parities of any two neighbours. A triangle across the seam has exactly two edges that cross it. For the upper one these are the horizontal edge and the diagonal out of $(x, w - 1)$. For the lower one they are the diagonal out of $(x, w - 1)$ and the horizontal edge out of $(x + 1, w - 1)$. Flipping the signs on the seam changes its count by 0 or 2, so the parity stays.
+
+Thus every triangle has an odd number of counterclockwise edges under the row rule and an odd number of clockwise ones under the column rule, with or without the flip. In [`TriangularKasteleyn.lean`](../../research/king-entropy/formal/TriangularKasteleyn.lean) these are `row_upper`, `row_lower`, `col_upper` and `col_lower`, for any seam signs. `col_upper` needs the even $w$ at the seam.
+
+The disc is bounded by the $w$ horizontal edges of row 0. Walked counterclockwise, $y$ increases, and the last edge, out of $(0, w - 1)$, crosses the seam. Under the row rule row 0 is even, so all $w$ edges point back. The disc has 0 counterclockwise edges as it is and 1 with the seam flipped (`row_hole`). So the flipped matrix $K_1$ gives every bounded face an odd number of counterclockwise edges, and Lemma 8.3.3 of [2] applies to it in the mirror image.
+
+Under the column rule the edges out of odd columns point along $y$. Column $w - 1$ is odd, so the disc has $w/2$ counterclockwise edges as it is and $w/2 - 1$ with the seam flipped (`col_hole`). That leaves $w/2$ or $w/2 + 1$ clockwise ones. The lemma applies to $K_0$ when $w \equiv 2 \pmod 4$ and to $K_1$ when $w \equiv 0 \pmod 4$.
+
+Let $K_\ast$ be the matrix the lemma applies to and $K'$ the other one. Every tiling has the same sign $\varepsilon$ in $\mathrm{Pf}\, K_\ast$, so $\mathrm{Pf}\, K_\ast = \varepsilon a$. $K'$ differs from $K_\ast$ only by the factor $-1$ on the edges across the seam. A tiling with $c$ pieces across the seam therefore has its term multiplied by $(-1)^c$.
+
+Hence $\mathrm{Pf}\, K' = \varepsilon (E - O)$, where $E$ and $O$ count the tilings with an even and an odd number of pieces across the seam. Since $\lvert E - O \rvert \le E + O = a$, the count is the larger absolute value. With $\det K = (\mathrm{Pf}\, K)^2$ the same holds for the determinants of `A402693.gp`. Its boards are $2n \times 2n$, so it takes the row rule, and the flipped seam gives $a(n)^2$.
+
+At $w = 2$ two edges join $(x, 0)$ and $(x, 1)$, one of them across the seam, and the entry of $K$ is their sum. The Pfaffian is multilinear in the entries. It runs over the tilings with the two edges as different pieces, which is how the solver counts. Lovász and Plummer [2] allow parallel lines in a graph unless they say otherwise (Basic Terminology, at the start of the book). Lemma 8.3.3 and Theorem 8.3.2 do not exclude them, so the argument covers this plane multigraph. The boards with $w = 2$ are also checked against A002605.
+
+### Triangles of the torus
+
+On the torus the rows close as well. The steps down and down-right out of row $h - 1$ cross a second seam into row 0. Each triangle across it again has exactly two crossing edges. For the upper one these are the diagonal out of $(h - 1, y)$ and the vertical edge out of $(h - 1, y + 1)$. For the lower one they are the vertical edge and the diagonal out of $(h - 1, y)$. Flipping that seam keeps every parity too.
+
+The column rule does not look at the row. The row rule is taken only for an even $h$, so rows $h - 1$ and 0 have the parities of any two neighbours. Every triangle of the torus therefore has the counts above, for all four seam signs. `row_lower` needs the even $h$ at the row seam.
+
+This is the face condition only. A torus is not planar, so Lemma 8.3.3 does not apply, and the four Pfaffians need a theorem for the torus.
+
+### Squares of the domino boards
+
+The [domino cylinders](../dominoes/02-cylinders.md) and [tori](../dominoes/03-tori.md) use the same signs without the diagonals. Their unit square is the union of the two triangles above. The diagonal points counterclockwise in the upper triangle and clockwise in the lower one. So the square has as many counterclockwise edges as the two triangles together, minus 1. That number is odd under both rules, so a square has an odd number of edges pointing either way, on the cylinder and on the torus. The disc is the same row 0, so the choice between $K_0$ and $K_1$ and the rest of the argument are unchanged.
+
 ## Verification
 
 The `BigInt` solver agrees with A002605, and the modular and the Pfaffian solver with the `BigInt` one at $h = 8$. The Pfaffian solver also agrees with A402693 up to $20 \times 20$ and at $40 \times 40$, the largest board it takes. `FULL_CASES=1 node --test js/test/conformance.test.js` runs the triangular cylinders of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three of them.
@@ -158,7 +194,7 @@ The table lists each mathematical statement of this notebook with its [claim sta
 | claim | status | evidence | route |
 | --- | --- | --- | --- |
 | A planar graph has signs on its edges that make its number of perfect matchings $\lvert \mathrm{Pf}\, K \rvert$. | cited | Lovász and Plummer [2], Lemma 8.3.3 and Theorem 8.3.4 | none |
-| With the signs of `A401988.gp` inside the board, one of $\mathrm{Pf}\, K_0$ and $\mathrm{Pf}\, K_1$ is $\pm a$ and the other is the difference between the tilings with an even and with an odd number of pieces across the seam, so $a$ is the larger absolute value. | checked | the Pfaffian solver agrees with the `BigInt` solver at $h = 8$ for $w \le 8$ and on the squares up to $8 \times 8$ ([The counts](#the-counts)); the b-file of A402693, up to $20 \times 20$ and at $40 \times 40$, comes from the same two determinants | written proof: planarity gives some Kasteleyn orientation, not that these signs with the seam flipped are one; the triangular sign rule is the next proof |
+| With the signs of `A401988.gp` inside the board, one of $\mathrm{Pf}\, K_0$ and $\mathrm{Pf}\, K_1$ is $\pm a$ and the other is the difference between the tilings with an even and with an odd number of pieces across the seam, so $a$ is the larger absolute value. | proved in writing | [The seam](#the-seam) with Lemma 8.3.3 of [2]; the counts of the triangles and of row 0 in Lean (`row_upper`, `row_lower`, `col_upper`, `col_lower`, `row_hole`, `col_hole` in [`TriangularKasteleyn.lean`](../../research/king-entropy/formal/TriangularKasteleyn.lean); hypotheses: the triangle and the row lie on the board, and $w$ is even where the column rule meets the seam); also the Pfaffian solver agrees with the `BigInt` solver at $h = 8$ for $w \le 8$ and on the squares up to $8 \times 8$ ([The counts](#the-counts)) | Lean: the face counts are there; the annulus drawing and Lemma 8.3.3 are not formalized here |
 | The row transfer and the cell-by-cell scan count the tilings of the cylinder. | checked | the three solvers agree at $h = 8$ for $w \le 8$ ([The counts](#the-counts)); `FULL_CASES=1` runs [`any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three | Lean: a combinatorial transfer identity |
 | The cylinders of circumference 2 are A002605 shifted by one. | checked | for $h \le 8$ against the recurrence of A002605 ([The counts](#the-counts)) | Lean: a transfer matrix with two states |
 | $\ln a / (2n)^2$ of the $2n \times 2n$ cylinder lies above $s$ at $2 \times 2$ and rises towards $s$ from below from $4 \times 4$ on. | estimated | the chart of [The counts](#the-counts), $2n \le 20$, in floating point, with $s$ from [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | written proof: the surface term of the cylinder, not derived here |
