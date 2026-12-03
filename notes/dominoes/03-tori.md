@@ -17,7 +17,7 @@ figure(svgs, `4 of the ${total} domino tilings of the 8 × 8 torus.`);
 
 [`any-lattice-cylinder-torus-pfaffian.js`](../../js/solvers/any-lattice-cylinder-torus-pfaffian.js) counts in polynomial time: it eliminates matrices of $wh \times wh$ entries. A torus is not planar, so Kasteleyn's theorem gives no single Pfaffian. Kasteleyn [1] showed for the square lattice that four are enough, one per pair of signs on the edges across the two seams: the count is half of the sum of three of them minus the fourth.
 
-Which one is subtracted depends on the choice of the signs, so the solver forms all four such combinations. Each adds the numbers of tilings in four classes, by the parities of the dominoes across the two seams, with a sign per class. In one combination the four signs agree, so the solver returns the largest absolute value. Let $K_{\sigma\tau}$ be the skew-symmetric matrix of the board with the sign $\sigma$ on the edges across the row seam and $\tau$ on those across the column seam, $\sigma, \tau \in \{+, -\}$. Then
+Which one is subtracted depends on the choice of the signs, so the solver forms all four such combinations. Each adds the numbers of tilings in four classes, by the parities of the dominoes across the two seams, with a sign per class. On every board checked, the four signs agree in one combination, so the solver returns the largest absolute value. Let $K_{\sigma\tau}$ be the skew-symmetric matrix of the board with the sign $\sigma$ on the edges across the row seam and $\tau$ on those across the column seam, $\sigma, \tau \in \{+, -\}$. Then
 
 ```math
 a(w, h) = \max_{\sigma,\tau} \left\lvert \frac{1}{2} \Bigl( \sum_{\sigma',\tau'} \mathrm{Pf}\, K_{\sigma'\tau'} - 2\, \mathrm{Pf}\, K_{\sigma\tau} \Bigr) \right\rvert
@@ -141,6 +141,17 @@ if (!rows.some(r => pfaffian(r).some(Boolean))) {
 ## Verification
 
 The three cylinder and torus solvers agree with each other and with [OEIS A335586](https://oeis.org/A335586) and [OEIS A253678](https://oeis.org/A253678), and the modular and the Pfaffian solver also with [OEIS A281679](https://oeis.org/A281679). `FULL_CASES=1 node --test js/test/conformance.test.js` runs the tori of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through all three solvers and those of `spec/cases/any-lattice-cylinder-torus-modular.json` through the modular one, all but the 18 × 18 and 20 × 20 tori, whose counts that file copies from A335586. The Pfaffian solver counts these two as well: [`spec/cases/any-lattice-cylinder-torus-pfaffian.json`](../../spec/cases/any-lattice-cylinder-torus-pfaffian.json) holds terms of A335586 up to the 40 × 40 torus, and they agree with the b-file of the entry as it stood on 18 November 2026.
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| On the square lattice torus with Kasteleyn's orientation, the count is half of the sum of three of the four Pfaffians minus the fourth. | cited | Kasteleyn [1], equation (23) | none |
+| With the signs of `A401988.gp` inside the board, one of the four combinations gives the four classes of seam parities the same sign, so $a(w, h)$ is the largest absolute value. | checked | the Pfaffian solver agrees with the terms of A335586 up to the $40 \times 40$ torus in [`any-lattice-cylinder-torus-pfaffian.json`](../../spec/cases/any-lattice-cylinder-torus-pfaffian.json), with A253678 and A281679, and with the `BigInt` and the modular solver up to $8 \times 8$ and $12 \times 12$ ([Verification](#verification)) | written proof: [1] covers Kasteleyn's orientation, not these signs |
+| The torus count is the trace of the $h$-th power of the row transfer, and the cell-by-cell scan gives it with one run per class of rotations, and of mirror images on the square lattice and the king's graph, weighted by the size of the class. | checked | the three solvers agree up to $8 \times 8$, the modular and the Pfaffian one up to $12 \times 12$, and with A335586, A253678 and A281679 ([Verification](#verification)) | Lean: a combinatorial transfer identity |
+| $\ln a(n) / (2n)^2$ lies above $G/\pi$ and falls towards it. | estimated | the chart of [The counts](#the-counts), $2n \le 20$, in floating point; the limit $G/\pi$ from Kasteleyn [1] | written proof: the finite-size expansion of the square lattice torus, not cited here |
 
 ## The OEIS entries
 

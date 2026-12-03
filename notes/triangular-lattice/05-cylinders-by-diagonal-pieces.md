@@ -118,6 +118,18 @@ for (const { side, diagonals } of stored.slice(0, 4)) {
 
 The two solvers agree with each other in Rust, Python and JavaScript, with the domino count of `any-lattice-cylinder-torus-bigint` at $k = 0$ and with its triangular count summed over $k$, on the cylinders of up to 20 cells with every tiling listed one by one, and on the king's graph with the domicule polynomial. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $P(0)$ is the domino count and $P(1)$ the count of the triangular lattice on the same cylinder. | proved in writing | the definition of $P$ in [The problem](#the-problem) | none |
+| On an even circumference the number of diagonal pieces is even. | proved in writing | the chessboard argument of [The counts](#the-counts); the build finds no odd $k$ on the stored cylinders up to $14 \times 14$ | none |
+| The $n \times n$ cylinder with $n$ even has exactly one tiling with only diagonal pieces. | proved in writing | the path argument of [The counts](#the-counts); the build checks it for even $n \le 14$ | none |
+| The polynomial transfer, with the weight $x$ on the move down and to the right, counts the tilings by their number of diagonal pieces. | checked | the two solvers agree in three languages and with a listing of every tiling of the cylinders up to 20 cells ([Verification](#verification)); for even $n \le 14$ the sums agree with the Pfaffian solver on the triangular lattice and $T(0)$ with it on the square lattice ([The counts](#the-counts)) | Lean: a combinatorial transfer identity |
+| The mean share of diagonal pieces rises with the side on these boards. | estimated | the chart of [The counts](#the-counts), even $n \le 14$ | stays open: it is stated only for the boards shown |
+
 ## The OEIS entries
 
 The OEIS has no entry for these counts.

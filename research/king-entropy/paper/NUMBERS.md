@@ -170,7 +170,7 @@ computation from the listed values, done in `src/derived.py` unless stated other
 
 | number | file | script |
 | --- | --- | --- |
-| 90 boards, w = 3...6, h = 1...4; 18×18, 20×20 | `out/out_validate.txt` (sections 1, 2) | `src/validate.py` |
+| 90 boards, w = 3...5 with h = 1...4 and w = 6 with h = 1...3; 18×18, 20×20 | `out/out_validate.txt` (sections 1, 2) | `src/validate.py` |
 | 10⁻¹⁶ (square lattice) | `out/out_validate.txt` (section 3, max\|diff\| ≤ 6.0e-17) | `src/validate.py` |
 | 1848358752, 1852300296658080, 57261989986381118073728 | `out/out_validate.txt` (section 4) | `src/validate.py` |
 | 0.428594537464959, 0.428594537464956, 2.9·10⁻¹⁵ | `out/out_validate.txt` (section 4) | `src/validate.py` |

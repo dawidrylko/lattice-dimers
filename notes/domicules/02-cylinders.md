@@ -47,7 +47,7 @@ For fixed $w$ the counts grow like $\lambda_w^h$, with $\lambda_w$ the leading e
 
 The column `checked against` names what the cell compared the counts of each row with, and the cell stops the build on a mismatch. Every row is compared at $h = 8$ with the modular solver and at $h = 2$ with [OEIS A062510](https://oeis.org/A062510) [2]. The row $w = 2$ is compared at every height with [OEIS A002532](https://oeis.org/A002532), and the square boards, $w = h = 2$ to $8$, with the b-file of [OEIS A402163](https://oeis.org/A402163), kept in [`oeis/A402163/b402163.txt`](../../oeis/A402163/b402163.txt). The terms of the first two entries are those of 1 November 2026.
 
-The second table lists the $2n \times 2n$ cylinders, A402163, as the modular solver stored them in `spec/cases/` up to $20 \times 20$, each compared with the b-file of the entry and up to $8 \times 8$ with the `BigInt` solver. The chart draws the entropy per cell, $\ln a(n) / (2n)^2$, of the whole b-file, up to $22 \times 22$, against the side $2n$. The dashed line is the entropy per site $s = 0.5655\ldots$ of the king's graph, read from `research/king-entropy/data/errbar.json`. The two open edges keep every point below it, and the points rise towards it from $4 \times 4$ on.
+The second table lists the $2n \times 2n$ cylinders, A402163, as the modular solver stored them in `spec/cases/` up to $20 \times 20$, each compared with the b-file of the entry and up to $8 \times 8$ with the `BigInt` solver. The chart draws the entropy per cell, $\ln a(n) / (2n)^2$, of the whole b-file, up to $22 \times 22$, against the side $2n$. The dashed line is the entropy per site $s = 0.5655\ldots$ of the king's graph, read from `research/king-entropy/data/errbar.json`. Every point lies below it, and the points rise towards it from $4 \times 4$ on.
 
 ```js run
 const fs = require('fs');
@@ -181,6 +181,18 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A40
 ## Verification
 
 The `BigInt` solver agrees with the OEIS entries below and the modular solver with the `BigInt` one at $h = 8$, the PARI/GP program runs in CI against the king's graph cylinders of the test data, and `FULL_CASES=1 node --test js/test/conformance.test.js` runs the king's graph cylinders of [`spec/cases/any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through both of them.
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The row transfer and the cell-by-cell scan, with one extra bit for the move of $2w - 1$ cells when $w \ge 3$, count the tilings of the cylinder. | checked | the two solvers agree at $h = 8$ for $w \le 8$ ([The counts](#the-counts)); `FULL_CASES=1` runs [`any-lattice-cylinder-torus-bigint.json`](../../spec/cases/any-lattice-cylinder-torus-bigint.json) through both; the extra bit in [The Modular solver](#the-modular-solver) | Lean: a combinatorial transfer identity |
+| The cylinders of circumference 2 are A002532, $a(h) = 2a(h-1) + 5a(h-2)$. | checked | for $h \le 8$ ([The counts](#the-counts)) | Lean: a transfer matrix with two states |
+| The cylinders of height 2 are A062510, $2^{w+1} + (-1)^w$. | checked | for $2 \le w \le 8$ ([The counts](#the-counts)) | written proof: a transfer around a ring of $w$ cells |
+| For fixed $w$ the counts grow like $\lambda_w^h$, with $\lambda_w$ the leading eigenvalue of the cylinder transfer matrix. | open | [the paper](https://dawidrylko.github.io/lattice-dimers/papers/king-entropy.pdf) [1] defines $\lambda_w$ by sectors and computes it; no growth statement is proved | written proof: Perron-Frobenius on the sector of the empty row, which needs that sector to be primitive |
+| $\ln a / (2n)^2$ of the $2n \times 2n$ cylinder lies below $s$ and rises towards it from $4 \times 4$ on. | estimated | the b-file of A402163, $2n \le 22$, in floating point: from $4 \times 4$ on the values lie below the certified lower bound 0.5453 of [`lower-bound.md`](../../research/king-entropy/proofs/lower-bound.md), at $2 \times 2$ only below the estimate of [`errbar.json`](../../research/king-entropy/data/errbar.json) | written proof: superadditivity does not split a cylinder into squares, and the domino cylinders $2 \times 2$ and $4 \times 4$ lie above their limit |
 
 ## The OEIS entries
 

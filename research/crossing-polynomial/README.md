@@ -127,6 +127,21 @@ python3 check.py even-a 2 > out/check-even-a.txt
 
 and the same for `even-b`, `full`, `odd` and `ng`. The Research job of the continuous integration reruns `full`, `ng`, `odd` and `even-b` and compares them with the outputs here. The full boards also agree with the solvers: the rectangles 3 × 4 and 4 × 4 give the sums 15 and 92 with the crossing sign that `js/test/core.test.js` expects.
 
+## Claims
+
+The table lists each mathematical statement of this note with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| Lemma 1: every diagonal edge lies in exactly one unit square, on a rectangle or with periods at least 3. | proved in writing | [Lemma 1](#lemma-1-each-diagonal-belongs-to-one-square); `check.py` checks it on every tested subgraph | none |
+| Lemma 2: under Assumption P the designated squares of a tiling are pairwise disjoint. | proved in writing | [Lemma 2](#lemma-2-designated-squares-are-disjoint); checked on every crossing-free tiling of the tested subgraphs | none |
+| Under Assumption P, $Z_H(t) = A_H(1 + t)$ for every finite induced subgraph H of the king's graph on a rectangle, cylinder or torus. | proved in writing | [Theorem](#theorem); the bijection is checked by brute force in the sections `even-a`, `even-b` and `full` of [Computer checks](#computer-checks) | Lean: the seam cases under periodic boundaries are where a slip in the hand proof would hide |
+| $Z_H(t) = \sum_d N_d (1 + t)^d$ with $N_d \ge 0$, so the sum with the crossing sign is $Z_H(-1) = N_0 \ge 0$, and the partial sums are lower bounds. | proved in writing | [Corollaries](#corollaries), immediate from the theorem | none |
+| On a cylinder of odd circumference at least 3 and height at least 3 every assignment of h and v to the squares has two stacked h or two side-by-side v. | proved in writing | [Odd periods](#odd-periods), by pigeonhole; section `ng` checks it at circumference 3, 5 and 7 | none |
+| Cylinders of height 2 satisfy the identity for every circumference at least 3 with $f \equiv h$. | proved in writing | [Odd periods](#odd-periods); section `odd` | none |
+| On cylinders of odd circumference and height at least 3, $Z_H(-1) \ge 0$ and the pair formula hold on the induced subgraphs of section `odd`. | checked | circumference 3 with height 4, 5 with heights 3 and 4, 7 with height 3, in [`out/check-odd.txt`](out/check-odd.txt) | stays open: no assignment of types exists there, so the proof needs another idea |
+| On tori with an odd period, $Z_H(-1) \ge 0$. | open | no tested case | stays open, as for the odd cylinders |
+
 ## References
 
 1. J. Wildeboer and A. Seidel. Entanglement studies of resonating valence bonds on the frustrated square lattice. *Physical Review B* 101(22):224406, 2020. [doi:10.1103/PhysRevB.101.224406](https://doi.org/10.1103/PhysRevB.101.224406), [arXiv:1711.10717](https://arxiv.org/abs/1711.10717)

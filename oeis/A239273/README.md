@@ -22,6 +22,16 @@ Approved 25 November 2026, revision #57.
 | [b239273.py](b239273.py) | the generator of the b-file in Python |
 | [b239273.js](b239273.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $\lim_{n\to\infty} \log a(n)/(4n^2) = $ A401669. | proved in writing | the existence of the limit and its equality with s, [`paper/king-entropy.tex`](../../research/king-entropy/paper/king-entropy.tex) §2.1 | none |
+| Conjecture: $a(n) \sim c\, d^{n^2}/f^n$ with $c = e^\kappa$, $d = e^{4s}$, $f = e^{8\sigma}$. | estimated | relative error $-2.0 \cdot 10^{-9}$ at n = 12 from exact counts, [`research/king-entropy`](../../research/king-entropy/README.md#claims) | stays open: σ, the free energy of a free edge of the king's graph, has no known closed form |
+| The generator counts the domicule tilings of the 2n × 2n board. | checked | identical to the published b-file; terms up to n = 12 agree with the strip counts in [`research/king-entropy/data/zex`](../../research/king-entropy/data/zex) | Lean: the transfer identity |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code: the dynamic programming of the generators of [A239264](../A239264/README.md), modulo primes, on the $2n \times 2n$ board.

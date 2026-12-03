@@ -133,7 +133,8 @@ s ≤ 0.586216605404. ∎
 
 ## 8. Caveats and remarks (skeptic's list)
 
-1. *Existence of s.* Not proven here; the bound is on limsup, which is all that is needed.
+1. *Existence of s.* Not needed here, since the bound is on limsup; the paper proves it in §2.1
+   (`paper/king-entropy.tex`, Definitions), from superadditivity of the strips and the lower bound.
    (Existence for rectangles with both sides → ∞ is classical for dimer models on ℤ²-periodic
    graphs: Hammersley-type super/sub-additivity.)
 2. *Transfer correctness* is argued (§4) and tested exhaustively on small boards, not

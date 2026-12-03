@@ -29,7 +29,7 @@ not suffice; neither observation shows that the symmetry is necessary.
 ## 0. What is really needed: (L∞), much weaker than (L)
 
 The conditional bound uses only convexity of a_{2q} = log λ_{2q} (free strip of width 2q) for
-2q ≥ 22 (`proofs/lower-bound.md` §6). Call this **(L∞)**. (L) for all m implies (L∞) by m → ∞, not
+2q ≥ 22 (`proofs/lower-bound.md` §6). Call this **(L∞)**; the paper states (L∞) for all q (Conjecture 8.1), of which this is the tail. (L) for all m implies (L∞) by m → ∞, not
 conversely. (L∞) checked on the strip eigenvalues (`src/surface.py` → `data/surface.json`, f(k) column;
 longdouble for k = 14...24, float64 with Collatz-Wielandt bracket for k = 25, 26): the second
 differences Δ²a at 2q = 10, 12, ..., 24 are 4.7e-5, 4.0e-6, 5.5e-7, 5.6e-8, 7.0e-9, 7.6e-10,
@@ -65,7 +65,7 @@ deep in the asymptotic regime (constant ratio).
 2. **Stieltjes moments (Hankel PSD of the transfer moments).** Z(2q, m) would be a moment
    sequence of a positive measure iff all Hankel matrices [Z(2(i+j))], [Z(2(i+j+1))] are PSD.
    Exact leading minors (`src/ltest.py`, Bareiss): a negative minor appears for every free width
-   m ≥ 3 (m = 3: H1 at size 3; m = 4: H0 at size 4; ...) and every cylinder m = 7...18; at
+   3 ≤ m ≤ 24 (m = 3: H1 at size 3; m = 4: H0 at size 4; ...) and every cylinder m = 7...18; at
    m = 19...22 no minor up to the sizes tested (6 to 8) is negative. Spectral
    reason (`src/lspec.py`): e₀-visible eigenvalues of A = T² that are non-real (m ≥ 4) or real
    negative (λ purely imaginary; m = 3, 5, 7, 9), all small (|μ|/μ₁ ≤ 0.047 at m = 10).

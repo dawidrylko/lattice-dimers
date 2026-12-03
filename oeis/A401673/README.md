@@ -37,6 +37,17 @@ On the published text with these lines, `node oeis/editorRules.js --file` gives 
 | [b401673.py](b401673.py) | the generator of the b-file in Python |
 | [b401673.js](b401673.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The number of diagonal pieces is even. | proved in writing | the checkerboard argument in the entry | none |
+| $T(n, n^2) = 1$ and, for $n \ge 1$, $T(n, n^2 - 1) = n^2(n + 1)$. | proved in Lean | `T_top` and `T_top_sub_one` of [`A401673.lean`](../../research/king-entropy/formal/A401673.lean), with no hypothesis beyond $n \ge 1$ for the second; the published entry still says "Conjecture", and the edit in [Status](#status) replaces that line | none |
+| On the 2m × 2n board, $2 \cdot$ (tilings with exactly two straight pieces) $= mn(m + n + 2)$. | proved in Lean | `count_two` of [`A401673.lean`](../../research/king-entropy/formal/A401673.lean) | none |
+| Row n is a polynomial of degree $n^2$ in $x^2$, recovered by interpolation at $n^2 + 1$ points modulo primes above $n^2$. | proved in writing | standard interpolation, each coefficient at most A239273(n) | none |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code. Row $n$ is a polynomial of degree $n^2$ in $x^2$. They count the tilings of the $2n \times 2n$ board modulo primes by the dynamic programming of [`A401673.gp`](A401673.gp) with $x = j$ for $j = 0, \dots, n^2$, and interpolate the polynomial through these values of $x^2 = j^2$. A coefficient is at most the row sum $A239273(n)$. The Kahn-Lovasz bound on that sum sets the number of primes, plus one that checks each term.

@@ -141,6 +141,18 @@ Every number of the paper is mapped to the committed file it is read from and th
 
 A separate note, not part of the paper, counts the tilings of any induced subgraph of the king's graph by the number $x$ of unit squares in which two diagonal pieces cross. It proves that this crossing polynomial $Z(t) = \sum t^x$ has nonnegative integer coefficients in powers of $1 + t$, on rectangles and on cylinders and tori whose periods are even and at least 4, so the sum of the tilings with the crossing sign $(-1)^x$ is never negative. The proof is a bijection that trades each crossing pair of diagonal pieces for a pair of straight pieces chosen by a checkerboard rule; the note, its brute-force check and the outputs are in [research/crossing-polynomial/](https://github.com/dawidrylko/lattice-dimers/blob/master/research/crossing-polynomial/README.md).
 
+## Claims
+
+The table lists the main statements of this page with their [claim status](https://github.com/dawidrylko/lattice-dimers/blob/master/docs/glossary.md). The full table is the Claims section of the [research README](https://github.com/dawidrylko/lattice-dimers/blob/master/research/king-entropy/README.md#claims), with one row per theorem, lemma, bound and conjecture of both papers. This page keeps the main five.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $0.545343749727 \le s \le 0.582767477484$. | certified | Theorem 4.1 of the paper: Collatz-Wielandt certificates with a rounding analysis, reproduced in exact and directed-rounding arithmetic; it rests on the transfer identity, which is argued and checked on 90 boards | Lean: the transfer identity and the strip inequalities |
+| $s = 0.5655119110413253 \pm 6 \cdot 10^{-16}$, whose 14 shared digits are the data of A401669. | estimated | extrapolation of odd cylinders to width 25 in extended precision with a heuristic error budget; the corner transfer matrix agrees | stays open: no route to rigorous digits beyond the bounds |
+| For KL even, the K × L king board has a Pfaffian orientation if and only if $\min(K, L) \le 2$. | proved in writing | Theorem 2.1 of the paper | Lean: the GF(2) system of the 3 × 4 board |
+| The asymptotics of A239273 with the surface and corner free energies. | estimated | extrapolation of exact counts to 24 × 24 | stays open: no closed form of the surface free energy is known |
+| The crossing polynomial is a polynomial in $1 + t$ with nonnegative coefficients when every period is even and at least 4. | proved in writing | the [note on the crossing polynomial](https://github.com/dawidrylko/lattice-dimers/blob/master/research/crossing-polynomial/README.md) | Lean: the seam cases are where a slip in the hand proof would hide |
+
 ## How to cite
 
 Cite the paper by its DOI:

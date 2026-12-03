@@ -39,7 +39,7 @@ Up to $14 \times 14$ the gallery numbers every tiling with the table of completi
 
 ### Sampling with a Markov chain
 
-From $16 \times 16$ to $20 \times 20$ the gallery runs the Markov chain of the [domicule tilings](../domicules/01-rectangles.md#sampling-with-a-markov-chain) with the six neighbours of the triangular lattice. Its moves along 4-cycles do not connect all tilings here: they join 14 of the 15 tilings of the $3 \times 4$ board and 50 of the 56 of the $4 \times 4$ board. Half of the steps therefore go along a 6-cycle: from $a$, its partner $b$, a neighbour $c$ of $a$ and its partner $d$, a neighbour $e$ of $d$ and its partner $f$, the pairs $ab$, $cd$ and $ef$ become $ac$, $de$ and $fb$ when $f$ and $b$ are neighbours and the six cells are distinct. The move back arises from the same number of choices, so the uniform distribution stays stationary, and on every board small enough to check (up to $4 \times 5$) the two kinds of moves together connect all tilings. A chain run for finitely many steps is only approximately uniform, and the gallery labels its samples as such; each sample gets its number from the same backward scan as a domicule sample.
+From $16 \times 16$ to $20 \times 20$ the gallery runs the Markov chain of the [domicule tilings](../domicules/01-rectangles.md#sampling-with-a-markov-chain) with the six neighbours of the triangular lattice. Its moves along 4-cycles do not connect all tilings here: they join 14 of the 15 tilings of the $3 \times 4$ board and 50 of the 56 of the $4 \times 4$ board. Half of the steps therefore go along a 6-cycle: from $a$, its partner $b$, a neighbour $c$ of $a$ and its partner $d$, a neighbour $e$ of $d$ and its partner $f$, the pairs $ab$, $cd$ and $ef$ become $ac$, $de$ and $fb$ when $f$ and $b$ are neighbours and the six cells are distinct. The move back arises from the same number of choices, so the uniform distribution stays stationary, and on the boards checked, $2 \times 3$, $3 \times 4$, $4 \times 5$ and $5 \times 4$, the two kinds of moves together connect all tilings. A chain run for finitely many steps is only approximately uniform, and the gallery labels its samples as such; each sample gets its number from the same backward scan as a domicule sample.
 
 ## The counts
 
@@ -214,6 +214,24 @@ Every count on this page is checked in more than one independent way:
 - the modular solver checks every result against an extra prime.
 
 The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests).
+
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The cell-by-cell scan with a state of $w + 2$ bits counts the tilings. | checked | the `BigInt` and the modular solver agree in three languages on every board of [`any-lattice-rectangle-bigint.json`](../../spec/cases/any-lattice-rectangle-bigint.json), and a listing of every tiling agrees on the boards of up to 40 cells ([`harness/spec.test.js`](../../harness/spec.test.js)) | Lean: a combinatorial transfer identity |
+| The count of a board is below the Kahn-Lovász bound of the king's graph, since the triangular lattice is a subgraph of it. | proved in writing | [The Modular solver](#the-modular-solver), with the bound of Alon and Friedland cited in the [domicule notebook](../domicules/01-rectangles.md#the-modular-solver) | none |
+| `T(h, w) = T(w, h)`, since transposition maps the diagonal that runs down to the right onto itself. | proved in writing | [Rectangles](#rectangles) | none |
+| The row $h = 4$ is A309117 and the row $h = 3$ at even $w$ is A011900. | checked | for $w \le 8$, against the b-file of A309117 and the recurrence of A011900 ([Rectangles](#rectangles)) | Lean: the transfers of height 3 and 4 have a fixed size |
+| The moves along 4-cycles join only 14 of the 15 tilings of the $3 \times 4$ board and 50 of the 56 of the $4 \times 4$ board. | open | no check in the repository; an enumeration of 2 December 2026 found the classes 14 and 1, and 50, 3 and 3, but it is not stored | Lean, or a stored test: a finite statement about two boards |
+| A move along a 4-cycle or a 6-cycle and its move back arise from the same number of choices, so the uniform distribution is stationary. | proved in writing | [Sampling with a Markov chain](#sampling-with-a-markov-chain) | none |
+| The two kinds of moves together connect all tilings of the $2 \times 3$, $3 \times 4$, $4 \times 5$ and $5 \times 4$ boards. | checked | on these four boards, by sampling until every tiling is reached ([`js/test/render.test.js`](../../js/test/render.test.js)) | written proof: the chain runs on the boards from $16 \times 16$ to $20 \times 20$, where no argument shows that it connects all tilings |
+| With the signs of `A401988.gp` every triangle has one or three counterclockwise edges, so $a(n) = \sqrt{\det K}$ on every board. | checked | the faces of every square board up to $12 \times 12$ in [`harness/spec.test.js`](../../harness/spec.test.js); the determinant agrees with `spec/cases/` up to $16 \times 16$ in CI, and [`b401988.js`](../../oeis/A401988/b401988.js) with the stored squares up to $22 \times 22$ | written proof: the signs depend only on the parity of the row, so two rows of faces decide every board, and Kasteleyn's theorem [3] does the rest; the next proof of the series |
+| The entropy per site of the triangular lattice is $s = 0.4285\ldots$ | cited | Fendley, Moessner and Sondhi [1]; the cell reads it from the Kasteleyn computation in [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | none |
+| $\ln a(n) / L^2$ never exceeds $s$. | proved in writing | the superadditivity argument of [Weighted counts](04-rectangles-by-diagonal-pieces.md#weighted-counts) at $x = 1$; the cell of [The entropy per site](#the-entropy-per-site) stops the build if a board up to $22 \times 22$ reaches $s$ | none |
+| The gap $s - \ln a(n) / L^2$ shrinks about as $1/L$. | estimated | the column $(s - \text{ratio}) \cdot L$ of [The entropy per site](#the-entropy-per-site), $L \le 22$ | written proof: the surface term of the free board, not derived here |
 
 ## The OEIS entries
 

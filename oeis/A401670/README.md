@@ -21,6 +21,16 @@ Approved 9 November 2026, revision #6.
 | [b401670.py](b401670.py) | the generator of the b-file in Python |
 | [b401670.js](b401670.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $a(n) = \mathrm{tr}(M_{2n}^{2n})$ for the transfer $M_{2n}$ of the cylinder of circumference 2n. | checked | terms a(0) to a(6) agree between two programs; a(7) and a(8) come from the modular program alone with one extra prime; terms up to n = 8 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | Lean: the transfer identity with a periodic boundary |
+| Conjecture: $a(n) \sim 2 \exp(4 s n^2)$. | estimated | $\log(a(8)/2)/256 - s = 4.5 \cdot 10^{-10}$ | stays open: the Pfaffian of the king's graph gives a signed count with the crossing sign, not the number of tilings |
+| Rotating or reflecting the columns keeps the count of a boundary set, so the generator runs one set per orbit. | checked | 2250 orbit runs on the 16 × 16 torus agree with the full run | written proof: a symmetry argument of a few lines |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code. The trace of [`A401670.gp`](A401670.gp) is a sum over the sets of first-row cells covered from the last row: the run cell by cell modulo primes from such a set back to the same set. Rotating or reflecting the columns keeps the count of a set, so they run one set of each orbit and weight it by the size of the orbit, which leaves 2250 runs of the $16 \times 16$ torus instead of 65536. They take as many primes below $2^{31}$ as the Kahn-Lovasz bound $a(n) \le (8!)^{4n^2/16}$ needs, for $n = 1$ the bound $2^{2n} \cdot 5^{2n^2}$, and one more that checks each term.

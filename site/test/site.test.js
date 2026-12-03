@@ -106,105 +106,105 @@ const NOTES = [
     cells: 8, figures: 1,
     group: 'Dominoes',
     h1: 'Dominoes: tilings of the 2n × 2n board',
-    sections: ['The problem', 'The Formula solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Formula solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'dominoes/cylinders',
     cells: 6, figures: 1,
     group: 'Dominoes',
     h1: 'Dominoes: tilings of cylinders and of the 2n × 2n cylinder',
-    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'dominoes/tori',
     cells: 3, figures: 1,
     group: 'Dominoes',
     h1: 'Dominoes: tilings of the 2n × 2n torus',
-    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/rectangles',
     cells: 9, figures: 1,
     group: 'Domicules',
     h1: 'Domicules: tilings of the 2n × 2n board',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/cylinders',
     cells: 5, figures: 1,
     group: 'Domicules',
     h1: 'Domicules: tilings of cylinders and of the 2n × 2n cylinder',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/tori',
     cells: 7, figures: 1,
     group: 'Domicules',
     h1: 'Domicules: tilings of the 2n × 2n torus',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Three lattices on the torus', 'The seam sign', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Three lattices on the torus', 'The seam sign', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/rectangles-by-diagonal-pieces',
     cells: 6, figures: 1,
     group: 'Domicules',
     h1: 'Diagonal pieces: domicule tilings of the 2n × 2n board by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/cylinders-by-diagonal-pieces',
     cells: 3, figures: 1,
     group: 'Domicules',
     h1: 'Diagonal pieces: domicule tilings of cylinders by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'domicules/tori-by-diagonal-pieces',
     cells: 3, figures: 1,
     group: 'Domicules',
     h1: 'Diagonal pieces: domicule tilings of the 2n × 2n torus by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Running time', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/rectangles',
     cells: 5, figures: 1,
     group: 'Triangular lattice',
     h1: 'Triangular lattice: tilings of the 2n × 2n board',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'The entropy per site', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'The entropy per site', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/cylinders',
     cells: 4, figures: 1,
     group: 'Triangular lattice',
     h1: 'Triangular lattice: tilings of cylinders and of the 2n × 2n cylinder',
-    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/tori',
     cells: 4, figures: 1,
     group: 'Triangular lattice',
     h1: 'Triangular lattice: tilings of the 2n × 2n torus',
-    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/rectangles-by-diagonal-pieces',
     cells: 5, figures: 1,
     group: 'Triangular lattice',
     h1: 'Diagonal pieces: triangular lattice tilings of the 2n × 2n board by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'How many pieces are diagonal', 'Weighted counts', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/cylinders-by-diagonal-pieces',
     cells: 2, figures: 1,
     group: 'Triangular lattice',
     h1: 'Diagonal pieces: triangular lattice tilings of cylinders by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
   {
     slug: 'triangular-lattice/tori-by-diagonal-pieces',
     cells: 2, figures: 1,
     group: 'Triangular lattice',
     h1: 'Diagonal pieces: triangular lattice tilings of the 2n × 2n torus by their count',
-    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Verification', 'The OEIS entries', 'References'],
+    sections: ['The problem', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'Verification', 'Claims', 'The OEIS entries', 'References'],
   },
 ];
 const SOLVER_SECTION = { 'how-the-counts-are-made': 'the-modular-solver' };
@@ -219,7 +219,7 @@ const OLD_SECTIONS = {
   'triangular-lattice/tori': { ...SOLVER_SECTION, 'the-2n-2n-torus': 'the-counts' },
 };
 const NOTEBOOK_TITLE = /^(?!.*\bA\d{6}\b)(Dominoes|Domicules|Diagonal pieces|Triangular lattice): (domicule |triangular lattice )?tilings of [^()]+$/;
-const NOTEBOOK_SKELETON = ['The problem', 'The Formula solver', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', '*', 'Running time', 'PARI/GP', 'Verification', 'The OEIS entries', 'References'];
+const NOTEBOOK_SKELETON = ['The problem', 'The Formula solver', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', '*', 'Running time', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'];
 const NOTE_REDIRECTS = [
   ['a004003', 'dominoes/rectangles'],
   ['a239273', 'domicules/rectangles'],
@@ -1185,7 +1185,7 @@ function checkNotebookLayout(slug, state, { h1, sections }) {
     problems.push(`${slug} has the sections ${state.h2.join(', ')} instead of ${sections.join(', ')}`);
   }
 
-  if (order.some((place, i) => i > 0 && place < order[i - 1]) || !['The problem', 'The counts', 'Verification', 'The OEIS entries', 'References'].every(title => state.h2.includes(title))) {
+  if (order.some((place, i) => i > 0 && place < order[i - 1]) || !['The problem', 'The counts', 'Verification', 'Claims', 'The OEIS entries', 'References'].every(title => state.h2.includes(title))) {
     problems.push(`${slug} leaves the common order of sections: ${state.h2.join(', ')}`);
   }
 
@@ -1219,6 +1219,7 @@ async function checkNotes(page, baseUrl, width) {
       outputs: [...document.querySelectorAll('.output td, pre.output')].map(cell => cell.textContent.trim()),
       sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       wide: [...document.querySelectorAll('.table-wrap.output')].filter(wrap => wrap.scrollWidth > wrap.clientWidth).length,
+      escaping: [...document.querySelectorAll('.katex-mathml')].filter(mathml => { const scroller = mathml.closest('.table-wrap, .math.display'); return scroller && !scroller.contains(mathml.offsetParent); }).length,
       unresolved: /undefined|\\u0000/.test(document.querySelector('article').textContent),
       math: document.querySelectorAll('.math').length,
       katex: document.querySelectorAll('.katex').length,
@@ -1301,6 +1302,10 @@ async function checkNotes(page, baseUrl, width) {
 
     if (state.sideways > 0) {
       problems.push(`${slug} scrolls ${state.sideways} px sideways`);
+    }
+
+    if (state.escaping) {
+      problems.push(`${slug} places ${state.escaping} hidden formulas outside the box that scrolls them`);
     }
 
     if (width >= NOTE_COLUMN_WIDTH && state.wide > 0) {

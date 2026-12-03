@@ -202,5 +202,20 @@
     ],
     "title": "Log-convexity of strip dimer counts on the king's graph",
     "year": 2026
+  },
+  "10.1016/j.tcs.2004.03.020": {
+    "type": "journal-article",
+    "authors": [
+      {
+        "given": "Eric",
+        "family": "Rémila"
+      }
+    ],
+    "title": "The lattice structure of the set of domino tilings of a polygon",
+    "container": "Theoretical Computer Science",
+    "volume": "322",
+    "issue": "2",
+    "page": "409-422",
+    "year": 2004
   }
 }

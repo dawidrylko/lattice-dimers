@@ -247,6 +247,20 @@ print(require('fs').readFileSync(require('path').join(nb.context.root, 'oeis/A40
 
 The two solvers agree with each other in Rust, Python and JavaScript, with A004003 at $k = 0$ and with A401988 summed over $k$, on the rectangles of up to 20 cells with every tiling listed one by one, and on the king's graph and the square lattice with the domicule polynomial and the domino count. The numbering by diagonal pieces is checked against these counts up to $6 \times 6$, its first and last tiling of every $k$ for coverage, for the number of diagonal pieces and for the missing down-left diagonal, and on the $4 \times 4$ board for the order of the full numbering. The PARI/GP program runs in CI against the same data. The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
+## Claims
+
+The table lists each mathematical statement of this notebook with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $P(0)$ is the domino count and $P(1)$ the count of the triangular lattice, and $P$ is the partition function of the model of Fendley, Moessner and Sondhi with the diagonal dimers at fugacity $x$. | proved in writing | the definition of $P$ in [The problem](#the-problem); the model from [2] | none |
+| The number of diagonal pieces is even. | proved in writing | the chessboard argument of [The counts](#the-counts); the build finds no odd $k$ for $n \le 8$ | none |
+| At most $2n^2 - 2n$ of the $2n^2$ pieces are diagonal. | proved in writing | the argument of the odd lines $r - c = d$ in [The counts](#the-counts); the build checks it for $n \le 8$ | none |
+| The tilings with exactly $2n^2 - 2n$ diagonal pieces number $(2\lfloor n/2 \rfloor)!\,(2\lceil n/2 \rceil)!$. | checked | for $n \le 8$ by the cell of [The counts](#the-counts), the `BigInt` solver up to $n = 5$ and the stored rows of `spec/cases/` for $n = 6$ to 8 | written proof: a classification of the tilings at the maximum, as [`A401673.lean`](../../research/king-entropy/formal/A401673.lean) classifies the top rows of the domicule triangle |
+| The polynomial transfer, with the weight $x$ on the move down and to the right, counts the tilings by their number of diagonal pieces. | checked | the two solvers agree in three languages, with a listing of every tiling of the rectangles up to 20 cells, and for $n \le 8$ with A401988 summed over $k$, with A004003 at $k = 0$ and with the b-file of A403080 ([Verification](#verification)) | Lean: a combinatorial transfer identity |
+| The mean share of diagonal pieces rises with the side on these boards. | estimated | the chart of [The counts](#the-counts), $n \le 8$ | stays open: it is stated only for the boards shown |
+| $\log P(x) / (4n^2)$ never exceeds the free energy per site of the infinite lattice at the same $x$. | proved in writing | the superadditivity argument of [Weighted counts](#weighted-counts); the cell stops the build if a board of its table reaches the value at $x = 0$ or $x = 1$ | none |
+
 ## The OEIS entries
 
 - [OEIS A403080](https://oeis.org/draft/A403080): the triangle of these counts on the $2n \times 2n$ board, a draft. Its b-file, rows $0, \dots, 10$, is [`oeis/A403080/b403080.txt`](../../oeis/A403080/b403080.txt).
