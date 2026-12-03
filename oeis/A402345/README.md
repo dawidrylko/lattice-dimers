@@ -28,9 +28,9 @@ The table lists each mathematical statement of this entry and of this README wit
 | claim | status | evidence | route |
 | --- | --- | --- | --- |
 | $a(n) = \prod_{j,k=1}^{n} (4\cos^2(j\pi/(2n+1)) + 4\sin^2((2k-1)\pi/(2n)))$. | checked | sketched in the Notes by the momentum split of the Kasteleyn matrix with the opposite sign on the seam edges; terms up to n = 10 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | written proof: the sketch leaves out why one seam sign gives the count and the pairing of the roots |
-| $a(n) = \mathrm{Res}(P, Q)$ with $Q(x) = 2T_n((x+2)/2) + 2$, and $a(2m) = \mathrm{Res}(P, 2T_m((x+2)/2))^2$, so a(n) is a square for even n. | proved in writing | from the product formula and $T_{2m} + 1 = 2T_m^2$, in the Notes | none, once the product formula is proved |
-| For odd $n \le 45$ the only square is $a(3) = 13^4$. | checked | the b-file up to n = 44 comes from the resultant program; the case n = 45 is not recorded in this repository | none |
-| $\lim \log a(n)/(4n^2) = $ A143233. | proved in writing | a Riemann sum of the product formula | none, once the product formula is proved |
+| If the product formula holds, then $a(n) = \mathrm{Res}(P, Q)$ with $Q(x) = 2T_n((x+2)/2) + 2$, and $a(2m) = \mathrm{Res}(P, 2T_m((x+2)/2))^2$, so a(n) is a square for even n. | proved in writing | from the product formula and $T_{2m} + 1 = 2T_m^2$, in the Notes | none beyond the product formula |
+| For odd $n \le 44$ the only square is $a(3) = 13^4$; the entry says $n \le 45$. | checked | the b-file up to n = 44, from the resultant program; the case n = 45 is not recorded in this repository | none |
+| If the product formula holds, then $\lim \log a(n)/(4n^2) = $ A143233. | proved in writing | a Riemann sum of the product formula | none beyond the product formula |
 | $a(n) \sim 2^{1/8} (\sqrt{2} - 1)^{n - 1/2} \exp(2Gn(2n+1)/\pi)$. | estimated | added by an editor, not by this repository; relative error about $0.26/n$ against the b-file | stays open here |
 
 ## Notes

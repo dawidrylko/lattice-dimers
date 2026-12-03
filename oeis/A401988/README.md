@@ -28,7 +28,8 @@ The table lists each mathematical statement of this entry and of this README wit
 | claim | status | evidence | route |
 | --- | --- | --- | --- |
 | $a(n) = \lvert\mathrm{Pf}\, K\rvert = \sqrt{\det K}$ for the matrix K of the program. | checked | Kasteleyn's theorem for planar graphs [cited in the entry]; that the program's signs, −1 on the edges (1, 0) and (0, 1) from even x, are a Kasteleyn orientation is not proved here; terms up to n = 11 agree with [`spec/cases/any-lattice-rectangle-modular.json`](../../spec/cases/any-lattice-rectangle-modular.json) | written proof: the orientation repeats with period 2, so a check of the finitely many face types proves it for every board |
-| $\lim \log a(n)/(4n^2) = 0.42859453746\ldots$, the entropy of the triangular dimer model. | cited | Fendley, Moessner and Sondhi for the value of the infinite lattice; that the 2n × 2n boards reach it is standard for periodic graphs and not written here | written proof: tori and rectangles bound each other up to boundary terms |
+| The entropy of the triangular dimer model on the infinite lattice is $0.42859453746\ldots$. | cited | Fendley, Moessner and Sondhi | none |
+| $\lim \log a(n)/(4n^2)$ over the 2n × 2n boards equals that entropy. | open | the b-file approaches it; the published entry states it without "Conjecture" | written proof: tori and rectangles bound each other up to boundary terms |
 | $\det K \le 6^{2n^2}$ by Hadamard, so the primes cover every term. | proved in writing | the Notes | none |
 
 ## Notes
