@@ -1,6 +1,15 @@
 import AxiomFixture.Reductions.Good
 import AxiomFixture.Reductions.Alias
 import AxiomFixture.Reductions.Bare
+import AxiomFixture.Reductions.Many
+import AxiomFixture.Reductions.NotProp
+import AxiomFixture.Reductions.Foreign
+import AxiomFixture.Reductions.Twice
+import AxiomFixture.Reductions.Outside
+import AxiomFixture.Reductions.Dependent
+import AxiomFixture.Reductions.NoMain
+import AxiomFixture.Reductions.Indirect
+import AxiomFixture.Statements.Proved
 
 theorem fixture_sorry : (1 : Nat) = 2 := sorry
 
