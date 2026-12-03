@@ -382,9 +382,12 @@ jobs:
           test: false
           lint: false
           axiom-audit: true
-      - name: Print the axioms of every theorem
+      - name: Require every declaration of every module to use only the allowed axioms
         working-directory: research/king-entropy/formal
-        run: lake env lean Axioms.lean
+        run: lake env lean --run Axioms.lean
+      - name: Check that the axiom gate rejects the sorry, native_decide and axiom fixture
+        working-directory: research/king-entropy/formal
+        run: lake build AxiomFixture && python3 -I test_axioms.py
       - name: Count the A401673 tilings with at most two straight pieces
         working-directory: research/king-entropy/formal
         run: python3 -I check_a401673.py 12

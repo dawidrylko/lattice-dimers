@@ -1,6 +1,6 @@
 # Lean proofs: the king entropy lower bound (pilot), A401673 and the triangular sign rule
 
-A Lean 4 and Mathlib formalization of part of the lower bound in [`proofs/lower-bound.md`](../proofs/lower-bound.md), for one strip width, w = 6. It builds with Lean v4.36.0 and Mathlib v4.36.0, and every theorem uses only the axioms `propext`, `Classical.choice` and `Quot.sound` (`Axioms.lean`). There is no `sorry` and no `native_decide`: every computation is checked by the kernel with `decide +kernel` or by `norm_num`.
+A Lean 4 and Mathlib formalization of part of the lower bound in [`proofs/lower-bound.md`](../proofs/lower-bound.md), for one strip width, w = 6. It builds with Lean v4.36.0 and Mathlib v4.36.0, and every declaration uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Axioms.lean` checks this for every declaration of every module under this directory, found by walking the `.lean` files rather than from a list, so a new file or theorem cannot be left out; CI fails when one depends on any other axiom, such as `sorryAx` from a `sorry` or the axiom `<theorem>._native.native_decide.ax_…` that `native_decide` adds in this Lean version. There is no `sorry` and no `native_decide`: every computation is checked by the kernel with `decide +kernel` or by `norm_num`.
 
 ## What is proved
 
@@ -68,7 +68,8 @@ The hypotheses: `upper` lies on the board (y < w) and `lower` too (x < h). Each 
 ```sh
 lake exe cache get
 lake build
-lake env lean Axioms.lean
+lake env lean --run Axioms.lean
+lake build AxiomFixture && python3 -I test_axioms.py
 ```
 
-Lean is not installed on the host: the commands run in a container with elan (`ELAN_HOME` in a volume), or in the `Lean` job of CI. To write a certificate for another width, `python3 certificate.py <w> > KingEntropy/Certificate.lean`.
+The last line checks the gate itself: `test/AxiomFixture.lean` holds a theorem proved by `sorry`, one by `native_decide`, a new `axiom` with a theorem that uses it, and one clean theorem, and `test_axioms.py` requires the gate to reject the first four and pass the last. The fixture is a library outside `defaultTargets`, so `lake build` leaves it out. Lean is not installed on the host: the commands run in a container with elan (`ELAN_HOME` in a volume), or in the `Lean` job of CI. To write a certificate for another width, `python3 certificate.py <w> > KingEntropy/Certificate.lean`.
