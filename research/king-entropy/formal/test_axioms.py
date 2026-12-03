@@ -29,8 +29,22 @@ def lean_modules():
     return sorted(found)
 
 
+FIXTURE_MODULES = [
+    "AxiomFixture",
+    "AxiomFixture.Statements.Target",
+    "AxiomFixture.Reductions.Good",
+    "AxiomFixture.Reductions.Alias",
+    "AxiomFixture.Reductions.Bare",
+]
+
+REDUCTION_FAILS = {
+    "AxiomFixture.Reductions.Alias.main": "hypothesis AxiomFixture.Reductions.Alias.H2 uses AxiomFixture.Statements.Target from a Statements module",
+    "AxiomFixture.Reductions.Bare.main": "1 hypotheses, not 2 to 4",
+}
+
+
 def check_fixture(errors):
-    run = gate("AxiomFixture")
+    run = gate(*FIXTURE_MODULES)
     lines = run.stdout.splitlines()
     if run.returncode == 0:
         errors.append("the gate accepted the fixture")
@@ -40,6 +54,13 @@ def check_fixture(errors):
             errors.append(f"no FAIL line naming {axiom} for {name}")
     if any(line.startswith("FAIL fixture_clean ") for line in lines):
         errors.append("the gate rejected fixture_clean")
+    for main, reason in REDUCTION_FAILS.items():
+        if f"FAIL reduction {main}: {reason}" not in lines:
+            errors.append(f"no FAIL line for {main} saying {reason}")
+    if any(line.startswith("FAIL reduction AxiomFixture.Reductions.Good") for line in lines):
+        errors.append("the gate rejected the good reduction")
+    if "reduction AxiomFixture.Reductions.Good.main: 2 hypotheses" not in lines:
+        errors.append("the gate did not report the good reduction")
     return run
 
 
@@ -64,7 +85,7 @@ def main():
         for error in errors:
             print(error)
         return 1
-    print(f"the gate rejects {len(EXPECTED)} fixture declarations, passes fixture_clean and checks every module file")
+    print(f"the gate rejects {len(EXPECTED)} fixture declarations and {len(REDUCTION_FAILS)} bad reductions, passes the clean ones and checks every module file")
     return 0
 
 

@@ -1,3 +1,7 @@
+import AxiomFixture.Reductions.Good
+import AxiomFixture.Reductions.Alias
+import AxiomFixture.Reductions.Bare
+
 theorem fixture_sorry : (1 : Nat) = 2 := sorry
 
 theorem fixture_native : 2 + 2 = 4 := by native_decide

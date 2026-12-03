@@ -26,6 +26,18 @@ That `pmCount` counts the perfect matchings of the king board is not formalized 
 
 So the pilot proves the analytic half of the argument and the certificate, and leaves the two combinatorial facts as hypotheses. Proving them for every K and w means defining perfect matchings of the king board in Mathlib's `SimpleGraph` and a bijection with transfer paths.
 
+## Reductions
+
+A reduction states an open step as a target in `Statements/`, a file with no proofs, and proves in `Reductions/` that a few named hypotheses imply it. The target is a `def ... : Prop`, and the theorem `main` names it in its type, so a proof of the target can only have that exact type.
+
+| Target | Statement | Hypotheses | Reduction |
+| --- | --- | --- | --- |
+| `Statements.EntropyLowerW6` | for every ε > 0 there is K_0 such that log pmCount(K, 6k) / (6kK) ≥ log(18345852/10^6)/6 − ε for K ≥ K_0 and k ≥ 1 | `H1`: pmCount(K, 6) = (T_6^K)_{00} for every K. `H2`: pmCount(K, 6)^k ≤ pmCount(K, 6k) for every K and k | `Reductions.EntropyLowerW6.main : H1 → H2 → EntropyLowerW6`, from `entropy_lower` with Z = `pmCount` |
+
+`H1` and `H2` are `htr` and `hsup` above, stated for the real count instead of an arbitrary Z. The kernel checks `H1` only for K ≤ 3 and `H2` only for K ≤ 2 and k ≤ 2. That `pmCount` counts the perfect matchings of the king board stays unformalized, as above.
+
+`Axioms.lean` also checks the shape of every reduction. The conclusion of `main` must be a constant of a `Statements` module. It must have 2 to 4 hypotheses, each a distinct `Prop` definition of the same `Reductions` module. No hypothesis may use a `Statements` constant, directly or through other definitions of this directory, so an alias of the target or "target or not target" fails. The check is syntactic: a hypothesis that copies the body of the target without naming it is not caught.
+
 ## Limits
 
 The kernel check at w = 8 (256 states, n = 32) ran out of the 5.3 GiB of the Docker VM; w = 6 (64 states) takes about 25 s. The bounds for larger w in the paper stay with the float certificate of `src/bounds.py` and its audit.
@@ -72,4 +84,4 @@ lake env lean --run Axioms.lean
 lake build AxiomFixture && python3 -I test_axioms.py
 ```
 
-The last line checks the gate itself: `test/AxiomFixture.lean` holds a theorem proved by `sorry`, one by `native_decide`, a new `axiom` with a theorem that uses it, and one clean theorem, and `test_axioms.py` requires the gate to reject the first four and pass the last. It also runs the gate on the whole formalization and compares the modules it found with the `.lean` files on disk. The fixture is a library outside `defaultTargets`, so `lake build` leaves it out. Lean is not installed on the host: the commands run in a container with elan (`ELAN_HOME` in a volume), or in the `Lean` job of CI. To write a certificate for another width, `python3 certificate.py <w> > KingEntropy/Certificate.lean`.
+The last line checks the gate itself: `test/AxiomFixture.lean` holds a theorem proved by `sorry`, one by `native_decide`, a new `axiom` with a theorem that uses it, and one clean theorem, and `test_axioms.py` requires the gate to reject the first four and pass the last. Under `test/AxiomFixture/` it also holds a target and three reductions of it: one whose hypothesis is "target or not target", one with a single hypothesis, and one correct; the gate must reject the first two. It also runs the gate on the whole formalization and compares the modules it found with the `.lean` files on disk. The fixture is a library outside `defaultTargets`, so `lake build` leaves it out. Lean is not installed on the host: the commands run in a container with elan (`ELAN_HOME` in a volume), or in the `Lean` job of CI. To write a certificate for another width, `python3 certificate.py <w> > KingEntropy/Certificate.lean`.

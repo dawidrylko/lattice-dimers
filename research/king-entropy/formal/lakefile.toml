@@ -1,5 +1,5 @@
 name = "KingEntropy"
-defaultTargets = ["KingEntropy", "A401673", "TriangularKasteleyn"]
+defaultTargets = ["KingEntropy", "A401673", "TriangularKasteleyn", "Statements", "Reductions"]
 
 [[require]]
 name = "mathlib"
@@ -14,6 +14,12 @@ name = "A401673"
 
 [[lean_lib]]
 name = "TriangularKasteleyn"
+
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "Reductions"
 
 [[lean_lib]]
 name = "AxiomFixture"
