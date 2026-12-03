@@ -21,6 +21,17 @@ Proposed 2 December 2026, revision #6 of the draft.
 | [b403080.py](b403080.py) | the generator of the b-file in Python |
 | [b403080.js](b403080.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The number of diagonal pieces is even. | proved in writing | the checkerboard argument in the entry | none |
+| A tiling has at most $2n(n-1)$ diagonal pieces. | proved in writing | the comment of the entry: each of the 2n lines $j - i = d$ with d odd has odd length and needs a cell under a grid edge, and each grid edge has exactly one cell on such a line | none |
+| Conjecture: $T(n, n(n-1)) = n!^2$ for even n and $(n-1)!\,(n+1)!$ for odd n. | checked | for n ≤ 10 on the b-file: rows up to 8 agree with [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json), rows 9 and 10 come from the solvers of the site alone | written proof: at the maximum the grid edges are forced, and the count splits into independent factors; the draft is proposed, so the entry waits for its approval |
+| Each coefficient is at most the matching coefficient of A401673, so its primes cover this triangle. | proved in writing | a tiling of the triangular lattice is a domicule tiling | none |
+
 ## Notes
 
 The three generators are those of [A401673](../A401673/README.md) without the piece to the down-left neighbour. Row $n$ is a polynomial of degree $n(n-1)$ in $x^2$: they count the tilings of the $2n \times 2n$ board modulo primes by the dynamic programming of [`A403080.gp`](A403080.gp) with $x = j$ for $j = 0, \dots, n(n-1)$, and interpolate the polynomial through these values of $x^2 = j^2$. The primes are those of A401673, whose bound on the king's graph also bounds every coefficient here, plus one that checks each term.

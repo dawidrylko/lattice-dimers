@@ -21,6 +21,16 @@ Approved 23 November 2026, revision #16.
 | [b401988.py](b401988.py) | the generator of the b-file in Python |
 | [b401988.js](b401988.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $a(n) = \lvert\mathrm{Pf}\, K\rvert = \sqrt{\det K}$ for the matrix K of the program. | checked | Kasteleyn's theorem for planar graphs [cited in the entry]; that the program's signs, −1 on the edges (1, 0) and (0, 1) from even x, are a Kasteleyn orientation is not proved here; terms up to n = 11 agree with [`spec/cases/any-lattice-rectangle-modular.json`](../../spec/cases/any-lattice-rectangle-modular.json) | written proof: the orientation repeats with period 2, so a check of the finitely many face types proves it for every board |
+| $\lim \log a(n)/(4n^2) = 0.42859453746\ldots$, the entropy of the triangular dimer model. | cited | Fendley, Moessner and Sondhi for the value of the infinite lattice; that the 2n × 2n boards reach it is standard for periodic graphs and not written here | written proof: tori and rectangles bound each other up to boundary terms |
+| $\det K \le 6^{2n^2}$ by Hadamard, so the primes cover every term. | proved in writing | the Notes | none |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code. They compute $\det K$ of the Kasteleyn matrix of the [PARI program](A401988.gp) modulo primes by banded elimination, rebuild it with the Chinese remainder theorem and take its square root, which must be exact.

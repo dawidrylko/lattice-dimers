@@ -22,6 +22,15 @@ Approved 11 November 2026, revision #42.
 | [b239264.py](b239264.py) | the generator of the b-file in Python |
 | [b239264.js](b239264.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| The generator's count modulo primes recovers each term exactly. | proved in writing | the primes multiply to more than the Kahn-Lovász bound on the number of perfect matchings, proved by Alon and Friedland, plus one check prime | none |
+| The broken-profile transfer counts the domicule tilings of the h × w board. | checked | identical to the published b-file; terms up to antidiagonal 46 agree with the strip counts in [`research/king-entropy/data/zex`](../../research/king-entropy/data/zex) | Lean: the transfer identity of [`research/king-entropy`](../../research/king-entropy/README.md#claims) |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code. For each width they run the dynamic programming of [`A239264.gp`](A239264.gp) modulo primes once, over the longest board of that width the range needs, and read the count of every shorter board on the way. They take the primes below $2^{31}$ of `rust/core`, `python/lattice_dimers/core` and `js/core`, as many as the Kahn-Lovasz bound on that longest board needs, and one more that checks each term. A board of odd area has no tiling and is not run.

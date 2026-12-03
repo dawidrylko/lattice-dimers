@@ -21,6 +21,16 @@ Approved 1 December 2026, revision #8.
 | [b402693.py](b402693.py) | the generator of the b-file in Python |
 | [b402693.js](b402693.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $\lim_{n\to\infty} \log a(n)/(4n^2) = \log(\mathrm{A247548})/2$. | open | no proof in this repository; the published entry states it without "Conjecture" | written proof: the momentum split along the seam and a Riemann sum, as for A399633 |
+| Of the two seam signs, the larger $\lvert\det K\rvert$ is $a(n)^2$. | checked | Kasteleyn's theorem for the annulus [cited in the entry], with the program's orientation not proved to be Kasteleyn; terms up to n = 10 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | written proof: the face check of the triangular sign rule, as for A401988 |
+| Two primes above 36 keep a(1) exact although the Kahn-Lovász bound on the number of perfect matchings, proved by Alon and Friedland fails at n = 1. | proved in writing | arithmetic in the Notes | none |
+
 ## Notes
 
 Revision #2 is the saved draft before its b-file and links, revision #3 adds them, and revision #4 submits it unchanged. Revision #5 adds A399633, the $2n \times 2n$ torus, to the cross-references. Revision #6 submits it again. The b-file was uploaded as `b402693_1.txt` and installed as `b402693.txt` on approval (revision #8). The entry was approved at revision #7 with the text of #6.

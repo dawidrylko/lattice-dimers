@@ -16,6 +16,17 @@ Approved 16 November 2026, revision #8.
 | --- | --- |
 | [A401669.txt](A401669.txt) | the full entry text as published |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $0.545343749727 \le s \le 0.582767477484$. | certified | Theorem 4.1 of [`research/king-entropy`](../../research/king-entropy/README.md#claims), resting on the transfer identity | Lean: the transfer identity and the strip inequalities |
+| $s = 0.5655119110413253 \pm 6 \cdot 10^{-16}$, which gives the 14 digits of the data. | estimated | extrapolation of odd cylinders to w = 25 with a heuristic error budget; the entry itself calls it non-rigorous | stays open: no route to rigorous digits beyond the bounds |
+| For hw even, the h × w king board has a Pfaffian orientation if and only if $\min(h, w) \le 2$. | proved in writing | Theorem 2.1 of the paper, [`research/king-entropy`](../../research/king-entropy/README.md#claims) | Lean: the GF(2) system of B(3, 4) |
+| $s = \lim \log \mathrm{A239264}(h, w)/(hw) = \lim \log \mathrm{A239273}(n)/(4n^2) = \lim \log\lambda_w / w$. | proved in writing | paper §2.1 | none |
+
 ## Notes
 
 The entry has no b-file and no PARI program. Its 14 digits are all that the error bar $\pm 6 \cdot 10^{-16}$ supports, and they come from the transfer-matrix scripts in [`research/king-entropy`](../../research/king-entropy), which also hold the paper.

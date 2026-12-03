@@ -21,6 +21,15 @@ Approved 22 November 2026, revision #11.
 | [b402163.py](b402163.py) | the generator of the b-file in Python |
 | [b402163.js](b402163.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $a(n) = (M^{2n})_{1,1}$ for the transfer M of the cylinder of circumference 2n. | checked | terms up to n = 10 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | Lean: the transfer identity |
+| The primes cover every term by the Kahn-Lovász bound on the number of perfect matchings, proved by Alon and Friedland with degree 8 inside and 5 on the free rows. | proved in writing | the Notes | none |
+
 ## Notes
 
 The three generators run the same method in Rust, Python and JavaScript, each in its own code. They count the cylinder cell by cell modulo primes, which is the entry of the power of the row transfer matrix of [`A402163.gp`](A402163.gp) from the empty row to the empty row taken one cell at a time, with the pieces across the seam. On the $2 \times 2$ cylinder those pieces are separate edges, as the entry counts them. They take as many primes below $2^{31}$ as the Kahn-Lovasz bound needs, $a(n) \le \prod_v (d_v!)^{1/(2 d_v)}$ with $d_v = 8$ inside and $5$ on the two free rows, and for $n = 1$, where the graph has multiple edges, $5^{2n^2}$; one more prime checks each term.

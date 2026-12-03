@@ -20,7 +20,7 @@ Entries of the [OEIS](https://oeis.org/) this repository has contributed to. Eac
 
 ## Conjectures
 
-Lines of these entries that say "Conjecture" or "conjectured", with the route that would turn each into a proved line. The OEIS takes a proof in a comment or a link to one, so a proof needs no Lean. Lean suits a finite combinatorial statement whose hand proof is easy to get wrong, and an asymptotic statement goes into a written proof. The line on the OEIS changes only after the proof is merged here and a reviewer in a fresh context has tried to refute it.
+Lines of these entries that say "Conjecture" or "conjectured", with the route that would turn each into a proved line. The OEIS takes a proof in a comment or a link to one, so a proof needs no Lean. Lean suits a finite combinatorial statement whose hand proof is easy to get wrong, and an asymptotic statement goes into a written proof. The line on the OEIS changes only after the proof is merged here and a reviewer in a fresh context has tried to refute it. The README of each entry lists every statement of the entry, conjecture or not, with its status in its Claims section.
 
 | entry | line | route | state on 2 December 2026 |
 | --- | --- | --- | --- |

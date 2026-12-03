@@ -21,6 +21,18 @@ Approved 1 December 2026, revision #128.
 | [b399633.py](b399633.py) | the generator of the b-file in Python |
 | [b399633.js](b399633.js) | the generator of the b-file in JavaScript |
 
+## Claims
+
+The table lists each mathematical statement of this entry and of this README with its [claim status](../../docs/glossary.md), the evidence for it and the route to a stronger status.
+
+| claim | status | evidence | route |
+| --- | --- | --- | --- |
+| $\lim_{n\to\infty} \log a(n)/(4n^2) = \log(\mathrm{A247548})/2$. | open | a sketch in the Notes: each $\lvert\mathrm{Pf}_{ab}\rvert \le a(n) \le 2 \max \lvert\mathrm{Pf}_{ab}\rvert$ and a Riemann sum; the published entry states it without "Conjecture" | written proof: the Riemann sum of an analytic periodic function, with the zero modes of the four Pfaffians handled |
+| Conjecture: $a(n) \sim 2 \cdot \mathrm{A247548}^{2n^2}$. | estimated | relative error $4 \cdot 10^{-8}$ at n = 6, at float precision from about n = 10 | written proof: first the signs of the four Pfaffians below, then the exponential convergence of the Riemann sums, since the triangular dimer model is not critical |
+| a(n) is the largest of the half sums of the four Pfaffians with one of them negated. | checked | Kasteleyn's theorem for the torus [cited in the entry], with this orientation of the triangular lattice; terms up to n = 8 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | written proof: that edges (1, 0) and (0, 1) from even x take the sign −1 is a Kasteleyn orientation of every face, a finite check over the face types |
+| The negated Pfaffian is $\mathrm{Pf}_{00}$ for even n and $\mathrm{Pf}_{10}$ for odd n, the only one whose sign differs, so $a(n)$ is half the sum of the four absolute values. | checked | for n ≤ 40, computed by the generators; not used by them | written proof: the sign of each Pfaffian as a product over the momenta in $\{\pm1\}^2$ |
+| The Fourier split along the second seam reduces the Pfaffians to 2n × 2n determinants and Pfaffians. | checked | the three generators agree with each other and with the stored cases up to n = 8 | written proof: the block structure is standard, but no file writes it out |
+
 ## Notes
 
 A399633 was a recycled number. Revision #119 allocated it for this entry, so the history of the draft counts on from the sequence it held before, revision #120 is the first save of this entry, revision #124 submits it, and revision #126 submits it again with the comment of the program corrected. The b-file was uploaded as `b399633_1.txt` and installed as `b399633.txt` on approval (revision #128). The entry was approved at revision #127 with the text of #126.
