@@ -5,10 +5,11 @@
 ## Contribution
 
 - The new entry, submitted 1 November 2026.
+- An edit, submitted 2 December 2026: the CROSSREFS line names A399633, the torus on the triangular lattice, and the notebook link names `notes/domicules/tori.html`, the page that `notes/tori.html` redirects to.
 
 ## Status
 
-Approved 9 November 2026, revision #6.
+Approved 2 December 2026, revision #9.
 
 ## Files
 
