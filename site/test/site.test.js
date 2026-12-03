@@ -1219,6 +1219,7 @@ async function checkNotes(page, baseUrl, width) {
       outputs: [...document.querySelectorAll('.output td, pre.output')].map(cell => cell.textContent.trim()),
       sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       wide: [...document.querySelectorAll('.table-wrap.output')].filter(wrap => wrap.scrollWidth > wrap.clientWidth).length,
+      escaping: [...document.querySelectorAll('.katex-mathml')].filter(mathml => { const scroller = mathml.closest('.table-wrap, .math.display'); return scroller && !scroller.contains(mathml.offsetParent); }).length,
       unresolved: /undefined|\\u0000/.test(document.querySelector('article').textContent),
       math: document.querySelectorAll('.math').length,
       katex: document.querySelectorAll('.katex').length,
@@ -1301,6 +1302,10 @@ async function checkNotes(page, baseUrl, width) {
 
     if (state.sideways > 0) {
       problems.push(`${slug} scrolls ${state.sideways} px sideways`);
+    }
+
+    if (state.escaping) {
+      problems.push(`${slug} places ${state.escaping} hidden formulas outside the box that scrolls them`);
     }
 
     if (width >= NOTE_COLUMN_WIDTH && state.wide > 0) {
