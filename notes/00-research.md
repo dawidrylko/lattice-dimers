@@ -143,7 +143,7 @@ A separate note, not part of the paper, counts the tilings of any induced subgra
 
 ## Claims
 
-The main statements of this page with their [claim status](https://github.com/dawidrylko/lattice-dimers/blob/master/docs/glossary.md); the full table, one row per theorem, lemma, bound and conjecture of both papers, is the Claims section of the [research README](https://github.com/dawidrylko/lattice-dimers/blob/master/research/king-entropy/README.md#claims).
+The table lists the main statements of this page with their [claim status](https://github.com/dawidrylko/lattice-dimers/blob/master/docs/glossary.md). The full table is the Claims section of the [research README](https://github.com/dawidrylko/lattice-dimers/blob/master/research/king-entropy/README.md#claims), with one row per theorem, lemma, bound and conjecture of both papers. This page keeps the main five.
 
 | claim | status | evidence | route |
 | --- | --- | --- | --- |
