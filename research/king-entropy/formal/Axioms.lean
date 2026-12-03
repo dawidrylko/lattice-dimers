@@ -5,14 +5,14 @@ open Lean
 def allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
 
 def moduleOf (f : System.FilePath) : Option Name := do
-  guard (f.extension == some "lean" && f.fileName != some "Axioms.lean")
+  guard (f.extension == some "lean" && f.toString != "./Axioms.lean")
   let stem ← f.fileStem
   let dirs := ((f.parent.map (·.components)).getD []).filter (· != ".")
   return (dirs ++ [stem]).foldl Name.mkStr .anonymous
 
 def discover : IO (Array Name) := do
   let files ← System.FilePath.walkDir "." fun d =>
-    pure !((d.fileName.getD "").startsWith "." || d.fileName == some "test")
+    pure !((d.fileName.getD "").startsWith "." || d.toString == "./test")
   return (files.filterMap moduleOf).qsort (·.toString < ·.toString)
 
 abbrev GateM := StateT Environment IO

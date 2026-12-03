@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 
@@ -9,14 +10,28 @@ EXPECTED = {
 }
 
 
-def main():
-    run = subprocess.run(
-        ["lake", "env", "lean", "--run", "Axioms.lean", "AxiomFixture"],
+def gate(*modules):
+    return subprocess.run(
+        ["lake", "env", "lean", "--run", "Axioms.lean", *modules],
         capture_output=True,
         text=True,
     )
+
+
+def lean_modules():
+    found = []
+    for root, dirs, files in os.walk("."):
+        dirs[:] = [d for d in dirs if not d.startswith(".") and (root, d) != (".", "test")]
+        for name in files:
+            path = os.path.relpath(os.path.join(root, name))
+            if name.endswith(".lean") and path != "Axioms.lean":
+                found.append(path[: -len(".lean")].replace(os.sep, "."))
+    return sorted(found)
+
+
+def check_fixture(errors):
+    run = gate("AxiomFixture")
     lines = run.stdout.splitlines()
-    errors = []
     if run.returncode == 0:
         errors.append("the gate accepted the fixture")
     for name, axiom in EXPECTED.items():
@@ -25,13 +40,31 @@ def main():
             errors.append(f"no FAIL line naming {axiom} for {name}")
     if any(line.startswith("FAIL fixture_clean ") for line in lines):
         errors.append("the gate rejected fixture_clean")
+    return run
+
+
+def check_discovery(errors):
+    run = gate()
+    expected = "modules: [" + ", ".join(lean_modules()) + "]"
+    first = run.stdout.splitlines()[:1]
+    if first != [expected]:
+        errors.append(f"the gate found {first}, the files give {expected}")
+    if run.returncode != 0:
+        errors.append("the gate rejected the formalization")
+    return run
+
+
+def main():
+    errors = []
+    runs = [check_fixture(errors), check_discovery(errors)]
     if errors:
-        sys.stdout.write(run.stdout)
-        sys.stdout.write(run.stderr)
+        for run in runs:
+            sys.stdout.write(run.stdout)
+            sys.stdout.write(run.stderr)
         for error in errors:
             print(error)
         return 1
-    print(f"the gate rejects {len(EXPECTED)} fixture declarations and passes fixture_clean")
+    print(f"the gate rejects {len(EXPECTED)} fixture declarations, passes fixture_clean and checks every module file")
     return 0
 
 
