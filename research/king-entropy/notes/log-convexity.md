@@ -65,7 +65,7 @@ deep in the asymptotic regime (constant ratio).
 2. **Stieltjes moments (Hankel PSD of the transfer moments).** Z(2q, m) would be a moment
    sequence of a positive measure iff all Hankel matrices [Z(2(i+j))], [Z(2(i+j+1))] are PSD.
    Exact leading minors (`src/ltest.py`, Bareiss): a negative minor appears for every free width
-   m ≥ 3 (m = 3: H1 at size 3; m = 4: H0 at size 4; ...) and every cylinder m = 7...18; at
+   3 ≤ m ≤ 24 (m = 3: H1 at size 3; m = 4: H0 at size 4; ...) and every cylinder m = 7...18; at
    m = 19...22 no minor up to the sizes tested (6 to 8) is negative. Spectral
    reason (`src/lspec.py`): e₀-visible eigenvalues of A = T² that are non-real (m ≥ 4) or real
    negative (λ purely imaginary; m = 3, 5, 7, 9), all small (|μ|/μ₁ ≤ 0.047 at m = 10).
