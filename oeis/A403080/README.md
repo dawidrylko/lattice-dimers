@@ -31,7 +31,7 @@ The table lists each mathematical statement of this entry and of this README wit
 | --- | --- | --- | --- |
 | The number of diagonal pieces is even. | proved in writing | the checkerboard argument in the entry | none |
 | A tiling has at most $2n(n-1)$ diagonal pieces. | proved in writing | the comment of the entry: each of the 2n lines $j - i = d$ with d odd has odd length and needs a cell under a grid edge, and each grid edge has exactly one cell on such a line | none |
-| Conjecture: $T(n, n(n-1)) = n!^2$ for even n and $(n-1)!\,(n+1)!$ for odd n. | checked | for n ≤ 10 on the b-file: rows up to 8 agree with [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json), rows 9 and 10 come from the solvers of the site alone | written proof: at the maximum the grid edges are forced, and the count splits into independent factors; the draft is proposed, so the entry waits for its approval |
+| Conjecture: $T(n, n(n-1)) = n!^2$ for even n and $(n-1)!\,(n+1)!$ for odd n. | checked | for n ≤ 10 on the b-file: rows up to 8 agree with [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json), rows 9 and 10 come from the solvers of the site alone | written proof: at the maximum the grid edges are forced, and the count splits into independent factors |
 | Each coefficient is at most the matching coefficient of A401673, so its primes cover this triangle. | proved in writing | a tiling of the triangular lattice is a domicule tiling | none |
 
 ## Notes
