@@ -1,6 +1,6 @@
 # A403080
 
-[OEIS A403080](https://oeis.org/draft/A403080): triangle of the tilings of the $2n \times 2n$ board of the triangular lattice by the number of diagonal pieces.
+[OEIS A403080](https://oeis.org/A403080): triangle of the tilings of the $2n \times 2n$ board of the triangular lattice by the number of diagonal pieces.
 
 ## Contribution
 
@@ -8,14 +8,16 @@
 
 ## Status
 
-Proposed 2 December 2026, revision #6 of the draft.
+Approved 9 December 2026, revision #9.
+
+Revision #6 submits the entry. On review an editor extended the data with the first five terms of row 5, taken from the b-file (revision #7), and approved it (revision #8). The b-file was uploaded as `b403080_1.txt` and installed as `b403080.txt` on approval (revision #9).
 
 ## Files
 
 | file | content |
 | --- | --- |
-| [A403080.txt](A403080.txt) | the full entry text as planned for the draft, with the data on one `%S` line and the link planned for the upload of the b-file as `b403080_1.txt` |
-| [b403080.txt](b403080.txt) | rows 0..10, 341 terms; rows 0..8 are printed alike by the generators [`b403080.rs`](b403080.rs), [`b403080.py`](b403080.py) and [`b403080.js`](b403080.js), rows 9 and 10 come from the solvers of the site; its terms up to row 8 are checked against [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json) |
+| [A403080.txt](A403080.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [b403080.txt](b403080.txt) | rows 0..10, 341 terms, identical to the b-file the OEIS installed on 9 December 2026; rows 0..8 are printed alike by the generators [`b403080.rs`](b403080.rs), [`b403080.py`](b403080.py) and [`b403080.js`](b403080.js), rows 9 and 10 come from the solvers of the site; its terms up to row 8 are checked against [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json) |
 | [A403080.gp](A403080.gp) | the program of the `%o` lines |
 | [b403080.rs](b403080.rs) | the generator of the b-file in Rust |
 | [b403080.py](b403080.py) | the generator of the b-file in Python |
@@ -29,7 +31,7 @@ The table lists each mathematical statement of this entry and of this README wit
 | --- | --- | --- | --- |
 | The number of diagonal pieces is even. | proved in writing | the checkerboard argument in the entry | none |
 | A tiling has at most $2n(n-1)$ diagonal pieces. | proved in writing | the comment of the entry: each of the 2n lines $j - i = d$ with d odd has odd length and needs a cell under a grid edge, and each grid edge has exactly one cell on such a line | none |
-| Conjecture: $T(n, n(n-1)) = n!^2$ for even n and $(n-1)!\,(n+1)!$ for odd n. | checked | for n ≤ 10 on the b-file: rows up to 8 agree with [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json), rows 9 and 10 come from the solvers of the site alone | written proof: at the maximum the grid edges are forced, and the count splits into independent factors; the draft is proposed, so the entry waits for its approval |
+| Conjecture: $T(n, n(n-1)) = n!^2$ for even n and $(n-1)!\,(n+1)!$ for odd n. | checked | for n ≤ 10 on the b-file: rows up to 8 agree with [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json), rows 9 and 10 come from the solvers of the site alone | written proof: at the maximum the grid edges are forced, and the count splits into independent factors |
 | Each coefficient is at most the matching coefficient of A401673, so its primes cover this triangle. | proved in writing | a tiling of the triangular lattice is a domicule tiling | none |
 
 ## Notes

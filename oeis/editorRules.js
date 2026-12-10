@@ -1196,7 +1196,13 @@ const ACCEPTED = [
     entry: 'A403080',
     rule: 'crossrefs-reverse',
     match: 'Row sums give A401988.',
-    reason: 'the draft A403080 names A401988, whose converse sentence "Row sums of A403080." goes into its own draft; the copy of A401988 keeps the published text until that draft is approved',
+    reason: 'A403080 names A401988, whose converse sentence "Row sums of A403080." goes into an edit of A401988; the copy of A401988 keeps the published text until that edit is approved',
+  },
+  {
+    entry: 'A403080',
+    rule: 'data-rows',
+    match: '63221268292096,156076459931488',
+    reason: `${APPROVED_AS_IS} (#8, Sean A. Irvine, 2026-12-09), after he appended the first five terms of row 5 in #7`,
   },
 ];
 
