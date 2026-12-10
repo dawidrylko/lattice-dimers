@@ -263,10 +263,10 @@ The table lists each mathematical statement of this notebook with its [claim sta
 
 ## The OEIS entries
 
-- [OEIS A403080](https://oeis.org/draft/A403080): the triangle of these counts on the $2n \times 2n$ board, a draft. Its b-file, rows $0, \dots, 10$, is [`oeis/A403080/b403080.txt`](../../oeis/A403080/b403080.txt).
+- [OEIS A403080](https://oeis.org/A403080): the triangle of these counts on the $2n \times 2n$ board. Its b-file, rows $0, \dots, 10$, is [`oeis/A403080/b403080.txt`](../../oeis/A403080/b403080.txt).
 - [OEIS A004003](https://oeis.org/A004003): its column $k = 0$, $P(0)$.
 - [OEIS A401988](https://oeis.org/A401988): its row sums, $P(1)$.
 
 ## References
-1. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entries [OEIS A004003](https://oeis.org/A004003) and [OEIS A401988](https://oeis.org/A401988). [oeis.org](https://oeis.org)
+1. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entries [OEIS A004003](https://oeis.org/A004003), [OEIS A401988](https://oeis.org/A401988) and [OEIS A403080](https://oeis.org/A403080). [oeis.org](https://oeis.org)
 2. P. Fendley, R. Moessner and S. L. Sondhi. Classical dimers on the triangular lattice. *Physical Review B* 66(21):214513, 2002. [doi:10.1103/PhysRevB.66.214513](https://doi.org/10.1103/PhysRevB.66.214513)

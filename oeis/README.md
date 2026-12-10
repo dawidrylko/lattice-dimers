@@ -16,7 +16,7 @@ Entries of the [OEIS](https://oeis.org/) this repository has contributed to. Eac
 | [OEIS A402163](https://oeis.org/A402163) | [domicule tilings of the 2n × 2n cylinder](A402163/) | [A402163.txt](A402163/A402163.txt) | [b402163.txt](A402163/b402163.txt) | [A402163.gp](A402163/A402163.gp) |
 | [OEIS A402345](https://oeis.org/A402345) | [domino tilings of the 2n × 2n cylinder](A402345/) | [A402345.txt](A402345/A402345.txt) | [b402345.txt](A402345/b402345.txt) | [A402345.gp](A402345/A402345.gp) |
 | [OEIS A402693](https://oeis.org/A402693) | [tilings of the 2n × 2n cylinder on the triangular lattice](A402693/) | [A402693.txt](A402693/A402693.txt) | [b402693.txt](A402693/b402693.txt) | [A402693.gp](A402693/A402693.gp) |
-| [OEIS A403080](https://oeis.org/draft/A403080) | [tilings of the 2n × 2n board on the triangular lattice by the number of diagonal pieces](A403080/) | [A403080.txt](A403080/A403080.txt) | [b403080.txt](A403080/b403080.txt) | [A403080.gp](A403080/A403080.gp) |
+| [OEIS A403080](https://oeis.org/A403080) | [tilings of the 2n × 2n board on the triangular lattice by the number of diagonal pieces](A403080/) | [A403080.txt](A403080/A403080.txt) | [b403080.txt](A403080/b403080.txt) | [A403080.gp](A403080/A403080.gp) |
 
 ## Conjectures
 

@@ -1,9 +1,9 @@
-%I A403080 #6 Dec 02 2026 09:09:06
-%S A403080 1,2,36,16,4,6728,15104,18184,11744,4056,704,48,12988816,76131200,227562976,408660224,472229008,365472640,193616848,70712384,17684400,2961920,317792,19968,576
+%I A403080 #9 Dec 09 2026 17:11:23
+%S A403080 1,2,36,16,4,6728,15104,18184,11744,4056,704,48,12988816,76131200,227562976,408660224,472229008,365472640,193616848,70712384,17684400,2961920,317792,19968,576,258584046368,3004414866432,17454293048512,63221268292096,156076459931488
 %N A403080 Triangle read by rows: T(n,k) is the number of perfect matchings in the 2n X 2n grid graph with the diagonal edges from (i,j) to (i+1,j+1) added that use exactly 2k diagonal edges, 0 <= k <= n*(n-1).
 %C A403080 The graph is a 2n X 2n rhombus of the triangular lattice (see A401988). In a checkerboard coloring a grid edge joins a black and a white cell, while a diagonal edge joins two cells of one color. The board has as many black cells as white ones, so a perfect matching uses as many diagonal edges on black cells as on white cells, and their number is even.
 %C A403080 At most 2n(n-1) diagonal edges: the cells with j - i = d lie on a diagonal line of 2n - |d| cells, and a diagonal edge joins two cells of one line. Each of the 2n lines with d odd has an odd number of cells, so at least one of its cells is matched by a grid edge, and a grid edge has one end on a line with d odd. So a matching has at least 2n grid edges among its 2n^2 edges.
-%H A403080 Dawid Ryłko, <a href="/A403080/b403080_1.txt">Rows n = 0..10 of triangle, flattened</a>
+%H A403080 Dawid Ryłko, <a href="/A403080/b403080.txt">Rows n = 0..10 of triangle, flattened</a>
 %H A403080 Dawid Ryłko, <a href="https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/rectangles-by-diagonal-pieces.html">Diagonal pieces: triangular lattice tilings of the 2n X 2n board by their count</a>.
 %H A403080 Eric Weisstein's World of Mathematics, <a href="https://mathworld.wolfram.com/PerfectMatching.html">Perfect Matching</a>.
 %F A403080 T(n,0) = A004003(n).

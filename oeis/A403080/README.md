@@ -1,6 +1,6 @@
 # A403080
 
-[OEIS A403080](https://oeis.org/draft/A403080): triangle of the tilings of the $2n \times 2n$ board of the triangular lattice by the number of diagonal pieces.
+[OEIS A403080](https://oeis.org/A403080): triangle of the tilings of the $2n \times 2n$ board of the triangular lattice by the number of diagonal pieces.
 
 ## Contribution
 
@@ -8,14 +8,16 @@
 
 ## Status
 
-Proposed 2 December 2026, revision #6 of the draft.
+Approved 9 December 2026, revision #9.
+
+Revision #6 submits the entry. On review an editor extended the data with the first five terms of row 5, taken from the b-file (revision #7), and approved it (revision #8). The b-file was uploaded as `b403080_1.txt` and installed as `b403080.txt` on approval (revision #9).
 
 ## Files
 
 | file | content |
 | --- | --- |
-| [A403080.txt](A403080.txt) | the full entry text as planned for the draft, with the data on one `%S` line and the link planned for the upload of the b-file as `b403080_1.txt` |
-| [b403080.txt](b403080.txt) | rows 0..10, 341 terms; rows 0..8 are printed alike by the generators [`b403080.rs`](b403080.rs), [`b403080.py`](b403080.py) and [`b403080.js`](b403080.js), rows 9 and 10 come from the solvers of the site; its terms up to row 8 are checked against [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json) |
+| [A403080.txt](A403080.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [b403080.txt](b403080.txt) | rows 0..10, 341 terms, identical to the b-file the OEIS installed on 9 December 2026; rows 0..8 are printed alike by the generators [`b403080.rs`](b403080.rs), [`b403080.py`](b403080.py) and [`b403080.js`](b403080.js), rows 9 and 10 come from the solvers of the site; its terms up to row 8 are checked against [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json) |
 | [A403080.gp](A403080.gp) | the program of the `%o` lines |
 | [b403080.rs](b403080.rs) | the generator of the b-file in Rust |
 | [b403080.py](b403080.py) | the generator of the b-file in Python |
