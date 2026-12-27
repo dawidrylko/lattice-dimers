@@ -405,10 +405,10 @@ def test_bigint_cylinder_solver_rejects_the_boards_its_javascript_function_rejec
         solver.calculate_total_tiling_combinations(*board)
 
 
-def test_pfaffian_solver_says_that_the_kings_graph_is_not_planar():
+def test_pfaffian_solver_says_that_the_kings_graph_has_no_pfaffian_orientation():
     solver = importlib.import_module(module_of("any-lattice-cylinder-torus-pfaffian"))
 
-    with pytest.raises(ValueError, match="is not planar"):
+    with pytest.raises(ValueError, match="has no Pfaffian orientation in general"):
         solver.calculate_total_tiling_combinations(4, 4, "king")
 
 

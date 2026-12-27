@@ -13,7 +13,7 @@ USAGE = (
     "--lattice square|triangular [--torus] [-j <jobs>]\n"
     "The circumference is at least 2, and a torus has at least 2 rows, unless the board has no cells."
 )
-NOT_PLANAR = "The king's graph is not planar, so a Pfaffian does not count its tilings. Pass --lattice square or --lattice triangular."
+NO_ORIENTATION = "The king's graph has no Pfaffian orientation in general, so this method does not count its tilings. Pass --lattice square or --lattice triangular."
 
 
 def number_cells(rows, cols, torus):
@@ -103,7 +103,7 @@ def calculate_total_tiling_combinations(row_count, col_count, lattice, torus=Fal
     """Counts the tilings exactly, like calculateTotalTilingCombinations of
     js/solvers/any-lattice-cylinder-torus-pfaffian.js."""
     if lattice == "king":
-        raise ValueError(NOT_PLANAR)
+        raise ValueError(NO_ORIENTATION)
 
     if not is_valid_board(row_count, col_count, torus) or lattice not in LATTICES:
         raise ValueError(
@@ -159,7 +159,7 @@ def main(argv):
         return 1
 
     if lattice == "king":
-        print(NOT_PLANAR, file=sys.stderr)
+        print(NO_ORIENTATION, file=sys.stderr)
         return 1
 
     if row_count * col_count > MAX_CELLS:

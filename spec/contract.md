@@ -17,7 +17,7 @@ The Rust workspace manifest is [`rust/Cargo.toml`](../rust/Cargo.toml), with one
 
 ## Arguments
 
-An implementation takes `-r <rowCount> -c <colCount>`, and where the algorithm has them `--lattice king|triangular|square`, `--torus`, `--twisted` and `-j <jobs>`, each meaning what it means in the JavaScript solver. `any-lattice-cylinder-torus-pfaffian` counts the two planar lattices, so it takes `--lattice square|triangular` and no `--twisted`, and it answers the king's graph, which a missing `--lattice` also means, with a message that the graph is not planar. Every implementation takes `--time`.
+An implementation takes `-r <rowCount> -c <colCount>`, and where the algorithm has them `--lattice king|triangular|square`, `--torus`, `--twisted` and `-j <jobs>`, each meaning what it means in the JavaScript solver. `any-lattice-cylinder-torus-pfaffian` counts the two planar lattices, so it takes `--lattice square|triangular` and no `--twisted`, and it answers the king's graph, which a missing `--lattice` also means, with a message that the graph has no Pfaffian orientation in general. Every implementation takes `--time`.
 
 ## Output
 

@@ -17,7 +17,7 @@ const LATTICES = {
     [1, 1],
   ],
 };
-const NOT_PLANAR = "The king's graph is not planar, so a Pfaffian does not count its tilings. Pass --lattice square or --lattice triangular.";
+const NO_ORIENTATION = "The king's graph has no Pfaffian orientation in general, so this method does not count its tilings. Pass --lattice square or --lattice triangular.";
 
 /**
  * Numbers the cells so that the elimination of pfaffianModulo stays narrow. The cells of one line
@@ -139,7 +139,7 @@ function calculateLog2Bound({ rows, cols, lattice, torus }) {
  */
 async function calculateTotalTilingCombinations({ rowCount, colCount, lattice, torus = false, jobs = os.availableParallelism() }) {
   if (lattice === 'king') {
-    throw new Error(NOT_PLANAR);
+    throw new Error(NO_ORIENTATION);
   }
 
   if (!isValidBoard({ rowCount, colCount }, torus) || !Object.hasOwn(LATTICES, lattice)) {
@@ -191,7 +191,7 @@ async function __main__() {
   }
 
   if (lattice === 'king') {
-    console.error(NOT_PLANAR);
+    console.error(NO_ORIENTATION);
     process.exit(1);
   }
 

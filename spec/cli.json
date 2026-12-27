@@ -476,7 +476,7 @@
         "-c",
         "4"
       ],
-      "message": "is not planar"
+      "message": "has no Pfaffian orientation in general"
     },
     {
       "algorithm": "any-lattice-cylinder-torus-pfaffian",
@@ -488,7 +488,7 @@
         "--lattice",
         "king"
       ],
-      "message": "is not planar"
+      "message": "has no Pfaffian orientation in general"
     },
     {
       "algorithm": "any-lattice-cylinder-torus-pfaffian",
@@ -501,7 +501,7 @@
         "king",
         "--torus"
       ],
-      "message": "is not planar"
+      "message": "has no Pfaffian orientation in general"
     },
     {
       "algorithm": "any-lattice-cylinder-torus-pfaffian",

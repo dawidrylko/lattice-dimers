@@ -8,7 +8,7 @@ use lattice_dimers_core::{BigInt, Timer, combine_checked_residues, has_unusable_
 const MAX_CELLS: u64 = 1600;
 const STEPS: [(usize, usize); 3] = [(1, 0), (0, 1), (1, 1)];
 const USAGE: &str = "Usage: any-lattice-cylinder-torus-pfaffian -r <rowCount> -c <circumference> --lattice square|triangular [--torus] [-j <jobs>]\nThe circumference is at least 2, and a torus has at least 2 rows, unless the board has no cells.";
-const NOT_PLANAR: &str = "The king's graph is not planar, so a Pfaffian does not count its tilings. Pass --lattice square or --lattice triangular.";
+const NO_ORIENTATION: &str = "The king's graph has no Pfaffian orientation in general, so this method does not count its tilings. Pass --lattice square or --lattice triangular.";
 
 #[derive(Clone, Copy)]
 struct Board {
@@ -153,7 +153,7 @@ fn main() -> ExitCode {
     };
 
     if lattice == "king" {
-        eprintln!("{NOT_PLANAR}");
+        eprintln!("{NO_ORIENTATION}");
         return ExitCode::FAILURE;
     }
 
