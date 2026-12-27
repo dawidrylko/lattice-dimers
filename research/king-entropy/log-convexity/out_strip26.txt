@@ -1,0 +1,33 @@
+x = 1: a_k against data/power (extended precision)
+  k = 14: difference +0.0e+00
+  k = 16: difference +0.0e+00
+  k = 18: difference +0.0e+00
+
+x = 1.5: growth rates of the free strips
+  a_2 = 0.863239553687298  (spread of the last four estimates 6.7e-16, 34 iterations)
+  a_4 = 2.194618893976222  (spread of the last four estimates 4.4e-16, 22 iterations)
+  a_6 = 3.539310617792843  (spread of the last four estimates 1.8e-15, 28 iterations)
+  a_8 = 4.903118516906029  (spread of the last four estimates 2.7e-15, 25 iterations)
+  a_10 = 6.266302708860986  (spread of the last four estimates 8.9e-16, 27 iterations)
+  a_12 = 7.630000688324549  (spread of the last four estimates 2.7e-15, 26 iterations)
+  a_14 = 8.993684188098023  (spread of the last four estimates 3.6e-15, 26 iterations)
+  a_16 = 10.357381618084585  (spread of the last four estimates 3.6e-15, 26 iterations)
+  a_18 = 11.721078779465691  (spread of the last four estimates 1.8e-15, 26 iterations)
+  a_20 = 13.084776322008898  (spread of the last four estimates 3.6e-15, 26 iterations)
+  a_22 = 14.448473860905722  (spread of the last four estimates 3.6e-15, 26 iterations)
+  a_24 = 15.812171410278728  (spread of the last four estimates 3.6e-15, 26 iterations)
+  a_26 = 17.175868959655215  (spread of the last four estimates 1.4e-14, 25 iterations)
+
+second differences d_q
+  2q =  2: +4.6814e-01 (error about 3e-15)  agrees with out_modes.txt
+  2q =  4: +1.3312e-02 (error about 7e-15)  agrees with out_modes.txt
+  2q =  6: +1.9116e-02 (error about 1e-14)  agrees with out_modes.txt
+  2q =  8: -6.2371e-04 (error about 1e-14)  agrees with out_modes.txt
+  2q = 10: +5.1379e-04 (error about 1e-14)  agrees with out_modes.txt
+  2q = 12: -1.4480e-05 (error about 1e-14)  agrees with out_modes.txt
+  2q = 14: +1.3930e-05 (error about 1e-14)  agrees with out_modes.txt
+  2q = 16: -2.6861e-07 (error about 1e-14)  agrees with out_modes.txt
+  2q = 18: +3.8116e-07 (error about 1e-14)  agrees with out_modes.txt
+  2q = 20: -3.6464e-09 (error about 1e-14)  agrees with out_modes.txt
+  2q = 22: +1.0476e-08 (error about 1e-14)  predicted +1.048e-08 (out_levels.txt)
+  2q = 24: +3.4817e-12 (error about 6e-14)  predicted +3.497e-12 (out_levels.txt)

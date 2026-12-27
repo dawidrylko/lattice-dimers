@@ -35,7 +35,8 @@ Description:
 
 > We compute the entropy per site s of the perfect matchings of the king's graph, the square lattice
 > with both diagonals; equivalently, of the domicule tilings counted in OEIS A239264. The graph is not
-> planar, and its boards with both sides at least 3 admit no Pfaffian orientation, so Kasteleyn's
+> planar, and its boards with both sides at least 3 and an even number of cells admit no Pfaffian
+> orientation, so Kasteleyn's
 > method does not apply. Row transfer matrices on cylinders of circumference up to 25, split by a
 > conserved parity of the dimers crossing a loop, converge exponentially; a Lüscher-type extrapolation
 > with predictive backtests and an error budget gives s = 0.5655119110413253 ± 6·10⁻¹⁶, a non-rigorous

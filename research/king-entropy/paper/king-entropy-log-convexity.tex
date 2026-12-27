@@ -315,7 +315,7 @@ $3$     & $0.30416$ & $-0.30817$ & $1.0132$ & $0.39813$ & $0.15833$ & $0.5960$ &
 \end{tabular}
 \end{table}
 
-\emph{At $x = 3/2$ the levels predict convex strips from $2q = 22$ on.} The second differences are negative at
+\emph{At $x = 3/2$ the levels predict convex strips from $2q = 22$ on, and the strips up to width $26$ agree.} The second differences are negative at
 $2q = 8, 12, 16, 20$ (the last value is $-3.6\cdot10^{-9}$ at $2q = 20$) and positive in between. With
 $|\rho_-|/\rho_+ = 0.9419$ and $C = 0.344 > 0$ the bulk mode wins for large $q$. The model with the
 amplitudes of Table~\ref{tab:levels} matches $d_q$ at $2q = 18, 20$ to $6\cdot10^{-4}$ and
@@ -323,8 +323,13 @@ $7\cdot10^{-5}$ of the larger term ($L = 20$), and predicts $d_q > 0$ for every 
 $2q = 24$, where the alternating term is $-0.9960$ times the bulk term, so $d_{12} = 3.5\cdot10^{-12}$
 with a margin of $0.4\%$ of either term; the margin is the same at $L = 20$ and $22$. The model
 neglects the faster levels, which decay faster than both modes; its whole error at $2q = 20$ is
-$6.2\cdot10^{-5}$ of the larger term at $L = 20$ and $1.0\cdot10^{-4}$ at $L = 22$. This is a
-prediction from the levels, not a computation of $a_{26}$; what is exact at $x = 3/2$ are the
+$6.2\cdot10^{-5}$ of the larger term at $L = 20$ and $1.0\cdot10^{-4}$ at $L = 22$. We tested the
+prediction on the growth rates of the free strips of width $24$ and $26$ (\file{log-convexity/strip26.py}, float64
+power iteration, not used by the model): $d_q = 1.0476\cdot10^{-8}$ at $2q = 22$, against the predicted
+$1.048\cdot10^{-8}$, and $d_{12} = 3.48\cdot10^{-12}$ at $2q = 24$, against $3.53\cdot10^{-12}$ from $L = 20$ and
+$3.50\cdot10^{-12}$ from $L = 22$. The numerical error of these $d_q$ is about $6\cdot10^{-14}$, an estimate from
+the spread of the last iterations and not a rigorous bound, so the sign at $2q = 24$ is positive numerically. For
+$2q \ge 26$ convexity remains a prediction, and none of this is a proof; what is exact at $x = 3/2$ are the
 finite-strip failures of Section~\ref{sec:equal}.
 
 \emph{At $x = 2$ and $x = 3$ the alternating mode wins.} The ratios $|\rho_-|/\rho_+$ are $1.0009$ and
@@ -431,11 +436,10 @@ $r_-^2 = 0.0723 < \rho^2$; a proof needs the limit of these weights as the circu
 
 \begin{problem}
 The levels of \S\ref{sec:modes} locate $x^*$ in $(1.9823, 1.9830)$, if the two classes $L \bmod 4$
-keep bracketing it, predict that $q \mapsto a_{2q}$
+keep bracketing it, and predict that $q \mapsto a_{2q}$
 is convex from $2q = 22$ on at $x = \frac32$, and that the second differences change sign
 infinitely often at $x = 2$ and $x = 3$. Make these statements rigorous, for instance by bounding the
-levels and their weights on cylinders uniformly in the circumference; at $x = \frac32$ the growth
-rate of the strip of width $26$ would test the closest case, $2q = 24$, directly.
+levels and their weights on cylinders uniformly in the circumference. At $x = \frac32$ the closest case, $2q = 24$, is confirmed only numerically.
 \end{problem}
 
 \section*{Reproducibility}
@@ -445,7 +449,7 @@ directory \texttt{research/king-entropy/}; every number of this note is mapped t
 \file{src/ltest.py}, \file{src/lcert.py} and \file{src/cw.py}; the weights of \S\ref{sec:counter}
 are \file{src/lweight.py}, \file{log-convexity/symmetry.py} and \file{log-convexity/linf.py}; the two modes of
 \S\ref{sec:modes} are \file{log-convexity/modes.py} (fits) and \file{log-convexity/levels.py} (cylinder
-levels); the obstructions and reformulations are
+levels), with the strips up to width $26$ at $x = \frac32$ in \file{log-convexity/strip26.py}; the obstructions and reformulations are
 \file{src/lspec.py}, \file{src/lparity.py} and \file{log-convexity/involution.py}. The laboratory notes with the
 history of these experiments are \file{notes/log-convexity.md} and \file{notes/calkin-wilf.md}.\par}
 

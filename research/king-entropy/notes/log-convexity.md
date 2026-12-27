@@ -256,7 +256,10 @@ to 6e-4 and 7e-5 of the larger term (L = 20) and predicts d_q > 0 for every 2q >
 is 2q = 24, alternating/bulk = -0.9960, d = 3.5e-12, margin 0.4%, the same at L = 20 and 22.
 The model neglects the faster levels; its whole error at 2q = 20 is 6.2e-5 of the larger term at L = 20
 and 1.0e-4 at L = 22.
-a_26 at x = 3/2 would test it. x = 2, 3: |rho_-|/rho_+ = 1.0009, 1.0132 (r_-/r_+ > 1 at L = 16, 18, 20),
+Tested in December 2026 (`log-convexity/strip26.py`, `out_strip26.txt`, float64 power iteration):
+d = +1.0476e-8 at 2q = 22 and +3.48e-12 at 2q = 24 (error about 6e-14), against 1.048e-8 and
+3.53e-12 (L = 20), 3.50e-12 (L = 22). Numerical, not a proof; 2q >= 26 stays a prediction.
+x = 2, 3: |rho_-|/rho_+ = 1.0009, 1.0132 (r_-/r_+ > 1 at L = 16, 18, 20),
 so the second differences change sign infinitely often.
 
 Pitfalls: Arnoldi from e0 sees only e0-visible levels, but rounding leaks the larger e0-invisible
