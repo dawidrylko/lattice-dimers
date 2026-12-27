@@ -2,7 +2,7 @@
 # Step 0 rerun of research/king-entropy (release/ZENODO.md, step 0, round 1 and its readers).
 # One job at a time; after every job the outputs are committed and pushed, so an interrupted
 # run keeps everything that finished. A rerun skips the jobs logs/step0-progress.txt marks "ok".
-# usage, from the repository root: BR=<branch> [DEADLINE=<seconds>] bash research/king-entropy/release/step0-rerun.sh
+# usage, from the repository root: BR=<branch> [DEADLINE=<seconds>] bash research/king-entropy/rerun/2026-10/release/step0-rerun.sh
 # DRY=1 prints the jobs without running anything. With DEADLINE set, no job starts after that many
 # seconds and the script exits with status 3: run it again to continue. Status 0: every job ran.
 set -u

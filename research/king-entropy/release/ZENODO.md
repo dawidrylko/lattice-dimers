@@ -139,7 +139,8 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
      lines. A byte-identical rerun leaves no commit, so the loop may still list such an output, and its
      row in `COMPARISON.md` is the check. The commit that restores an original becomes its anchor, so
      the loop passes every output the rerun changed; for those too, the row in `COMPARISON.md` is the
-     check. The rerun of October 2026 is `rerun/2026-10/`. Its one numeric
+     check. The rerun of October 2026 is `rerun/2026-10/`; its
+     driver `rerun/2026-10/release/step0-rerun.sh` lists the jobs of that rerun only. Its one numeric
      difference is in 24 fitted fields of `data/errbar.json`, at relative 1.4e-11 or less. `s`, `err`
      and `out/out_errbar.txt` are unchanged and no file quotes those fields, so `data/errbar.json`
      counts as reproduced too.
