@@ -48,7 +48,8 @@
 \begin{abstract}
 We compute the entropy per site $s$ of the perfect matchings of the king's graph, the square
 lattice with both diagonals; equivalently, of the domicule tilings counted in OEIS A239264. The
-graph is not planar, and its boards with both sides at least $3$ admit no Pfaffian orientation, so
+graph is not planar, and its boards with both sides at least $3$ and an even number of cells admit no
+Pfaffian orientation, so
 Kasteleyn's method does not apply. Row transfer matrices on cylinders of circumference up to $25$,
 split by a conserved parity of the dimers crossing a loop, converge exponentially; a L\"uscher-type
 extrapolation with predictive backtests and an error budget gives
@@ -71,7 +72,7 @@ $0.565511911035 \le s \le 0.565511911049$.
 \section{Introduction}
 
 A \emph{domicule} is a pair of cells of the square grid that share a side or a corner. A domicule
-tiling of a $K \times L$ board is a partition of its cells into domicules. Two diagonal domicules
+tiling of a $K \times L$ board is a partition of its cells into domicules. Two diagonal pieces
 may cross inside a unit square; for example, the $2\times 2$ board has $3$ tilings, one of which
 uses both diagonals. Equivalently, a domicule tiling is a
 perfect matching of the \emph{king's graph} on the board, the graph whose edges join cells at
@@ -92,7 +93,7 @@ planar: Montroll gave an orientation for it \cite{montroll1964}, its entropy is 
 \cite{wu2006}, and Fendley, Moessner and Sondhi computed its correlations \cite{fms2002}. The
 king's graph is not planar (the
 $5 \times 5$ board already has $72 > 3\cdot 25 - 6$ edges), but planarity is only sufficient for a
-Pfaffian orientation. We show that no king board with both sides at least $3$ has one
+Pfaffian orientation. We show that no king board with both sides at least $3$ and an even number of cells has one
 (Theorem~\ref{thm:pfaff}), so a single Pfaffian cannot count its domicule tilings, and no
 determinantal formula for $Z$ is known. Wildeboer and Seidel \cite{wildeboerseidel2020} give a
 ``pre-Kasteleyn'' orientation of this lattice under which the Pfaffian weights each dimer
@@ -142,7 +143,7 @@ estimate and the certificates from the same code.
 
 \medskip\noindent\textbf{Results.}
 \begin{enumerate}
-\item No king board with both sides at least $3$ has a Pfaffian orientation
+\item No king board with both sides at least $3$ and an even number of cells has a Pfaffian orientation
   (Theorem~\ref{thm:pfaff}).
 \item $s = 0.5655119110413253 \pm 6\cdot10^{-16}$ (\S\ref{sec:value}), i.e.\ $2s = 1.13102382208265$
   per dimer and $e^{s} = 1.76034869404198$, both rounded to $14$ decimals. The error bar is not
