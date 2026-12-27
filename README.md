@@ -91,8 +91,8 @@ The code is [MIT](LICENSE). Text and data are licensed under [CC BY 4.0](LICENSE
 - text: `research/king-entropy/paper/`, `research/king-entropy/proofs/`, `research/king-entropy/notes/`,
   `research/king-entropy/release/`, `research/king-entropy/replication/REPORT.md`, `research/crossing-polynomial/README.md` and `notes/`;
 - data: `research/king-entropy/data/`, `research/king-entropy/out/`, `research/king-entropy/logs/`,
-  `research/king-entropy/rerun/`, `research/king-entropy/replication/out/`, the outputs `research/king-entropy/log-convexity/out_*.txt` and
-  `research/king-entropy/log-convexity/time_*.txt`, `research/crossing-polynomial/out/`, the JSON files in `spec/cases/` and the measurements in `benchmarks/results/`.
+  `research/king-entropy/rerun/`, `research/king-entropy/replication/out/`,
+  `research/crossing-polynomial/out/`, the JSON files in `spec/cases/` and the measurements in `benchmarks/results/`.
 
 The entry texts `oeis/*/A*.txt` are copies of OEIS content, which the OEIS Foundation licenses under
 [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt); they keep that license. The b-files `oeis/*/b*.txt` are printed by the generators of this repository and are MIT.

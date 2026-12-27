@@ -1,6 +1,8 @@
 """Smoke test of the file layout: tm2, cylw, power and zexact (the sweep scripts that write one JSON per
 run), on the smallest inputs, run from a foreign working directory in a temporary git copy, must write
-their file where src/paths.py says, with the commit recorded where the script records one.
+their file where src/paths.py says, with the commit recorded where the script records one. Every
+out_*, log_* and time_* text file of this directory must also lie where src/paths.py says, except in
+rerun/ and replication/, which keep their own layout.
 
 usage: python3 src/test_paths.py      (a few seconds; exit status 1 if any check fails)
 """
@@ -31,5 +33,15 @@ for cmd, name, has_commit in RUNS:
     fail += not ok
     print(f'[{"PASS" if ok else "FAIL"}] {cmd} -> {os.path.relpath(target, copy)}' + ('' if ok else f'\n{r.stderr[-400:]}'))
 shutil.rmtree(tmp)
+
+stray = []
+for folder, folders, names in os.walk(ROOT):
+    if folder == ROOT:
+        folders[:] = [d for d in folders if d not in ('rerun', 'replication')]
+    for name in names:
+        if name.startswith(('out_', 'log_', 'time_')) and name.endswith('.txt') and os.path.join(folder, name) != P(name):
+            stray.append(os.path.relpath(os.path.join(folder, name), ROOT))
+fail += bool(stray)
+print(f'[{"FAIL" if stray else "PASS"}] outputs and logs lie where src/paths.py says' + ''.join(f'\n{s}' for s in sorted(stray)))
 print(f'{fail} failures')
 sys.exit(1 if fail else 0)
