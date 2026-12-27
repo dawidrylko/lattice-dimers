@@ -9,7 +9,7 @@ const { ROOT_DIRECTORY, makeTemporaryDirectory, withEnvironment } = require('./s
 const BOARD = { rowCount: 2, colCount: 2 };
 const JAVASCRIPT = path.join(ROOT_DIRECTORY, 'js', 'solvers', 'domino-rectangle-float.js');
 const PYTHON = 'python/lattice_dimers/solvers/domino_rectangle_float.py';
-const RUST = 'rust/solvers/src/bin/domino-rectangle-float.rs';
+const RUST = 'rust/solvers/domino-rectangle-float.rs';
 const NOT_BUILT = 'does not exist; build it with cargo build --release in rust/.';
 const STALE = 'is older than the .rs files it is built from; rebuild it with cargo build --release in rust/.';
 
@@ -96,11 +96,11 @@ describe('a copy of the executor in a root of its own', () => {
     fs.mkdirSync(file('benchmarks'), { recursive: true });
     fs.copyFileSync(path.join(ROOT_DIRECTORY, 'benchmarks', 'executor.js'), file('benchmarks/executor.js'));
     write('rust/core/src/lib.rs', now - 60);
-    write('rust/solvers/src/bin/solver.rs', now + 60);
-    write('rust/solvers/src/bin/other.rs', now - 60);
+    write('rust/solvers/solver.rs', now + 60);
+    write('rust/solvers/other.rs', now - 60);
     write('rust/target/release/solver', now, 0o755);
 
-    const actual = withEnvironment({ CARGO_TARGET_DIR: undefined }, () => guard(() => require(file('benchmarks/executor.js'))('rust/solvers/src/bin/solver.rs', BOARD)));
+    const actual = withEnvironment({ CARGO_TARGET_DIR: undefined }, () => guard(() => require(file('benchmarks/executor.js'))('rust/solvers/solver.rs', BOARD)));
 
     assert.equal(actual, `an error: Execution failed: ${binary} ${STALE}`);
   });
@@ -109,15 +109,15 @@ describe('a copy of the executor in a root of its own', () => {
 describe('the newest Rust source of a binary', () => {
   const sources = [
     ['core/src/lib.rs', 3000],
-    ['solvers/src/bin/first.rs', 2000],
-    ['solvers/src/bin/second.rs', 4000],
+    ['solvers/first.rs', 2000],
+    ['solvers/second.rs', 4000],
     ['target/release/build/generated.rs', 5000],
     ['build/release/build/generated.rs', 6000],
     ['tests/conformance.rs', 7000],
   ];
   const cases = [
-    ['a binary whose shared source is newer than its own file, not the newer root of another binary', 'solvers/src/bin/first.rs', 3000],
-    ['a binary whose own file is the newest', 'solvers/src/bin/second.rs', 4000],
+    ['a binary whose shared source is newer than its own file, not the newer root of another binary', 'solvers/first.rs', 3000],
+    ['a binary whose own file is the newest', 'solvers/second.rs', 4000],
   ];
 
   for (const [name, source, seconds] of cases) {

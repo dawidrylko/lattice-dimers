@@ -18,7 +18,7 @@ Give every diagonal piece the weight $x$, as in the [rectangles notebook](04-rec
 
 ## The Modular solver
 
-[`domicule-cylinder-torus-polynomial-modular.js`](../../js/solvers/domicule-cylinder-torus-polynomial-modular.js) runs the cell by cell transfer of the [tori notebook](03-tori.md#the-modular-solver) on the king's graph with a block of coefficients in every state, one prime per worker thread. [`domicule-cylinder-torus-polynomial-modular.rs`](../../rust/solvers/src/bin/domicule-cylinder-torus-polynomial-modular.rs) and [`domicule_cylinder_torus_polynomial_modular.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_modular.py) count the same polynomial. A torus runs only the smallest rotation of every set of cells covered from the last row and counts it once per rotation, and its shorter side is taken as the circumference. The same solver counts the [cylinders](05-cylinders-by-diagonal-pieces.md).
+[`domicule-cylinder-torus-polynomial-modular.js`](../../js/solvers/domicule-cylinder-torus-polynomial-modular.js) runs the cell by cell transfer of the [tori notebook](03-tori.md#the-modular-solver) on the king's graph with a block of coefficients in every state, one prime per worker thread. [`domicule-cylinder-torus-polynomial-modular.rs`](../../rust/solvers/domicule-cylinder-torus-polynomial-modular.rs) and [`domicule_cylinder_torus_polynomial_modular.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_modular.py) count the same polynomial. A torus runs only the smallest rotation of every set of cells covered from the last row and counts it once per rotation, and its shorter side is taken as the circumference. The same solver counts the [cylinders](05-cylinders-by-diagonal-pieces.md).
 
 Let $T_t(x)$ be the matrix of the step that covers the cell $t$, with the entry $x$ for a move that places a diagonal piece and 1 for the others, and $S$ a set of cells of the first row, as a state. A run from $S$ must end in $S$, so a run modulo the prime $p_i$ gives the polynomial $r_i(x)$ below, and the Chinese remainder theorem rebuilds every coefficient of $P$ from its residues:
 
@@ -34,7 +34,7 @@ r_i(x) \equiv \sum_{S} \bigl(T_{hw-1}(x) \cdots T_0(x)\bigr)_{S,S} \pmod{p_i}, \
 P(x) = \mathrm{tr}\, R(x)^{h} = \sum_{S} \bigl(R(x)^{h}\bigr)_{S,S}
 ```
 
-Its Rust and Python implementations are [`domicule-cylinder-torus-polynomial-bigint.rs`](../../rust/solvers/src/bin/domicule-cylinder-torus-polynomial-bigint.rs) and [`domicule_cylinder_torus_polynomial_bigint.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_bigint.py).
+Its Rust and Python implementations are [`domicule-cylinder-torus-polynomial-bigint.rs`](../../rust/solvers/domicule-cylinder-torus-polynomial-bigint.rs) and [`domicule_cylinder_torus_polynomial_bigint.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_bigint.py).
 
 ## Numbering
 

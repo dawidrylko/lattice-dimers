@@ -345,8 +345,8 @@ describe('ports', () => {
         }
       : caseFile;
   const firstTwinDisagreement = 'domino-rectangle-bigint and domino-rectangle-formula disagree on the 4 x 4 board 4|4||false|false: 36 against 37.';
-  const languages = { rs: 'rust/solvers/src/bin', py: 'python/lattice_dimers/solvers', js: 'js/solvers' };
-  const complete = { rs: 'rust/solvers/src/bin/a.rs', py: 'python/lattice_dimers/solvers/a.py', js: 'js/solvers/a.js' };
+  const languages = { rs: 'rust/solvers', py: 'python/lattice_dimers/solvers', js: 'js/solvers' };
+  const complete = { rs: 'rust/solvers/a.rs', py: 'python/lattice_dimers/solvers/a.py', js: 'js/solvers/a.js' };
   const countPending = algorithms =>
     Object.values(algorithms).reduce((count, entry) => count + Object.keys(languages).filter(language => !Object.hasOwn(entry, language)).length, 0);
   const state = ({
@@ -383,7 +383,7 @@ describe('ports', () => {
     ],
     [
       'a Rust binary not named by its id',
-      state({ algorithms: { a: { ...complete, rs: 'rust/solvers/src/bin/b.rs' } }, files: ['rust/solvers/src/bin/b.rs', complete.py, complete.js] }),
+      state({ algorithms: { a: { ...complete, rs: 'rust/solvers/b.rs' } }, files: ['rust/solvers/b.rs', complete.py, complete.js] }),
       ['spec/algorithms.json names the rs implementation of a b.rs, not a.rs.'],
     ],
     [
@@ -423,7 +423,7 @@ describe('ports', () => {
     [
       'a registered file that does not exist',
       state({ files: [complete.py, complete.js] }),
-      ['spec/algorithms.json names rust/solvers/src/bin/a.rs for a, which does not exist.'],
+      ['spec/algorithms.json names rust/solvers/a.rs for a, which does not exist.'],
     ],
     [
       'a file nobody registered',

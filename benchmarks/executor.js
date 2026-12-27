@@ -5,7 +5,7 @@ const path = require('path');
 const ROOT_DIRECTORY = path.join(__dirname, '..');
 const PYTHON_ROOT = path.join(ROOT_DIRECTORY, 'python');
 const RUST_DIRECTORY = path.join(ROOT_DIRECTORY, 'rust');
-const RUST_BINARY_DIRECTORY = path.join('solvers', 'src', 'bin');
+const RUST_BINARY_DIRECTORY = 'solvers';
 const LAUNCHERS = {
   '.rs': file => [
     path.join(path.resolve(RUST_DIRECTORY, process.env.CARGO_TARGET_DIR || 'target'), 'release', path.basename(file, '.rs')),
@@ -46,14 +46,14 @@ function listRustSources(file, buildDirectories) {
 
 /**
  * Finds when the sources of one Rust binary last changed: the newest modification time of its own file in
- * rust/solvers/src/bin and of every .rs file under rust/ outside that directory, the tests and the build directories,
+ * rust/solvers and of every .rs file under rust/ outside that directory, the tests and the build directories,
  * read at every run of the binary.
- * The other files in rust/solvers/src/bin are the roots of other binaries, which cargo does not rebuild this one
+ * The other files in rust/solvers are the roots of other binaries, which cargo does not rebuild this one
  * for. Only .rs files count, because cargo rebuilds when a .rs file it compiles is newer than its last build, so
  * cargo build --release makes the binary current; a touched Cargo.toml or Cargo.lock is not rebuilt for, and a .rs
  * file under rust/ that no crate compiles would keep the binary refused. The times are those of this checkout, so a
  * $CARGO_TARGET_DIR shared with another checkout can hold a newer binary built from that checkout's sources.
- * @param {string} source The absolute path of the binary's own file in rust/solvers/src/bin.
+ * @param {string} source The absolute path of the binary's own file in rust/solvers.
  * @param {string} [directory] The rust/ directory.
  * @returns {number} The time in milliseconds since the epoch.
  */

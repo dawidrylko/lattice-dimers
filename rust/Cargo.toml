@@ -27,75 +27,75 @@ lattice-dimers-core = { path = "core" }
 
 [[bin]]
 name = "any-lattice-cylinder-torus-bigint"
-path = "solvers/src/bin/any-lattice-cylinder-torus-bigint.rs"
+path = "solvers/any-lattice-cylinder-torus-bigint.rs"
 
 [[bin]]
 name = "any-lattice-cylinder-torus-modular"
-path = "solvers/src/bin/any-lattice-cylinder-torus-modular.rs"
+path = "solvers/any-lattice-cylinder-torus-modular.rs"
 
 [[bin]]
 name = "any-lattice-cylinder-torus-pfaffian"
-path = "solvers/src/bin/any-lattice-cylinder-torus-pfaffian.rs"
+path = "solvers/any-lattice-cylinder-torus-pfaffian.rs"
 
 [[bin]]
 name = "any-lattice-cylinder-torus-polynomial-bigint"
-path = "solvers/src/bin/any-lattice-cylinder-torus-polynomial-bigint.rs"
+path = "solvers/any-lattice-cylinder-torus-polynomial-bigint.rs"
 
 [[bin]]
 name = "any-lattice-cylinder-torus-polynomial-modular"
-path = "solvers/src/bin/any-lattice-cylinder-torus-polynomial-modular.rs"
+path = "solvers/any-lattice-cylinder-torus-polynomial-modular.rs"
 
 [[bin]]
 name = "any-lattice-rectangle-bigint"
-path = "solvers/src/bin/any-lattice-rectangle-bigint.rs"
+path = "solvers/any-lattice-rectangle-bigint.rs"
 
 [[bin]]
 name = "any-lattice-rectangle-modular"
-path = "solvers/src/bin/any-lattice-rectangle-modular.rs"
+path = "solvers/any-lattice-rectangle-modular.rs"
 
 [[bin]]
 name = "any-lattice-rectangle-polynomial-bigint"
-path = "solvers/src/bin/any-lattice-rectangle-polynomial-bigint.rs"
+path = "solvers/any-lattice-rectangle-polynomial-bigint.rs"
 
 [[bin]]
 name = "any-lattice-rectangle-polynomial-modular"
-path = "solvers/src/bin/any-lattice-rectangle-polynomial-modular.rs"
+path = "solvers/any-lattice-rectangle-polynomial-modular.rs"
 
 [[bin]]
 name = "domicule-cylinder-torus-polynomial-bigint"
-path = "solvers/src/bin/domicule-cylinder-torus-polynomial-bigint.rs"
+path = "solvers/domicule-cylinder-torus-polynomial-bigint.rs"
 
 [[bin]]
 name = "domicule-cylinder-torus-polynomial-modular"
-path = "solvers/src/bin/domicule-cylinder-torus-polynomial-modular.rs"
+path = "solvers/domicule-cylinder-torus-polynomial-modular.rs"
 
 [[bin]]
 name = "domicule-rectangle-polynomial-bigint"
-path = "solvers/src/bin/domicule-rectangle-polynomial-bigint.rs"
+path = "solvers/domicule-rectangle-polynomial-bigint.rs"
 
 [[bin]]
 name = "domicule-rectangle-polynomial-modular"
-path = "solvers/src/bin/domicule-rectangle-polynomial-modular.rs"
+path = "solvers/domicule-rectangle-polynomial-modular.rs"
 
 [[bin]]
 name = "domicule-rectangle-bigint"
-path = "solvers/src/bin/domicule-rectangle-bigint.rs"
+path = "solvers/domicule-rectangle-bigint.rs"
 
 [[bin]]
 name = "domicule-rectangle-modular"
-path = "solvers/src/bin/domicule-rectangle-modular.rs"
+path = "solvers/domicule-rectangle-modular.rs"
 
 [[bin]]
 name = "domino-rectangle-bigint"
-path = "solvers/src/bin/domino-rectangle-bigint.rs"
+path = "solvers/domino-rectangle-bigint.rs"
 
 [[bin]]
 name = "domino-rectangle-formula"
-path = "solvers/src/bin/domino-rectangle-formula.rs"
+path = "solvers/domino-rectangle-formula.rs"
 
 [[bin]]
 name = "domino-rectangle-float"
-path = "solvers/src/bin/domino-rectangle-float.rs"
+path = "solvers/domino-rectangle-float.rs"
 
 [[bin]]
 name = "b004003"

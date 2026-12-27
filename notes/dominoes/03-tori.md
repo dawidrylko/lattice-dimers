@@ -27,7 +27,7 @@ where each Pfaffian is evaluated modulo a prime by elimination.
 
 Inside the board it uses the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp), alternating by rows or, when the number of rows is odd, by columns. The solver counts modulo primes. They are below $2^{31}$ in Rust and Python and below $2^{26}$ in JavaScript, where a sum of two products of residues has to stay exact in a double. The Chinese remainder theorem rebuilds the count, and one more prime checks it.
 
-A board has at most 1600 cells. That is a limit of memory, because every thread keeps a whole matrix. The same algorithm is in Rust, [`any-lattice-cylinder-torus-pfaffian.rs`](../../rust/solvers/src/bin/any-lattice-cylinder-torus-pfaffian.rs), and in Python, [`any_lattice_cylinder_torus_pfaffian.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_pfaffian.py).
+A board has at most 1600 cells. That is a limit of memory, because every thread keeps a whole matrix. The same algorithm is in Rust, [`any-lattice-cylinder-torus-pfaffian.rs`](../../rust/solvers/any-lattice-cylinder-torus-pfaffian.rs), and in Python, [`any_lattice_cylinder_torus_pfaffian.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_pfaffian.py).
 
 ## The Modular solver
 
@@ -40,7 +40,7 @@ a(w, h) &= \sum_i r_i\, M_i \bigl( M_i^{-1} \bmod p_i \bigr) \bmod M, \qquad M =
 \end{aligned}
 ```
 
-where $S$ runs over the sets of first-row cells covered from the last row, $N = wh$, $c_k$ is the column of the $k$-th cell, $C_c$ is the step that decides the cell in column $c$, $\mathbf{e}_{S}$ is the state with the cells of $S$ covered, and the $p_i$ are the primes, without the last one that only checks. One run per class of sets stands for all its members, weighted by the size of the class. The same algorithm is in Rust, [`any-lattice-cylinder-torus-modular.rs`](../../rust/solvers/src/bin/any-lattice-cylinder-torus-modular.rs), and in Python, [`any_lattice_cylinder_torus_modular.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_modular.py). The Rust implementation also counts modulo [wide primes](../domicules/01-rectangles.md#wide-primes), the primes below $2^{61}$.
+where $S$ runs over the sets of first-row cells covered from the last row, $N = wh$, $c_k$ is the column of the $k$-th cell, $C_c$ is the step that decides the cell in column $c$, $\mathbf{e}_{S}$ is the state with the cells of $S$ covered, and the $p_i$ are the primes, without the last one that only checks. One run per class of sets stands for all its members, weighted by the size of the class. The same algorithm is in Rust, [`any-lattice-cylinder-torus-modular.rs`](../../rust/solvers/any-lattice-cylinder-torus-modular.rs), and in Python, [`any_lattice_cylinder_torus_modular.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_modular.py). The Rust implementation also counts modulo [wide primes](../domicules/01-rectangles.md#wide-primes), the primes below $2^{61}$.
 
 ## The BigInt solver
 
@@ -50,7 +50,7 @@ where $S$ runs over the sets of first-row cells covered from the last row, $N = 
 a(w, h) = \mathrm{tr}\bigl(T^{h}\bigr) = \sum_{S} \bigl(T^{h}\bigr)_{S,S}, \qquad T_{S,S'} = \begin{cases} \mathrm{pm}\bigl(C_w - S - S'\bigr) & \text{if } S \cap S' = \varnothing, \\ 0 & \text{otherwise,} \end{cases}
 ```
 
-where $S$ is the set of cells of a row covered from the row below, $S'$ the set of cells that start a vertical piece into the next row, and $\mathrm{pm}(C_w - S - S')$ the number of ways to cover the other cells of the ring of $w$ cells by horizontal pieces, one of them possibly across the seam. The same algorithm is in Rust, [`any-lattice-cylinder-torus-bigint.rs`](../../rust/solvers/src/bin/any-lattice-cylinder-torus-bigint.rs), and in Python, [`any_lattice_cylinder_torus_bigint.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_bigint.py).
+where $S$ is the set of cells of a row covered from the row below, $S'$ the set of cells that start a vertical piece into the next row, and $\mathrm{pm}(C_w - S - S')$ the number of ways to cover the other cells of the ring of $w$ cells by horizontal pieces, one of them possibly across the seam. The same algorithm is in Rust, [`any-lattice-cylinder-torus-bigint.rs`](../../rust/solvers/any-lattice-cylinder-torus-bigint.rs), and in Python, [`any_lattice_cylinder_torus_bigint.py`](../../python/lattice_dimers/solvers/any_lattice_cylinder_torus_bigint.py).
 
 ## Numbering
 
