@@ -30,4 +30,4 @@ second differences d_q
   2q = 18: +3.8116e-07 (error about 1e-14)  agrees with out_modes.txt
   2q = 20: -3.6464e-09 (error about 1e-14)  agrees with out_modes.txt
   2q = 22: +1.0476e-08 (error about 1e-14)  predicted +1.048e-08 (out_levels.txt)
-  2q = 24: +3.4817e-12 (error about 6e-14)  predicted +3.500e-12 (out_levels.txt)
+  2q = 24: +3.4817e-12 (error about 6e-14)  predicted +3.497e-12 (out_levels.txt)

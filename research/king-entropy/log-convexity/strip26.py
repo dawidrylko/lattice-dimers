@@ -16,12 +16,12 @@ last four estimates over the widths used, an indication and not a rigorous bound
 Checks: a_k at x = 1 against the extended-precision values in data/power, and d_q at x = 3/2 against
 out_modes.txt up to 2q = 20.
 """
-import json, pathlib, re, sys, time
+import json, pathlib, re, sys
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CHUNK = 1 << 20
-PREDICTED = {22: 1.048e-08, 24: 3.5e-12}
+PREDICTED = {22: 1.048e-08, 24: 3.497e-12}
 
 
 def add_scaled(dst, src, wt):
@@ -57,7 +57,7 @@ def growth(k, x, maxit=400):
     v = np.zeros(1 << (k + 1))
     v[0] = 1.0
     u = np.empty_like(v)
-    hist, ok, t = [], 0, time.time()
+    hist, ok = [], 0
     for it in range(maxit):
         for c in list(range(k)) * 2:
             step(v, u, k, c, x)
@@ -65,7 +65,6 @@ def growth(k, x, maxit=400):
         nrm = v.sum()
         v /= nrm
         hist.append(float(np.log(nrm) / 2))
-        print(f'k={k} x={x:g} it={it} a={hist[-1]!r} t={time.time() - t:.0f}s', file=sys.stderr, flush=True)
         if it > 5 and abs(hist[-1] - hist[-2]) <= 4 * np.spacing(hist[-1]):
             ok += 1
             if ok == 3:
@@ -95,7 +94,7 @@ def main():
     line = re.search(r'^x = 1\.5 .*2q = (.*)$', text, re.M).group(1)
     modes = {int(q): float(d) for q, d in re.findall(r'(\d+): ([+-][\d.e+-]+)', line)}
     print('\nsecond differences d_q')
-    for m in range(2, kmax, 2):
+    for m in range(2, kmax - 1, 2):
         d = a[m + 2] - 2 * a[m] + a[m - 2]
         err = 4 * max(spread[m - 2], spread[m], spread[m + 2], float(np.spacing(a[m + 2])))
         note = ''
