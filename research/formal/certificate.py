@@ -1,6 +1,6 @@
 """Writes KingEntropy/Certificate.lean: an integer Collatz-Wielandt certificate for the free king strip.
 
-usage: python3 formal/certificate.py <w> [n] > formal/KingEntropy/Certificate.lean
+usage: python3 research/formal/certificate.py <w> [n] > research/formal/KingEntropy/Certificate.lean
 
 The transfer is the same recursion as KingEntropy/Transfer.lean (ways, transfer). The vector is
 v = T^n e0 in exact integers, so v <= 1 * T^n e0 holds with equality; c = p / q is the exact

@@ -1,6 +1,6 @@
 # Lean proofs: the king entropy lower bound (pilot), A401673 and the triangular sign rule
 
-A Lean 4 and Mathlib formalization of part of the lower bound in [`proofs/lower-bound.md`](../proofs/lower-bound.md), for one strip width, w = 6. It builds with Lean v4.36.0 and Mathlib v4.36.0, and every declaration uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Axioms.lean` checks this for every declaration of every module under this directory. It walks the `.lean` files instead of reading a list. A new file cannot be left out. It skips only itself, the top `test` directory and hidden ones such as `.lake`. CI fails when a declaration depends on any other axiom, such as `sorryAx` from a `sorry` or the axiom `<theorem>._native.native_decide.ax_1_1` that `native_decide` adds in this Lean version. A `.lean` file that no library imports fails the gate on import. There is no `sorry` and no `native_decide`: every computation is checked by the kernel with `decide +kernel` or by `norm_num`.
+A Lean 4 and Mathlib formalization of part of the lower bound in [`king-entropy/proofs/lower-bound.md`](../king-entropy/proofs/lower-bound.md), for one strip width, w = 6. It builds with Lean v4.36.0 and Mathlib v4.36.0, and every declaration uses only the axioms `propext`, `Classical.choice` and `Quot.sound`. `Axioms.lean` checks this for every declaration of every module under this directory. It walks the `.lean` files instead of reading a list. A new file cannot be left out. It skips only itself, the top `test` directory and hidden ones such as `.lake`. CI fails when a declaration depends on any other axiom, such as `sorryAx` from a `sorry` or the axiom `<theorem>._native.native_decide.ax_1_1` that `native_decide` adds in this Lean version. A `.lean` file that no library imports fails the gate on import. There is no `sorry` and no `native_decide`: every computation is checked by the kernel with `decide +kernel` or by `norm_num`.
 
 ## What is proved
 
@@ -13,13 +13,13 @@ A Lean 4 and Mathlib formalization of part of the lower bound in [`proofs/lower-
 | `Matchings.lean` | `pmCount K w`, the number of perfect matchings of the K x w king board by matching the first free cell; it gives 1, 3 and 280 on the 0 x 0, 2 x 2 and 4 x 4 boards (A239273), equals (T_w^K)_{00} for w = 2, 3, 4, 6 and K up to 8, 6, 5, 3, and satisfies pmCount(K, w)^k ≤ pmCount(K, wk) for w = 2, K ≤ 4 and for w = 6, K ≤ 2, with k ≤ 2 |
 | `Entropy.lean` | `entropy_lower`: for any function Z satisfying `htr` and `hsup` (below) and every ε > 0 there is K_0 such that log Z(K, 6k) / (6kK) ≥ log(c)/6 − ε for K ≥ K_0 and k ≥ 1; `bound_lt_log_c_div_w`: log(c)/6 > 12/25, from exp(1) < 2.7182818286 in Mathlib |
 
-Together, given `htr` and `hsup` below: log Z(K, 6k) / (6kK) > 12/25 − ε = 0.48 − ε on every board K x 6k with K ≥ K_0, from log(c)/6 = 0.484900583317..., against 0.484900586451 for w = 6 in `out/out_bounds.txt`. The passage to s itself (§5 of the proof, widths L that are not multiples of 6) is not formalized.
+Together, given `htr` and `hsup` below: log Z(K, 6k) / (6kK) > 12/25 − ε = 0.48 − ε on every board K x 6k with K ≥ K_0, from log(c)/6 = 0.484900583317..., against 0.484900586451 for w = 6 in `king-entropy/out/out_bounds.txt`. The passage to s itself (§5 of the proof, widths L that are not multiples of 6) is not formalized.
 
 ## What is assumed
 
 `entropy_lower` takes two hypotheses about the counting function Z(K, L):
 
-- `htr`: Z(K, 6) = (T_6^K)_{00}, the transfer identity of §2 (`proofs/upper-bound.md` §4 with z = 0). With Z = `pmCount`, the kernel checks this hypothesis only for K ≤ 3. The same identity at widths 2, 3 and 4 (K ≤ 8, 6, 5) tests the definition of `transfer`, not `htr`.
+- `htr`: Z(K, 6) = (T_6^K)_{00}, the transfer identity of §2 (`king-entropy/proofs/upper-bound.md` §4 with z = 0). With Z = `pmCount`, the kernel checks this hypothesis only for K ≤ 3. The same identity at widths 2, 3 and 4 (K ≤ 8, 6, 5) tests the definition of `transfer`, not `htr`.
 - `hsup`: Z(K, 6)^k ≤ Z(K, 6k), the superadditivity of §1 with r = 0, stated for every K. With Z = `pmCount`, checked only for K ≤ 2 and k ≤ 2. The check at width 2 (K ≤ 4) is the same inequality at another width.
 
 That `pmCount` counts the perfect matchings of the king board is not formalized either: it rests on the values 1, 3 and 280 of A239273 and on its agreement with `transfer`.
@@ -40,7 +40,7 @@ A reduction states an open step as a target in `Statements/`, a file with no pro
 
 ## Limits
 
-The kernel check at w = 8 (256 states, n = 32) ran out of the 5.3 GiB of the Docker VM; w = 6 (64 states) takes about 25 s. The bounds for larger w in the paper stay with the float certificate of `src/bounds.py` and its audit.
+The kernel check at w = 8 (256 states, n = 32) ran out of the 5.3 GiB of the Docker VM; w = 6 (64 states) takes about 25 s. The bounds for larger w in the paper stay with the float certificate of `king-entropy/src/bounds.py` and its audit.
 
 ## The two top diagonal counts of A401673
 
@@ -62,7 +62,7 @@ The tilings with two vertical pieces are then the boards `Ψ (k, s, t)` with s �
 
 ## The triangular sign rule
 
-`TriangularKasteleyn.lean` checks the face counts of the written proof in [Kasteleyn orientation](../../../notes/triangular-lattice/01-rectangles.md#kasteleyn-orientation) and [The seam](../../../notes/triangular-lattice/02-cylinders.md#the-seam): that the signs of [`A401988.gp`](../../../oeis/A401988/A401988.gp) and of the Pfaffian solver give every triangle an odd number of edges oriented one way around it. It imports nothing beyond the Lean core.
+`TriangularKasteleyn.lean` checks the face counts of the written proof in [Kasteleyn orientation](../../notes/triangular-lattice/01-rectangles.md#kasteleyn-orientation) and [The seam](../../notes/triangular-lattice/02-cylinders.md#the-seam): that the signs of [`A401988.gp`](../../oeis/A401988/A401988.gp) and of the Pfaffian solver give every triangle an odd number of edges oriented one way around it. It imports nothing beyond the Lean core.
 
 An edge is a cell (x, y) and a step k: 0 down to (x + 1, y), 1 right to (x, y + 1), 2 diagonal to (x + 1, y + 1). `rowRule` is true when the program puts +1 on the edge, so that it points along its step: every step except down and right from an even row. `colRule` is the same with the column in place of the row, the rule the solver takes when the number of rows is odd. `fwd` negates the edges across the row seam when `fr` is set and across the column seam when `fc` is set. A face is a list of its edges in counterclockwise order, each with a flag that is true when the counterclockwise walk follows the step, and `ccwCount` counts the edges that point counterclockwise. `upper w x y` and `lower h x y` are the two triangles of the unit square at (x, y), with the next column and row taken modulo w and h, and `hole w` is row 0 walked with y increasing.
 
