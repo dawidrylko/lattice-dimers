@@ -343,7 +343,7 @@ describe('rejections of the library and of a worker that exits', () => {
         '-e',
         `require(${JSON.stringify(solver('any-lattice-cylinder-torus-pfaffian.js'))}).calculateTotalTilingCombinations({ rowCount: 4, colCount: 4, lattice: 'king' }).catch(error => { console.error(error.message); process.exit(1); })`,
       ],
-      message: 'is not planar',
+      message: 'has no Pfaffian orientation in general',
     },
   ];
 
