@@ -41,4 +41,6 @@ Pull requests and master differ here. A newer run of a pull request cancels the 
 
 The CI job `Research` runs the Python checks of [`research/king-entropy`](../research/king-entropy/README.md): `src/test_paths.py`, `src/test_timed.py`, `src/test_regressions.py`, reruns of `src/derived.py`, `src/errbar.py`, `src/hidden_oos.py`, `src/lspec.py` and `src/ltest.py` against their files in `out/` and of `replication/analyze_eig.py` and `replication/compare_eig.py` against theirs in `replication/out/`, and the syntax of `.zenodo.json`.
 
+The CI job `Lean` builds the Lean proofs in [`research/king-entropy/formal`](../research/king-entropy/formal/README.md), requires every declaration there to use only the allowed axioms, checks that this gate rejects its fixture, and runs `check_a401673.py` up to the 24 × 24 board.
+
 The CI job `macOS` runs `js/test/render.test.js`, `src/test_timed.py` and the rerun of `src/lspec.py` again on macOS, where a pipe takes output asynchronously, `ru_maxrss` is in bytes and LAPACK is another build.

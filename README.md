@@ -66,7 +66,7 @@ The king's graph is not planar, and its boards with both sides at least 3 and an
 
 | directory | contents |
 | --- | --- |
-| [`research/king-entropy`](research/king-entropy/README.md) | scripts, data, outputs, proofs and papers on the entropy of the king's graph |
+| [`research/king-entropy`](research/king-entropy/README.md) | scripts, data, outputs, proofs (some in Lean) and papers on the entropy of the king's graph |
 | [`research/crossing-polynomial`](research/crossing-polynomial/README.md) | a proof that the crossing polynomial of the king's graph has nonnegative coefficients in powers of 1 + t on rectangles and on cylinders and tori whose periods are even and at least 4, with its brute-force check |
 | [`oeis`](oeis/README.md) | the OEIS entries this repository contributed to, with their b-files and PARI/GP programs |
 | [`notes`](notes/README.md) | notebooks on dominoes, the triangular lattice and domicules on rectangles, cylinders and tori, on diagonal pieces, and on the research, built into the [site](https://dawidrylko.github.io/lattice-dimers/) |
@@ -76,7 +76,7 @@ The king's graph is not planar, and its boards with both sides at least 3 and an
 | [`js`](js/README.md) | the JavaScript solvers for rectangles, cylinders and tori, and the renderer that numbers, samples and draws tilings; its manifest is [`package.json`](js/package.json), which also holds the commands of the test runners and the site |
 | [`docs`](docs/glossary.md) | the glossary of the words the repository uses for pieces, lattices, surfaces, signs, the site and the code |
 | [`harness`](harness/README.md) | the checks of the whole repository: its data, its Markdown, its metadata and the check that keeps the languages in step; each language has its own tests |
-| [`benchmarks`](benchmarks/README.md) | the benchmark results |
+| [`benchmarks`](benchmarks/README.md) | the benchmark runner with its container and tests, and the results |
 | `site` | the build of the [site](https://dawidrylko.github.io/lattice-dimers/): the gallery, the benchmark tables and the notebooks |
 
 ## Citation
