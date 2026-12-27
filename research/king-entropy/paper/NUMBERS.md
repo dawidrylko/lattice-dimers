@@ -25,6 +25,7 @@ SHAs of the tag `king-entropy-v1.0.0`.
 | `out/out_corner.txt`, `data/corner.json` | `python3 src/corner.py` (after `errbar.py` and `surface.py`) |
 | `log-convexity/out_modes.txt` | `python3 log-convexity/modes.py` |
 | `log-convexity/out_levels.txt`, `log-convexity/time_levels.txt` | `python3 src/timed.py python3 log-convexity/levels.py > log-convexity/out_levels.txt 2> log-convexity/time_levels.txt` |
+| `log-convexity/out_strip26.txt`, `log-convexity/time_strip26.txt` | `python3 src/timed.py python3 log-convexity/strip26.py > log-convexity/out_strip26.txt 2> log-convexity/time_strip26.txt` |
 | `out/out_surface.txt`, `data/surface.json` | `python3 src/surface.py` |
 | `out/out_ctmrg.txt`, `logs/time_ctmrg.txt` | `python3 src/timed.py python3 src/ctmrg.py > out/out_ctmrg.txt 2> logs/time_ctmrg.txt` |
 | `out/out_cw.txt`, `data/cw.json` | `python3 src/cw.py` |
@@ -196,7 +197,7 @@ computation from the listed values, done in `src/derived.py` unless stated other
 | 2·10⁻⁴ for k = 16...20; within 1.8·10⁻¹⁴ for k = 21...26; 8·10⁻⁵ at 2q = 20, 22, 24; 6·10⁻⁴ for D(k), k = 12...18 | `log-convexity/out_levels.txt` (section B3: ratios 1.00017 ... 0.99996 for k = 16...20, largest deviation 1.7·10⁻⁴; for k = 21...26 the absolute differences of the printed pairs are at most 8.4·10⁻¹⁶ (k = 21), below the error 1.8·10⁻¹⁴ of −2σ in `data/surface.json`; d_q 7.3·10⁻⁵, 2.5·10⁻⁵, 6.4·10⁻⁵ by arithmetic on the printed pairs; D(k) ratios 0.99758 ... 1.00058 for k = 10...18, 5.8·10⁻⁴ for k ≥ 12) | `log-convexity/levels.py` |
 | 0.28822 ± 1.6·10⁻⁵ | `log-convexity/out_levels.txt` (section B2: k = 19, C_k = 0.288220 +- 1.6e-05) | `log-convexity/levels.py` |
 | r_- < ρ, L ≤ 22 | `log-convexity/out_levels.txt` (section B: ν₁/θ₁ about 0.2688 i against θ_neg/θ₁ about −0.3387 at every w = 8...22) | `log-convexity/levels.py` |
-| x* ∈ (1.9823, 1.9830), bracketing by L mod 4; x = 3/2 convex from width 22 (prediction); sign changes at x = 2, 3; gaps open | `log-convexity/out_levels.txt` (section D: RESULT (1.9824, 1.9830) from x*_20 = 1.98237, x*_22 = 1.98297, the lower end rounded down; sections C, E, F) | `log-convexity/levels.py` |
+| x* ∈ (1.9823, 1.9830), bracketing by L mod 4; x = 3/2 convex from width 22 (prediction; widths 22 and 24 confirmed in `log-convexity/out_strip26.txt`); sign changes at x = 2, 3; gaps open | `log-convexity/out_levels.txt` (section D: RESULT (1.9824, 1.9830) from x*_20 = 1.98237, x*_22 = 1.98297, the lower end rounded down; sections C, E, F) | `log-convexity/levels.py` |
 | 5.06·10⁻¹¹ at w = 24 | `out/out_derived.txt` (king cylinders w = 24: p0 − p1) | `src/derived.py` |
 
 ### Section 9 (reproducibility)
@@ -204,7 +205,7 @@ computation from the listed values, done in `src/derived.py` unless stated other
 | number | file | script |
 | --- | --- | --- |
 | Python 3.13, numpy 2.5.3, mpmath 1.4.1, scipy 1.18.1 | `src/requirements.txt` at the tag `king-entropy-v1.0.0` | - |
-| numpy 2.5.4 | `src/requirements.txt` today; the outputs CI compares do not change | - |
+| numpy 2.5.5 | `src/requirements.txt` today; the outputs CI compares do not change | - |
 | four cores, about 16 GiB, two machines | see the note below | - |
 | 8.4 GiB, 22.5 min | `data/eig/eig_king_cyl_w25_p1.json` | `src/cylw.py king cyl 25 1` |
 | 17 min | `logs/time_bounds.txt` (wall 1042.1 s) | `src/timed.py python3 -u src/bounds.py 24` |
@@ -212,6 +213,7 @@ computation from the listed values, done in `src/derived.py` unless stated other
 | 1.5 GiB, 52 min | `logs/time_zex_king_free_m24_K24.txt` (maxrss 1562 MiB, wall 3116.4 s) | `src/timed.py python3 src/zexact.py king free 24 24` |
 | 8.0 GiB, 43 min | `logs/time_lcert_m26.txt` (maxrss 8223 MiB, wall 2557.3 s) | `src/timed.py python3 src/lcert.py 26 30` |
 | 2.7 GiB, 45 min (arm64) | `log-convexity/time_levels.txt` (maxrss 2730 MiB, wall 2709.1 s) | `src/timed.py python3 log-convexity/levels.py` |
+| 2.7 GiB, 5 min (arm64) | `log-convexity/time_strip26.txt` (maxrss 2730 MiB, wall 277.2 s; rounded up) | `src/timed.py python3 log-convexity/strip26.py` |
 | 0.6 GiB, 5 min (arm64) | `logs/time_ctmrg.txt` (maxrss 647 MiB, wall 276.5 s; rounded up) | `src/timed.py python3 src/ctmrg.py` |
 
 Note on the machines. The runs of the first version used one machine with four cores and 15.7 GiB of
@@ -222,7 +224,7 @@ cores and 15.7 GiB; the `power.py` outputs record `machine` and `nmant` = 63. Fr
 measured memory of `src/cylw.py` (`out/out_estimate.txt`, cost table: 8.4 GiB at w = 25, about doubling
 per width), the cylinder w = 26 needs about 17 GiB, more than the machine has, so `src/` stops at
 w = 25. `src/ctmrg.py` (float64 only) and the brick check appended to `out/out_pfaff.txt` ran in October 2026 and
-`log-convexity/levels.py` (float64 only) last ran in November 2026, all on an arm64 Mac (Python 3.14, the pinned numpy, scipy and mpmath); the earlier lines of `out/out_pfaff.txt` are unchanged. The independent code of `replication/` needs less memory and ran w = 26, 27 and 28 (12.0 GiB at
+`log-convexity/levels.py` (float64 only) last ran in November 2026, and `log-convexity/strip26.py` (float64 only, numpy 2.5.5) in December 2026, all on an arm64 Mac (Python 3.14, the pinned numpy, scipy and mpmath); the earlier lines of `out/out_pfaff.txt` are unchanged. The independent code of `replication/` needs less memory and ran w = 26, 27 and 28 (12.0 GiB at
 w = 27 and 28, `replication/REPORT.md`); those widths enter only the check of Section 3, not the estimate. `/usr/bin/time` was not available; `src/timed.py` records wall time and peak RSS instead.
 
 ## Companion note `paper/king-entropy-log-convexity.tex`
@@ -245,6 +247,7 @@ have the same sources.
 | 2·10⁻⁴, 6·10⁻⁴, 8·10⁻⁵ at x = 1 | as in Section 8 of the paper | `log-convexity/levels.py` |
 | cylinder rates within 0.5 % of Table 2 (ρ₋ at x = 1: 0.6 %) | `log-convexity/out_levels.txt` (section C: relative differences, largest +0.0048 at x = 3, +0.0063 for ρ₋ at x = 1) | `log-convexity/levels.py` |
 | x = 3/2: 0.9419, C = 0.344; 6·10⁻⁴ and 7·10⁻⁵ at 2q = 18, 20 (5.8e-04, 6.2e-05); 6.2·10⁻⁵ and 1.0·10⁻⁴ at L = 20, 22; −0.9960, 3.5·10⁻¹², 0.4 %, same at L = 20, 22 | `log-convexity/out_levels.txt` (section E: w = 20 and 22 blocks, margin line 0.0040, 0.0040) | `log-convexity/levels.py` |
+| 1.0476·10⁻⁸ at 2q = 22; 3.48·10⁻¹² at 2q = 24, error about 6·10⁻¹⁴; predicted 1.048·10⁻⁸, 3.53·10⁻¹² (L = 20), 3.50·10⁻¹² (L = 22) | `log-convexity/out_strip26.txt` (second differences); `log-convexity/out_levels.txt` (section E, predicted 2q = 22, 24) | `log-convexity/strip26.py`, `log-convexity/levels.py` |
 | x = 2, 3: 1.0009, 1.0132; r₋/r₊ > 1 at L = 16, 18, 20; 0.99896 at L = 14, x = 2 | `log-convexity/out_levels.txt` (section F) | `log-convexity/levels.py` |
 | x*_L = 2.0542, 1.9880, 1.9830 (L = 14, 18, 22), 1.9819, 1.9824 (L = 16, 20); x* ∈ (1.9823, 1.9830), lower end rounded down from 1.98237 | `log-convexity/out_levels.txt` (section D) | `log-convexity/levels.py` |
 | in-sector gap 0.7532, m_v 0.6612 at x = 2 (lab note) | `log-convexity/out_levels.txt` (section C, gap lines) | `log-convexity/levels.py` |

@@ -9,8 +9,8 @@ predict d_q > 0 for every 2q >= 22, with the closest case at 2q = 24. This scrip
 
 The transfer is the one of modes.py, with two buffers used in turn and no other large array. Before a cell
 step no edge has reached the last of the k + 2 cells of the state yet, so its bit is 0 and the upper half of
-the vector of modes.py is zero. This script leaves that half out. Peak memory: two vectors of 2^(k+1)
-float64, 2 GiB at k = 26. The run stops when the estimate of a_k changes by at most
+the vector of modes.py is zero. This script leaves that half out. Memory: two vectors of 2^(k+1)
+float64, 2 GiB at k = 26; the measured peak is 2.7 GiB, since the freed vectors of the smaller widths still count. The run stops when the estimate of a_k changes by at most
 4 ulp in three consecutive iterations. The error quoted for d_q is four times the largest spread of the
 last four estimates over the widths used, an indication and not a rigorous bound.
 Checks: a_k at x = 1 against the extended-precision values in data/power, and d_q at x = 3/2 against

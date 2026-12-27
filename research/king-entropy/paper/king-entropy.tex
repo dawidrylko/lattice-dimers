@@ -1021,7 +1021,7 @@ diagonal weights $x = \tfrac32, 2, 3$ on wide strips. Along equal weights $x$ on
 two levels above cross at $x^* \in (1.9823, 1.9830)$, if the circumferences $L \equiv 0$ and
 $2 \pmod 4$, which approach it from opposite sides, keep bracketing it. Both gaps stay open there, so
 this is a crossing of subleading levels, not a phase transition (numerically). At $x = \tfrac32$ the
-levels predict convex strips from width $22$ on; at $x = 2$ and $3$, above $x^*$, the second
+levels predict convex strips from width $22$ on, which the growth rates up to width $26$ confirm numerically at widths $22$ and $24$; at $x = 2$ and $3$, above $x^*$, the second
 differences change sign infinitely often. The companion note \cite{rylko2026lnote} collects these tests
 and the counterexamples, explains the onsets for nearly equal diagonal weights at $m = 4$ and $8$ by
 the Krein signature of the left--right reflection, and lists the obstructions to the standard proof
@@ -1074,6 +1074,7 @@ script & output \\
 \texttt{log-convexity/involution.py} & \file{log-convexity/out\_involution.txt} \\
 \texttt{log-convexity/modes.py} & \file{log-convexity/out\_modes.txt} \\
 \texttt{log-convexity/levels.py} & \file{log-convexity/out\_levels.txt} \\
+\texttt{log-convexity/strip26.py} & \file{log-convexity/out\_strip26.txt} \\
 \texttt{src/ctmrg.py} & \file{out/out\_ctmrg.txt} \\
 \texttt{src/validate.py}; \texttt{src/crosscheck.py} & \file{out/out\_validate.txt}, \dots \\
 \texttt{src/derived.py} & \file{out/out\_derived.txt} \\
@@ -1084,8 +1085,9 @@ The outputs were produced on two x86-64 machines with four cores and about $16$\
 each: the first version on one, the runs added in this version (extended precision, run weights,
 the corner counts, the Pfaffian certificate and the two-mode fits) on the other. The cylinder levels
 of \S\ref{sec:z2} and \S\ref{sec:conj} (\file{log-convexity/levels.py}, $2.7$\,GiB, $45$ min, most of it for a section on small diagonal
-weights that this paper does not use) and the
-corner transfer matrix check of \S\ref{sec:value} (\file{src/ctmrg.py}, $0.6$\,GiB, $5$ min), both
+weights that this paper does not use), the strips of width up to $26$ at diagonal weight $\tfrac32$
+(\file{log-convexity/strip26.py}, $2.7$\,GiB, $5$ min) and the
+corner transfer matrix check of \S\ref{sec:value} (\file{src/ctmrg.py}, $0.6$\,GiB, $5$ min), all
 float64 only, ran later on an arm64 machine. The extended-precision
 runs use the 64-bit mantissa of the x87 \texttt{long double}, which \file{src/power.py} asserts. The
 algorithms are those of \S\ref{sec:model}; the implementation applies each cell step to reshaped

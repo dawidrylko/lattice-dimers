@@ -65,6 +65,7 @@ python3 -m pip install -r src/requirements.txt
 | `src/lcert.py` | certified log-convexity tests of (L) at m = 25, 26 in extended precision with a rigorous error bound |
 | `log-convexity/` | why (L) is not structural: J-symmetry and Krein signature (`log-convexity/symmetry.py`), partial sign-reversing involution (`log-convexity/involution.py`), (L_inf) tests at other weights (`log-convexity/linf.py`), the two modes and their crossing along equal diagonal weights (`log-convexity/modes.py`), with their outputs |
 | `log-convexity/levels.py` | the two finite-size modes and the parity splitting as levels of the cylinder transfer, plain and with a sign on the seam edges: rates, amplitudes, the gap m_v and xi = 1/m_v, the crossing x*; for small x the gaps at the domino point x = 0, m_v/x for x down to 0.08 and a crossing of twisted levels near x = 0.45; controls against `src/tm.py` counts, brute force and dense eigendecompositions |
+| `log-convexity/strip26.py` | the second differences of the strip growth rates at equal diagonal weight 3/2 up to 2q = 24, from strips of width up to 26: a direct test of the prediction of `log-convexity/levels.py` |
 | `src/ctmrg.py` | independent float64 CTMRG check of s with triangular and square controls; sigma and kappa only to about 2e-8 and 3e-6 (`python3 src/timed.py python3 src/ctmrg.py > out/out_ctmrg.txt 2> logs/time_ctmrg.txt`, about 2 to 5 min; see `notes/ctmrg.md`) |
 | `src/ltest.py` | exact (L) tests and Hankel (moment) tests on all `data/zex/zex_*.json` |
 | `src/lparity.py`, `src/lspec.py`, `src/lweight.py` | path-parity form of (L), spectral obstructions, (L) under diagonal weights |
@@ -119,6 +120,7 @@ python3 src/surface.py > out/out_surface.txt
 python3 src/corner.py > out/out_corner.txt       # needs data/errbar.json, data/surface.json and the zex counts to 24 x 24
 python3 log-convexity/modes.py > log-convexity/out_modes.txt
 python3 src/timed.py python3 log-convexity/levels.py > log-convexity/out_levels.txt 2> log-convexity/time_levels.txt
+python3 src/timed.py python3 log-convexity/strip26.py > log-convexity/out_strip26.txt 2> log-convexity/time_strip26.txt
 python3 src/ltest.py > out/out_ltest.txt
 python3 src/lparity.py > out/out_lparity.txt
 python3 src/lspec.py > out/out_lspec.txt
