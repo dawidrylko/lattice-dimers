@@ -7,8 +7,10 @@ diagonals weight x), as in modes.py: float64 power iteration on two rows, starte
 at width 22, so its last value is 2q = 20. The levels of the cylinder transfer (levels.py, out_levels.txt)
 predict d_q > 0 for every 2q >= 22, with the closest case at 2q = 24. This script computes that case.
 
-The transfer is the one of modes.py, with two buffers used in turn and no other large array. Peak memory:
-two vectors of 2^(k+2) float64, 4 GiB at k = 26. The run stops when the estimate of a_k changes by at most
+The transfer is the one of modes.py, with two buffers used in turn and no other large array. Before a cell
+step no edge has reached the last of the k + 2 cells of the state yet, so its bit is 0 and the upper half of
+the vector of modes.py is zero. This script leaves that half out. Peak memory: two vectors of 2^(k+1)
+float64, 2 GiB at k = 26. The run stops when the estimate of a_k changes by at most
 4 ulp in three consecutive iterations. The error quoted for d_q is four times the largest spread of the
 last four estimates over the widths used, an indication and not a rigorous bound.
 Checks: a_k at x = 1 against the extended-precision values in data/power, and d_q at x = 3/2 against
@@ -34,9 +36,9 @@ def add_scaled(dst, src, wt):
 
 
 def step(v, u, w, c, x):
-    H = 1 << (w + 1)
+    H = 1 << w
     u[:] = 0
-    u.reshape(2, H)[0, :] += v.reshape(H, 2)[:, 1]
+    u[:H] += v.reshape(H, 2)[:, 1]
     offs = [(1, 1.0)] if c + 1 < w else []
     if c > 0:
         offs.append((w - 1, x))
@@ -44,12 +46,15 @@ def step(v, u, w, c, x):
     if c + 1 < w:
         offs.append((w + 1, x))
     for d, wt in offs:
+        if d == w + 1:
+            add_scaled(u[H:].reshape(1, H), v[::2].reshape(1, H), wt)
+            continue
         B = 1 << (d - 1)
-        add_scaled(u.reshape(2, H // (2 * B), 2, B)[0, :, 1, :], v.reshape(H // (2 * B), 2, B, 2)[:, 0, :, 0], wt)
+        add_scaled(u[:H].reshape(H // (2 * B), 2, B)[:, 1, :], v.reshape(H // (2 * B), 2, B, 2)[:, 0, :, 0], wt)
 
 
 def growth(k, x, maxit=400):
-    v = np.zeros(1 << (k + 2))
+    v = np.zeros(1 << (k + 1))
     v[0] = 1.0
     u = np.empty_like(v)
     hist, ok, t = [], 0, time.time()
