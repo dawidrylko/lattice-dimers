@@ -144,8 +144,8 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
      the loop passes every output the rerun changed; for those too, the row in `COMPARISON.md` is the
      check. The rerun of October 2026 is `rerun/2026-10/`; its
      driver `rerun/2026-10/release/step0-rerun.sh` lists the jobs of that rerun only, with the paths of that time:
-     `log-convexity/linf.py` now prints to `out/out_linf.txt` and `logs/time_linf.txt`. Its one numeric
-     difference is in 24 fitted fields of `data/errbar.json`, at relative 1.4e-11 or less. `s`, `err`
+     `log-convexity/linf.py` now prints to `out/out_linf.txt` and `logs/time_linf.txt`. The one numeric
+     difference of that rerun is in 24 fitted fields of `data/errbar.json`, at relative 1.4e-11 or less. `s`, `err`
      and `out/out_errbar.txt` are unchanged and no file quotes those fields, so `data/errbar.json`
      counts as reproduced too.
    - Update every file that quotes a number that changed, found with `git grep` on the old value: the
@@ -155,6 +155,9 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
      record SHAs under `king-entropy-v0.1.0` (this directory's `README.md`, `paper/NUMBERS.md` and Section
      "Reproducibility" of `paper/king-entropy.tex`), which machine wrote which runs (the same section
      and the note on the machines in `paper/NUMBERS.md`), and "the outputs cite its SHAs" in step 5.
+   - In the table of Section "Reproducibility" of `paper/king-entropy.tex`, change the six
+     `log-convexity/out_*.txt` to `out/out_*.txt`. Until the next release the paper names the paths of the tag
+     it cites, `king-entropy-v1.0.0`, where these outputs lie beside their scripts.
    - Rebuild both PDFs with the `docker run` line of step 8, run in `paper/`.
    - Commit all of it on a `d/*` branch and merge it with a merge commit (`gh pr merge --merge`; the
      repository allows it next to squash) before step 1, so the outputs keep the branch SHAs they

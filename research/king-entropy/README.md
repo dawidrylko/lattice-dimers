@@ -8,7 +8,7 @@ Scripts, data, outputs, proofs and papers behind the estimate and the rigorous b
 - Lean proofs of part of the lower bound, for width 6, of two diagonal counts of A401673 and of the face counts of the triangular sign rule: [`../formal/`](../formal/README.md).
 - Release on Zenodo: [`release/ZENODO.md`](release/ZENODO.md).
 
-The power iteration `src/power.py` and its files `data/power/power_*.json`, `logs/log_power_*.txt` and `logs/time_power_*.txt` were named `src/lean.py`, `data/lean/lean_*.json` and `logs/*_lean_*.txt` until November 2026, so the published PDF of the paper and the `cmd` field and `# cmd` line of the runs made before then still give the old names.
+The power iteration `src/power.py` and its files `data/power/power_*.json`, `logs/log_power_*.txt` and `logs/time_power_*.txt` were named `src/lean.py`, `data/lean/lean_*.json` and `logs/*_lean_*.txt` until November 2026, so the published PDF of the paper and the `cmd` field and `# cmd` line of the runs made before then still give the old names. The outputs of `log-convexity/` lay beside their scripts until December 2026, and the paper names them there, as in the tag `king-entropy-v1.0.0` that it cites.
 
 All commands below run from this directory with Python 3.13, and paths in the notes and in `paper/NUMBERS.md` are relative to it. The license of each part is in the [root README](../../README.md#license).
 
@@ -51,7 +51,7 @@ python3 -m pip install -r src/requirements.txt
 | `src/estimate.py` | first-pass estimate of s from all cylinders, the final value read from `data/errbar.json`, Z2 splitting table and decay length; writes `data/z2.json` |
 | `src/timed.py` | runs a command and appends wall time and peak RSS (MiB on Linux and macOS) to stderr; `src/test_timed.py` checks the unit |
 | `src/paths.py` | the directory of each file by its name, so the scripts read and write the right place from any working directory |
-| `src/test_paths.py` | smoke test: `src/tm2.py`, `src/cylw.py`, `src/power.py`, `src/zexact.py` on tiny inputs from another directory write where `src/paths.py` says and record the commit |
+| `src/test_paths.py` | smoke test: `src/tm2.py`, `src/cylw.py`, `src/power.py`, `src/zexact.py` on tiny inputs from another directory write where `src/paths.py` says and record the commit; every `out_*`, `log_*` and `time_*` text file lies where `src/paths.py` says, outside `rerun/` and `replication/` |
 | `src/test_regressions.py` | checks for fixed defects that no rerun of an output covers: 12-decimal bound strings of `src/bounds.py`, the x87 guard of `src/power.py` and `src/lcert.py`, and `replication/bfile_check.py` on the b-file in `oeis/A239264/` |
 | `src/zexact.py` | exact Z(k, m), k <= K, by CRT over 60-bit primes; writes `data/zex/zex_*.json` |
 | `src/power.py` | power iteration with two buffers, float64 or x87 extended precision; writes `data/power/power_*.json` |
