@@ -1,98 +1,98 @@
 {
   "languages": {
-    "rs": "rust/solvers/src/bin",
+    "rs": "rust/solvers",
     "py": "python/lattice_dimers/solvers",
     "js": "js/solvers"
   },
   "pendingPorts": 0,
   "algorithms": {
     "any-lattice-cylinder-torus-bigint": {
-      "rs": "rust/solvers/src/bin/any-lattice-cylinder-torus-bigint.rs",
+      "rs": "rust/solvers/any-lattice-cylinder-torus-bigint.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_cylinder_torus_bigint.py",
       "js": "js/solvers/any-lattice-cylinder-torus-bigint.js"
     },
     "any-lattice-cylinder-torus-modular": {
-      "rs": "rust/solvers/src/bin/any-lattice-cylinder-torus-modular.rs",
+      "rs": "rust/solvers/any-lattice-cylinder-torus-modular.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_cylinder_torus_modular.py",
       "js": "js/solvers/any-lattice-cylinder-torus-modular.js"
     },
     "any-lattice-cylinder-torus-pfaffian": {
-      "rs": "rust/solvers/src/bin/any-lattice-cylinder-torus-pfaffian.rs",
+      "rs": "rust/solvers/any-lattice-cylinder-torus-pfaffian.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_cylinder_torus_pfaffian.py",
       "js": "js/solvers/any-lattice-cylinder-torus-pfaffian.js"
     },
     "any-lattice-cylinder-torus-polynomial-bigint": {
-      "rs": "rust/solvers/src/bin/any-lattice-cylinder-torus-polynomial-bigint.rs",
+      "rs": "rust/solvers/any-lattice-cylinder-torus-polynomial-bigint.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_cylinder_torus_polynomial_bigint.py",
       "js": "js/solvers/any-lattice-cylinder-torus-polynomial-bigint.js"
     },
     "any-lattice-cylinder-torus-polynomial-modular": {
-      "rs": "rust/solvers/src/bin/any-lattice-cylinder-torus-polynomial-modular.rs",
+      "rs": "rust/solvers/any-lattice-cylinder-torus-polynomial-modular.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_cylinder_torus_polynomial_modular.py",
       "js": "js/solvers/any-lattice-cylinder-torus-polynomial-modular.js"
     },
     "any-lattice-rectangle-bigint": {
-      "rs": "rust/solvers/src/bin/any-lattice-rectangle-bigint.rs",
+      "rs": "rust/solvers/any-lattice-rectangle-bigint.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_rectangle_bigint.py",
       "js": "js/solvers/any-lattice-rectangle-bigint.js"
     },
     "any-lattice-rectangle-modular": {
-      "rs": "rust/solvers/src/bin/any-lattice-rectangle-modular.rs",
+      "rs": "rust/solvers/any-lattice-rectangle-modular.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_rectangle_modular.py",
       "js": "js/solvers/any-lattice-rectangle-modular.js"
     },
     "any-lattice-rectangle-polynomial-bigint": {
-      "rs": "rust/solvers/src/bin/any-lattice-rectangle-polynomial-bigint.rs",
+      "rs": "rust/solvers/any-lattice-rectangle-polynomial-bigint.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_rectangle_polynomial_bigint.py",
       "js": "js/solvers/any-lattice-rectangle-polynomial-bigint.js"
     },
     "any-lattice-rectangle-polynomial-modular": {
-      "rs": "rust/solvers/src/bin/any-lattice-rectangle-polynomial-modular.rs",
+      "rs": "rust/solvers/any-lattice-rectangle-polynomial-modular.rs",
       "py": "python/lattice_dimers/solvers/any_lattice_rectangle_polynomial_modular.py",
       "js": "js/solvers/any-lattice-rectangle-polynomial-modular.js"
     },
     "domicule-cylinder-torus-polynomial-bigint": {
-      "rs": "rust/solvers/src/bin/domicule-cylinder-torus-polynomial-bigint.rs",
+      "rs": "rust/solvers/domicule-cylinder-torus-polynomial-bigint.rs",
       "py": "python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_bigint.py",
       "js": "js/solvers/domicule-cylinder-torus-polynomial-bigint.js"
     },
     "domicule-cylinder-torus-polynomial-modular": {
-      "rs": "rust/solvers/src/bin/domicule-cylinder-torus-polynomial-modular.rs",
+      "rs": "rust/solvers/domicule-cylinder-torus-polynomial-modular.rs",
       "py": "python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_modular.py",
       "js": "js/solvers/domicule-cylinder-torus-polynomial-modular.js"
     },
     "domicule-rectangle-polynomial-bigint": {
-      "rs": "rust/solvers/src/bin/domicule-rectangle-polynomial-bigint.rs",
+      "rs": "rust/solvers/domicule-rectangle-polynomial-bigint.rs",
       "py": "python/lattice_dimers/solvers/domicule_rectangle_polynomial_bigint.py",
       "js": "js/solvers/domicule-rectangle-polynomial-bigint.js"
     },
     "domicule-rectangle-polynomial-modular": {
-      "rs": "rust/solvers/src/bin/domicule-rectangle-polynomial-modular.rs",
+      "rs": "rust/solvers/domicule-rectangle-polynomial-modular.rs",
       "py": "python/lattice_dimers/solvers/domicule_rectangle_polynomial_modular.py",
       "js": "js/solvers/domicule-rectangle-polynomial-modular.js"
     },
     "domicule-rectangle-bigint": {
-      "rs": "rust/solvers/src/bin/domicule-rectangle-bigint.rs",
+      "rs": "rust/solvers/domicule-rectangle-bigint.rs",
       "py": "python/lattice_dimers/solvers/domicule_rectangle_bigint.py",
       "js": "js/solvers/domicule-rectangle-bigint.js"
     },
     "domicule-rectangle-modular": {
-      "rs": "rust/solvers/src/bin/domicule-rectangle-modular.rs",
+      "rs": "rust/solvers/domicule-rectangle-modular.rs",
       "py": "python/lattice_dimers/solvers/domicule_rectangle_modular.py",
       "js": "js/solvers/domicule-rectangle-modular.js"
     },
     "domino-rectangle-bigint": {
-      "rs": "rust/solvers/src/bin/domino-rectangle-bigint.rs",
+      "rs": "rust/solvers/domino-rectangle-bigint.rs",
       "py": "python/lattice_dimers/solvers/domino_rectangle_bigint.py",
       "js": "js/solvers/domino-rectangle-bigint.js"
     },
     "domino-rectangle-formula": {
-      "rs": "rust/solvers/src/bin/domino-rectangle-formula.rs",
+      "rs": "rust/solvers/domino-rectangle-formula.rs",
       "py": "python/lattice_dimers/solvers/domino_rectangle_formula.py",
       "js": "js/solvers/domino-rectangle-formula.js"
     },
     "domino-rectangle-float": {
-      "rs": "rust/solvers/src/bin/domino-rectangle-float.rs",
+      "rs": "rust/solvers/domino-rectangle-float.rs",
       "py": "python/lattice_dimers/solvers/domino_rectangle_float.py",
       "js": "js/solvers/domino-rectangle-float.js"
     }

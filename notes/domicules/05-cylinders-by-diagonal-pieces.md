@@ -18,7 +18,7 @@ Give every diagonal piece the weight $x$, as in the [rectangles notebook](04-rec
 
 ## The Modular solver
 
-[`domicule-cylinder-torus-polynomial-modular.js`](../../js/solvers/domicule-cylinder-torus-polynomial-modular.js) runs the cell by cell transfer of the [tori notebook](03-tori.md#the-modular-solver) on the king's graph with a block of coefficients in every state, one prime per worker thread. [`domicule-cylinder-torus-polynomial-modular.rs`](../../rust/solvers/src/bin/domicule-cylinder-torus-polynomial-modular.rs) and [`domicule_cylinder_torus_polynomial_modular.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_modular.py) count the same polynomial. The same solver counts the [tori](06-tori-by-diagonal-pieces.md).
+[`domicule-cylinder-torus-polynomial-modular.js`](../../js/solvers/domicule-cylinder-torus-polynomial-modular.js) runs the cell by cell transfer of the [tori notebook](03-tori.md#the-modular-solver) on the king's graph with a block of coefficients in every state, one prime per worker thread. [`domicule-cylinder-torus-polynomial-modular.rs`](../../rust/solvers/domicule-cylinder-torus-polynomial-modular.rs) and [`domicule_cylinder_torus_polynomial_modular.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_modular.py) count the same polynomial. The same solver counts the [tori](06-tori-by-diagonal-pieces.md).
 
 Let $T_t(x)$ be the matrix of the step that covers the cell $t$, with the entry $x$ for a move that places a diagonal piece and 1 for the others, and $\varnothing$ the empty state. A run modulo the prime $p_i$ gives a polynomial $r_i(x)$, and the Chinese remainder theorem rebuilds every coefficient of $P$ from its residues:
 
@@ -34,7 +34,7 @@ r_i(x) \equiv \bigl(T_{hw-1}(x) \cdots T_0(x)\bigr)_{\varnothing,\varnothing} \p
 P(x) = \bigl(R(x)^{h}\bigr)_{\varnothing,\varnothing}
 ```
 
-Its Rust and Python implementations are [`domicule-cylinder-torus-polynomial-bigint.rs`](../../rust/solvers/src/bin/domicule-cylinder-torus-polynomial-bigint.rs) and [`domicule_cylinder_torus_polynomial_bigint.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_bigint.py).
+Its Rust and Python implementations are [`domicule-cylinder-torus-polynomial-bigint.rs`](../../rust/solvers/domicule-cylinder-torus-polynomial-bigint.rs) and [`domicule_cylinder_torus_polynomial_bigint.py`](../../python/lattice_dimers/solvers/domicule_cylinder_torus_polynomial_bigint.py).
 
 ## Numbering
 
