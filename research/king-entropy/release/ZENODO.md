@@ -122,8 +122,11 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
      group in `src/paths.py`, the globs and docstrings of `src/errbar.py`, `src/surface.py`,
      `log-convexity/levels.py` and `replication/compare_eig.py`, the command string printed by
      `src/power.py` and the tests that name them, and edited the printed labels of `replication/out/compare_eig.txt`,
-     `log-convexity/out_levels.txt`, `out/out_surface.txt`, `out/out_derived.txt` and
-     `data/surface.json`, so it makes no output stale either. Every other commit listed means stale, including
+     `out/out_levels.txt`, `out/out_surface.txt`, `out/out_derived.txt` and
+     `data/surface.json`, so it makes no output stale either. The commit that moved the outputs of `log-convexity/` to `out/` and
+     `logs/` changed no output and, in `log-convexity/` and `src/derived.py`, only paths in docstrings and comments and the
+     input path of `out_modes.txt` in `log-convexity/levels.py` and `log-convexity/strip26.py`, so it makes no
+     output stale. Every other commit listed means stale, including
      one that changes only a comment or a docstring, and including 9ddb2fb, which moved the files and
      changed the I/O of the scripts it touched (`git show --stat -M 9ddb2fb`).
      Rerun the stale outputs, commit each round on the `d/*` branch and repeat the check, because a
@@ -140,7 +143,8 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
      row in `COMPARISON.md` is the check. The commit that restores an original becomes its anchor, so
      the loop passes every output the rerun changed; for those too, the row in `COMPARISON.md` is the
      check. The rerun of October 2026 is `rerun/2026-10/`; its
-     driver `rerun/2026-10/release/step0-rerun.sh` lists the jobs of that rerun only. Its one numeric
+     driver `rerun/2026-10/release/step0-rerun.sh` lists the jobs of that rerun only, with the paths of that time:
+     `log-convexity/linf.py` now prints to `out/out_linf.txt` and `logs/time_linf.txt`. Its one numeric
      difference is in 24 fitted fields of `data/errbar.json`, at relative 1.4e-11 or less. `s`, `err`
      and `out/out_errbar.txt` are unchanged and no file quotes those fields, so `data/errbar.json`
      counts as reproduced too.

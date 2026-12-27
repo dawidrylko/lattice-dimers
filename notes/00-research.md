@@ -33,7 +33,7 @@ const bounds = read('bounds.json');
 const runweight = read('runweight_3state.json');
 const surface = read('surface.json');
 const corner = read('corner.json');
-const levels = fs.readFileSync(path.join(nb.context.root, 'research/king-entropy/log-convexity/out_levels.txt'), 'utf-8');
+const levels = fs.readFileSync(path.join(nb.context.root, 'research/king-entropy/out/out_levels.txt'), 'utf-8');
 const [, xi, xiChange] = levels.match(/RESULT xi = 1\/m_v = ([0-9.]+) \(w = \d+; change from w = \d+: ([0-9.e+-]+)\)/);
 const widest = Object.keys(runweight).map(Number).sort((a, b) => b - a)[0];
 
@@ -86,7 +86,7 @@ table(['quantity', 'value', 'status', 'source'], [
   ['upper bound on s', nb.results.upper, `proved (run-weighted, w = ${widest})`, 'data/runweight_3state.json'],
   ['surface free energy σ', `${nb.results.sigma} ± ${Number(surface.sigma_err).toExponential(0)}`, 'estimate', 'data/surface.json'],
   ['corner free energy κ', `${nb.results.kappa} ± ${errors.kappa[0]}`, 'estimate', 'data/corner.json'],
-  ['parity splitting length ξ', '1.236091 ± 1e-6', 'estimate', 'log-convexity/out_levels.txt'],
+  ['parity splitting length ξ', '1.236091 ± 1e-6', 'estimate', 'out/out_levels.txt'],
 ]);
 ```
 

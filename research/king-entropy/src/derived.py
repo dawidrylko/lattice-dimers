@@ -128,7 +128,7 @@ print(f'even cylinders w = 4..24: sector 0 above s at every w: {all(v[0] > s for
 print(f'resolution of d_28: 1.11e-17 / 1.93518e-15 = {mp.nstr(mpf("1.11e-17") / mpf("1.93518e-15"), 2)}; '
       f'digits of a 7.8e-20 agreement per site: {mp.nstr(-log(mpf("7.8e-20"), 10), 3)}')
 
-# L-note, x = 3/2: last two-mode window 2q = 14..20 (log-convexity/out_modes.txt), |Q/P| at 2q = 14 and its decay
+# L-note, x = 3/2: last two-mode window 2q = 14..20 (out/out_modes.txt), |Q/P| at 2q = 14 and its decay
 P, Q, r = mpf('5.95e-6'), mpf('7.98e-6'), mpf('0.942')
 print(f'x = 3/2: |Q/P| = {mp.nstr(Q / P, 3)} at 2q = 14, '
       + ', '.join(f'{mp.nstr(Q / P * r ** j, 3)} at 2q = {14 + 2 * j}' for j in range(1, 7)))

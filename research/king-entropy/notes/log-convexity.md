@@ -138,9 +138,9 @@ matrices of route 2 are the M-Gram matrices of {u₀, u₂, u₄, ...} and {u₁
 
 ## 5. The left-right reflection J (`log-convexity/`)
 
-Every claim below comes from `python3 log-convexity/<script>.py > log-convexity/out_<script>.txt` (code and output
+Every claim below comes from `python3 log-convexity/<script>.py > out/out_<script>.txt` (code and output
 committed together, when the directory was still `L/`: `symmetry.py` at `f64b477`, `involution.py` at `78576e2`, `linf.py` at
-`91c8bae`; `log-convexity/out_linf.txt` is `python3 log-convexity/linf.py 16`). "Exact" means integer arithmetic, "float" means float64.
+`91c8bae`; `out/out_linf.txt` is `python3 log-convexity/linf.py 16`). "Exact" means integer arithmetic, "float" means float64.
 
 Structure (lemma). T = H M, where H (horizontal tilings) is symmetric and J-invariant and M is
 the crossing kernel. For any diagonal weights M^T = JMJ, so G = JM is symmetric and GT is
@@ -207,7 +207,7 @@ s >= 0.565511911035 as conditional on (L-infinity), not on (L).
 The conclusion above places x = 1 below "a transition x* <= 3/2". That is not supported. At
 x = 3/2 the second differences are negative at 2q = 8, 12, 16, 20 (finite widths; the exact
 failures of (L) at x = 3/2, 2, 3 for m <= 60 stand), but the two-mode Prony fits of `log-convexity/modes.py`
-(`log-convexity/out_modes.txt`, widths 2q <= 22) give |rho_-| / rho_+ = 0.942 in the last window, and the
+(`out/out_modes.txt`, widths 2q <= 22) give |rho_-| / rho_+ = 0.942 in the last window, and the
 positive mode wins. Its margin (0.995 at 2q = 24) is smaller than the drift of the ratio over the
 windows (0.971 to 0.942), so the model does not say from which 2q on the strips are convex. The asymptotic sign at
 x = 3/2 is unresolved and leans convex. The alternating mode dominates only at x = 2 (ratio 1.002)

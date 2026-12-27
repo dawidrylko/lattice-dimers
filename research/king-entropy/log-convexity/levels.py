@@ -1,6 +1,6 @@
 """Levels of the cylinder transfer behind the finite-size modes of the free strips and the parity splitting.
 
-usage: python3 src/timed.py python3 log-convexity/levels.py > log-convexity/out_levels.txt 2> log-convexity/time_levels.txt
+usage: python3 src/timed.py python3 log-convexity/levels.py > out/out_levels.txt 2> logs/time_levels.txt
 
 T_w(x) is the row transfer of the king cylinder of circumference w (state layout of src/tmfast.py),
 orthogonal edges weight 1, both diagonals weight x. The twisted transfer T~_w(x) multiplies by -1 the
@@ -208,7 +208,7 @@ def ratio_log(w, x, m):
 
 def modes_dq(x):
     """d_q at 2q = 2..20 for diagonal weight x, as printed in out_modes.txt."""
-    txt = open(os.path.join(ROOT, 'log-convexity', 'out_modes.txt')).read()
+    txt = open(P('out_modes.txt')).read()
     blk = re.search(rf'\nx = {x:g}  \(.*?\): second differences d_q at 2q = (.*)\n', txt).group(1)
     return {int(a): float(b) for a, b in re.findall(r'(\d+): ([-+0-9.e]+)', blk)}
 

@@ -214,12 +214,12 @@ table(['torus', 'log(Z/2)/L² − s', 'factor per step'], rows);
 
 ## The seam sign
 
-The signed sum counts every tiling of the torus with $(-1)^k$, where $k$ is the number of pieces that cross the seam between the last and the first column. The sum is the difference between the two parities of the pieces crossing a vertical loop. On the king's graph its share of $Z$ falls by a factor per step of 2 in $L$. In the table that factor grows with $L$ and stays below $e^{2/\xi} \approx 5.04$, where $\xi$ is the decay length of the parity splitting from `research/king-entropy/log-convexity/out_levels.txt`. With an odd number of rows the signed sum is 0, because moving every piece one column to the right then changes the parity of the seam crossings: the cells left of a vertical cut fill whole columns, so the crossings of two neighbouring cuts differ in parity by the number of rows.
+The signed sum counts every tiling of the torus with $(-1)^k$, where $k$ is the number of pieces that cross the seam between the last and the first column. The sum is the difference between the two parities of the pieces crossing a vertical loop. On the king's graph its share of $Z$ falls by a factor per step of 2 in $L$. In the table that factor grows with $L$ and stays below $e^{2/\xi} \approx 5.04$, where $\xi$ is the decay length of the parity splitting from `research/king-entropy/out/out_levels.txt`. With an odd number of rows the signed sum is 0, because moving every piece one column to the right then changes the parity of the seam crossings: the cells left of a vertical cut fill whole columns, so the crossings of two neighbouring cuts differ in parity by the number of rows.
 
 ```js run
 const fs = require('fs');
 const path = require('path');
-const levels = fs.readFileSync(path.join(nb.context.root, 'research/king-entropy/log-convexity/out_levels.txt'), 'utf-8');
+const levels = fs.readFileSync(path.join(nb.context.root, 'research/king-entropy/out/out_levels.txt'), 'utf-8');
 const [, xi] = levels.match(/RESULT xi = 1\/m_v = ([0-9.]+)/);
 const sides = Object.keys(nb.twisted).map(Number).filter(side => nb.twisted[side] !== null);
 const share = side => Number(nb.twisted[side] * 10n ** 18n / nb.torus[side]) / 1e18;
@@ -280,7 +280,7 @@ The table lists each mathematical statement of this notebook with its [claim sta
 | On the triangular lattice and the king's graph, $Z(L \times L) / e^{sL^2}$ tends to 2; on the king's graph its distance to 2 is positive and shrinks, by a factor of about 8 per step of 2 in $L$. | estimated | the king's graph for $4 \le L \le 16$, where the build stops if the distance does not shrink, and the triangular lattice for $L \le 12$, not checked by the build; $s$ from [`errbar.json`](../../research/king-entropy/data/errbar.json) and [`out_validate.txt`](../../research/king-entropy/out/out_validate.txt) | written proof: it follows from the open torus expansion above with $c = \log 2$ |
 | On the square lattice the ratio stays between 2.42 and 2.57. | estimated | the table of [Three lattices on the torus](#three-lattices-on-the-torus), $L \le 12$ | stays open: it is stated only for the boards shown |
 | $\log(Z/2)/L^2 - s$ shrinks exponentially in $L$, to $4.5 \cdot 10^{-10}$ at $16 \times 16$. | estimated | the cell of [Three lattices on the torus](#three-lattices-on-the-torus), $L \le 16$ | written proof: it follows from the open torus expansion above |
-| The share of the signed sum in $Z$ falls by a factor per step of 2 in $L$ that grows and stays below $e^{2/\xi} \approx 5.04$. | estimated | the table of [The seam sign](#the-seam-sign), $L \le 16$, not checked by the build; $\xi$ from [`out_levels.txt`](../../research/king-entropy/log-convexity/out_levels.txt) | stays open: $\xi$ itself is an estimate |
+| The share of the signed sum in $Z$ falls by a factor per step of 2 in $L$ that grows and stays below $e^{2/\xi} \approx 5.04$. | estimated | the table of [The seam sign](#the-seam-sign), $L \le 16$, not checked by the build; $\xi$ from [`out_levels.txt`](../../research/king-entropy/out/out_levels.txt) | stays open: $\xi$ itself is an estimate |
 | With an odd number of rows the signed sum is 0. | proved in writing | the shift argument of [The seam sign](#the-seam-sign) | none |
 
 ## The OEIS entries

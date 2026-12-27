@@ -1,6 +1,6 @@
 """The second differences d_q = a_{2q+2} - 2 a_{2q} + a_{2q-2} at equal diagonal weight x = 3/2, up to 2q = 24.
 
-usage: python3 log-convexity/strip26.py [kmax] > log-convexity/out_strip26.txt      (kmax default 26)
+usage: python3 log-convexity/strip26.py [kmax] > out/out_strip26.txt      (kmax default 26)
 
 a_k = log lambda_k is the growth rate of the free strip of width k (orthogonal edges weight 1, both
 diagonals weight x), as in modes.py: float64 power iteration on two rows, started from e0. modes.py stops
@@ -90,7 +90,7 @@ def main():
         a[k], spread[k], its = growth(k, x)
         print(f'  a_{k} = {a[k]:.15f}  (spread of the last four estimates {spread[k]:.1e}, {its} iterations)', flush=True)
 
-    text = (ROOT / 'log-convexity' / 'out_modes.txt').read_text()
+    text = (ROOT / 'out' / 'out_modes.txt').read_text()
     line = re.search(r'^x = 1\.5 .*2q = (.*)$', text, re.M).group(1)
     modes = {int(q): float(d) for q, d in re.findall(r'(\d+): ([+-][\d.e+-]+)', line)}
     print('\nsecond differences d_q')

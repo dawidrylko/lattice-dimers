@@ -1,6 +1,6 @@
 """A reflection-twisted cut-and-swap involution for (L).
 
-usage: python3 involution.py > out_involution.txt
+usage: python3 log-convexity/involution.py > out/out_involution.txt
 
 Type 1 pairs (X, Y): X a tiling of rows [0, 2q), Y of rows [2, 2q+2)      (Z(2q)^2 pairs).
 Type 2 pairs (X, Y): X a tiling of rows [0, 2q+2), Y of rows [2, 2q)       (Z(2q-2) Z(2q+2) pairs).

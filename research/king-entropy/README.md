@@ -22,13 +22,13 @@ All commands below run from this directory with Python 3.13, and paths in the no
 | [`logs/`](logs) | `logs/log_*.txt` progress logs and `logs/time_*.txt` wall time and peak RSS |
 | [`proofs/`](proofs) | the proofs of the rigorous bounds |
 | [`notes/`](notes) | laboratory notes on the Calkin-Wilf question ([`calkin-wilf.md`](notes/calkin-wilf.md)), on hypothesis (L) ([`log-convexity.md`](notes/log-convexity.md)) and on CTMRG ([`ctmrg.md`](notes/ctmrg.md)) |
-| [`log-convexity/`](log-convexity) | the experiments on (L), scripts with their outputs |
+| [`log-convexity/`](log-convexity) | the scripts of the experiments on (L); they print to `out/`, with run times in `logs/` |
 | [`paper/`](paper) | both papers, sources and PDFs, the bibliography and `paper/NUMBERS.md` |
 | [`release/`](release) | the Zenodo runbook and the OEIS draft as it stood before submission; the submitted text is [`oeis/A401669`](../../oeis/A401669/README.md) |
 | [`replication/`](replication) | an independent recomputation written from scratch, with its own outputs; verdicts and commands in [`replication/REPORT.md`](replication/REPORT.md) |
 | [`rerun/`](rerun) | the outputs of the step 0 rerun before the release, compared with the originals in [`rerun/2026-10/COMPARISON.md`](rerun/2026-10/COMPARISON.md) |
 
-The tag `king-entropy-v0.1.0` predates this layout: there everything except `L/` and `paper/` sits directly in this directory. The commit SHAs in the outputs of that version point at code under the old names, and two outputs still print one: `log-convexity/time_modes.txt` (`L/modes.py`) and `log-convexity/out_involution.txt` (`L-NOTE §3`, now `notes/log-convexity.md` §3).
+The tag `king-entropy-v0.1.0` predates this layout: there everything except `L/` and `paper/` sits directly in this directory. The commit SHAs in the outputs of that version point at code under the old names, and two outputs still print one: `logs/time_modes.txt` (`L/modes.py`) and `out/out_involution.txt` (`L-NOTE §3`, now `notes/log-convexity.md` §3).
 
 ```sh
 python3 -m pip install -r src/requirements.txt
@@ -63,7 +63,7 @@ python3 -m pip install -r src/requirements.txt
 | `src/pfaff_rigor.py` | GF(2) certificate that king boards with both sides >= 3 and an even number of cells have no Pfaffian orientation, with planar controls |
 | `src/surface.py` | surface free energy sigma from free strips |
 | `src/lcert.py` | certified log-convexity tests of (L) at m = 25, 26 in extended precision with a rigorous error bound |
-| `log-convexity/` | why (L) is not structural: J-symmetry and Krein signature (`log-convexity/symmetry.py`), partial sign-reversing involution (`log-convexity/involution.py`), (L_inf) tests at other weights (`log-convexity/linf.py`), the two modes and their crossing along equal diagonal weights (`log-convexity/modes.py`), with their outputs |
+| `log-convexity/` | why (L) is not structural: J-symmetry and Krein signature (`log-convexity/symmetry.py`), partial sign-reversing involution (`log-convexity/involution.py`), (L_inf) tests at other weights (`log-convexity/linf.py`), the two modes and their crossing along equal diagonal weights (`log-convexity/modes.py`) |
 | `log-convexity/kt.py` | row transfer of the free strip with explicit states and integer weights, the module that `log-convexity/symmetry.py`, `log-convexity/involution.py` and `log-convexity/linf.py` import |
 | `log-convexity/levels.py` | the two finite-size modes and the parity splitting as levels of the cylinder transfer, plain and with a sign on the seam edges: rates, amplitudes, the gap m_v and xi = 1/m_v, the crossing x*; for small x the gaps at the domino point x = 0, m_v/x for x down to 0.08 and a crossing of twisted levels near x = 0.45; controls against `src/tm.py` counts, brute force and dense eigendecompositions |
 | `log-convexity/strip26.py` | the second differences of the strip growth rates at equal diagonal weight 3/2 up to 2q = 24, from strips of width up to 26: a direct test of the prediction of `log-convexity/levels.py`, confirmed numerically at 2q = 22 and 24 |
@@ -119,9 +119,9 @@ python3 src/audit_bounds.py > out/out_audit_bounds.txt
 python3 src/pfaff_rigor.py > out/out_pfaff.txt
 python3 src/surface.py > out/out_surface.txt
 python3 src/corner.py > out/out_corner.txt       # needs data/errbar.json, data/surface.json and the zex counts to 24 x 24
-python3 log-convexity/modes.py > log-convexity/out_modes.txt
-python3 src/timed.py python3 log-convexity/levels.py > log-convexity/out_levels.txt 2> log-convexity/time_levels.txt
-python3 src/timed.py python3 log-convexity/strip26.py > log-convexity/out_strip26.txt 2> log-convexity/time_strip26.txt
+python3 log-convexity/modes.py > out/out_modes.txt
+python3 src/timed.py python3 log-convexity/levels.py > out/out_levels.txt 2> logs/time_levels.txt
+python3 src/timed.py python3 log-convexity/strip26.py > out/out_strip26.txt 2> logs/time_strip26.txt
 python3 src/ltest.py > out/out_ltest.txt
 python3 src/lparity.py > out/out_lparity.txt
 python3 src/lspec.py > out/out_lspec.txt
@@ -175,6 +175,6 @@ The table lists each mathematical statement of the two papers, [`proofs/`](proof
 | The Krein form $T = HM$ with $H = H^T = JHJ$, and its consequences for the visible levels (the lemma of companion note §3). | proved in writing | companion note §3, checked exactly for m ≤ 7 with five weight sets | none |
 | The Hankel matrices of $q \mapsto Z(2q, m)$ have negative minors for every free width $3 \le m \le 24$ and every circumference $7 \le m \le 18$. | checked | exact Bareiss determinants in [`out/out_ltest.txt`](out/out_ltest.txt); none found at circumference 19 to 22 up to size 8 | none |
 | For equal diagonal weights x ≥ 3/2, (L∞) as stated fails, and the crossing lies in $x^* \in (1.9823, 1.9830)$ if the classes of L mod 4 keep bracketing. | estimated | companion note §4, float second differences and levels to L = 22 | stays open |
-| At equal diagonal weight x = 3/2 the second differences of $q \mapsto a_{2q}$ are positive at 2q = 22 and 24; for 2q ≥ 26 the cylinder levels predict the same. | estimated | [`log-convexity/out_strip26.txt`](log-convexity/out_strip26.txt), float64 power iteration; companion note §4 | stays open: a proof needs a bound on the levels and their weights |
+| At equal diagonal weight x = 3/2 the second differences of $q \mapsto a_{2q}$ are positive at 2q = 22 and 24; for 2q ≥ 26 the cylinder levels predict the same. | estimated | [`out/out_strip26.txt`](out/out_strip26.txt), float64 power iteration; companion note §4 | stays open: a proof needs a bound on the levels and their weights |
 | The path-parity identity for $Z(2q-2)Z(2q+2) - Z(2q)^2$. | checked | sketched in [`notes/log-convexity.md`](notes/log-convexity.md), checked pair by pair up to $3.4 \cdot 10^6$ pairs | written proof: the sketch has to be completed before it can carry a claim |
 | The Calkin-Wilf inequalities at finite m. | estimated | [`notes/calkin-wilf.md`](notes/calkin-wilf.md): no violation above $10^{-12}$ in 1678 float cases | stays open |

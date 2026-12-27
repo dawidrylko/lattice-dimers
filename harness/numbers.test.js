@@ -78,7 +78,7 @@ function readConstants() {
   const [, sigma, sigmaError] = match('out/out_surface.txt', /RESULT: .*sigma = ([0-9.]+) \+- ([0-9.e+-]+)/);
   const [, kappa, kappaError] = match('out/out_corner.txt', /RESULT: kappa = ([0-9.]+) \+- ([0-9.e+-]+)/);
   const [, xi, xiChange] = match(
-    'log-convexity/out_levels.txt',
+    'out/out_levels.txt',
     /RESULT xi = 1\/m_v = ([0-9.]+) \(w = \d+; change from w = \d+: ([0-9.e+-]+)\)/,
   );
   const [, conditionalLower, conditionalUpper] = match(
