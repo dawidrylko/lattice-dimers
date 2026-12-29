@@ -14,7 +14,7 @@ every later release of the repository as a new version under the same concept DO
 release (`v1.2.0` and later) becomes the newest version of the king-entropy record. Each release
 line therefore keeps its own metadata, king-entropy in [`zenodo.json`](zenodo.json) beside this file
 and the solvers in [`docs/release/zenodo.json`](../../../docs/release/zenodo.json), and the root
-file is a copy of one of them, before a tag of the line being released;
+file is a copy of one of them, which at a tag must be the file of the line being released;
 [`docs/release/README.md`](../../../docs/release/README.md) describes the arrangement and its check.
 The papers cite the version DOI of step 6, which a later version does not change.
 

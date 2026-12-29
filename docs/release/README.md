@@ -7,7 +7,7 @@ The repository has two release lines, and Zenodo archives every GitHub release o
 | solvers | `v1.2.0` and later | [`zenodo.json`](zenodo.json) in this directory | this page |
 | king-entropy | `king-entropy-v*` | [`research/king-entropy/release/zenodo.json`](../../research/king-entropy/release/zenodo.json) | [`ZENODO.md`](../../research/king-entropy/release/ZENODO.md) |
 
-The root file is a copy of the metadata of one line, before a tag of the line being released. Edit the file of the line, never the root file. A change to the file that the root copies is copied over the root in the same commit; the file of the other line is copied when its release is prepared. The two lines can be released in either order.
+The root file is a copy of the metadata of one line. Before a tag, that line must be the one being released. Edit the file of the line, never the root file. A change to the file that the root copies is copied over the root in the same commit; the file of the other line is copied when its release is prepared. The two lines can be released in either order.
 
 [`harness/metadata.test.js`](../../harness/metadata.test.js) fails when the root file differs from both files, when a file has the title or the tag of the other line, and when the solver metadata is in the root while the manifests have another version than its tag. With `RELEASE_TAG` set it also fails unless the root file is the one for that tag and links it, so run it with the tag before every tag. Without `RELEASE_TAG` it cannot know which line comes next.
 
