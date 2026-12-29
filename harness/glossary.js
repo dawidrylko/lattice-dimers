@@ -30,8 +30,8 @@ const NARROWED = [
   { term: 'Rectangles, Cylinders, Tori', phrase: 'rectangle.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
   { term: 'Rectangles, Cylinders, Tori', phrase: 'cylinder.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
   { term: 'Rectangles, Cylinders, Tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
-  { term: 'algorithm', phrase: 'tiling', scopes: ['id'], reason: 'avoided in names; js/tilingRenderer.js and identifiers of the code have it, so only ids are read' },
-  { term: 'algorithm', phrase: 'periodic', scopes: ['id', 'program'], reason: 'avoided in names; comments use the word' },
+  { term: 'algorithm', phrase: 'tiling', scopes: ['id'], reason: 'avoided in ids; js/tilingRenderer.js keeps the word' },
+  { term: 'algorithm', phrase: 'periodic', scopes: ['id', 'program'], reason: 'avoided in names; comments use the word, and identifiers of the code are not read' },
   { term: 'wide prime', phrase: '61-bit prime', scopes: ['document'], reason: 'avoided in prose; the code may name the size' },
   { term: 'wide prime', phrase: 'big prime', scopes: ['text'], unless: 'factor|divisor', notAfter: 'into', reason: 'a big prime factor is no wide prime' },
   { term: 'narrow prime', phrase: 'small prime', scopes: ['text'], unless: 'factor|divisor', notAfter: 'into', reason: 'a small prime factor is no narrow prime' },
@@ -43,8 +43,7 @@ const LEFT_OUT = [
   { term: 'free strip', phrase: 'open strip', reason: 'the name of the strip of the upper bound; only the meaning tells the two apart' },
   { term: 'crossing sign', phrase: 'crossing sign', reason: 'the right name of the other sign; only the meaning tells the two apart' },
   { term: 'crossing sign', phrase: 'crossing', reason: 'the name of a field, which the cell explains' },
-  { term: 'algorithm', phrase: 'js/renderer/cylinderTorus.js', reason: 'an example of a name without the avoided words' },
-  { term: 'algorithm', phrase: 'js/tilingRenderer.js', reason: 'an example, not a phrase' },
+  { term: 'algorithm', phrase: 'js/tilingRenderer.js', reason: 'the file the cell allows' },
   { term: 'implementation', phrase: 'reference implementation', reason: 'right for a program outside this repository' },
   { term: 'editor rule', phrase: 'style check', reason: 'right for a check of code style' },
   { term: '`Check`', phrase: 'the CI job', reason: 'right with the name of a job after it' },
@@ -78,12 +77,12 @@ const EXPLANATION = /^(since|where|which) /;
 
 const EXCLUDED = [
   { pattern: /^docs\/glossary\.md$/, reason: 'the glossary quotes every avoided phrase' },
-  { pattern: /^harness\/(glossary(\.test)?\.js|fixtures\/)/, reason: 'the check, its fixtures and the quoted OEIS texts of the editor rules' },
+  { pattern: /^harness\/(glossary(\.test)?|fixtures\/glossaryCases)\.js$/, reason: 'the check and its fixtures' },
   { pattern: /^harness\/REGRESSIONS\.md$/, reason: 'the history of defects quotes the old names' },
   { pattern: /^harness\/references\.json$/, reason: 'titles of cited works' },
   { pattern: /\.bib$/, reason: 'titles of cited works' },
   { pattern: /^oeis\/A\d{6}\/(A\d{6}|b\d{6})\.txt$/, reason: 'texts quoted as they stand on the OEIS' },
-  { pattern: /^oeis\/editorRules\.js$/, reason: 'quotes OEIS texts and the titles of linked pages' },
+  { pattern: /^harness\/fixtures\/oeisRuleCases\.js$/, reason: 'quotes OEIS texts and the titles of linked pages' },
   { pattern: /^benchmarks\/results\//, reason: 'recorded output' },
   { pattern: /^research\/king-entropy\/(data|logs|out|replication\/out)\//, reason: 'recorded output' },
   { pattern: /^research\/king-entropy\/rerun\/(?!.*\.(md|sh)$)/, reason: 'recorded output; the reports and the script beside it are read' },
@@ -92,8 +91,13 @@ const EXCLUDED = [
 
 const ACCEPTED = [
   { file: 'research/king-entropy/src/cw.py', phrase: 'king lattice', match: 'Every reflection line of the king lattice', reason: 'printed into out/out_cw.txt, which keeps it until the output is recomputed' },
-  { file: 'notes/triangular-lattice/03-tori.md', phrase: 'extra prime', match: 'both check every result against an extra prime', reason: 'waits for the next edit of the notebook' },
+  { file: 'oeis/editorRules.js', phrase: 'king graph', match: "label: 'King Graph'", reason: 'the title of a MathWorld page' },
+  { file: 'oeis/editorRules.js', phrase: 'king graph', match: 'periods added after "King Graph</a>"', reason: 'quotes an edit of an OEIS entry' },
+  { file: 'oeis/editorRules.js', phrase: 'king graph', match: "on the king's graph also King Graph.", reason: 'the title of a MathWorld page' },
+  { file: 'oeis/editorRules.js', phrase: 'king graph', match: 'King Graph and Perfect Matching added', reason: 'quotes an edit of an OEIS entry' },
 ];
+
+const DECISIONS = { narrowed: NARROWED, leftOut: LEFT_OUT, unquoted: UNQUOTED, excluded: EXCLUDED, accepted: ACCEPTED };
 
 const SWITCH_ATTRIBUTES = ['data-tab=', 'data-pieces=', 'data-surface=', 'data-count=', 'class="label"'];
 const WORD_BREAK = '(?:[-~]|\\s+|[ \\t]*\\n[ \\t]*(?:\\*|\\/\\/[/!]?|#|--|%|>)[ \\t]*)';
@@ -152,24 +156,24 @@ function listRules(glossary) {
   );
 }
 
-function checkDecisions(glossary) {
+function checkDecisions(glossary, { narrowed, leftOut, unquoted, excluded, accepted } = DECISIONS) {
   const rows = readRows(glossary);
   const known = ({ term, phrase }) => rows.some(row => row.term === term && readPhrases(row).includes(phrase));
-  const stale = [...NARROWED, ...LEFT_OUT]
+  const stale = [...narrowed, ...leftOut]
     .filter(entry => !known(entry))
     .map(({ term, phrase }) => `harness/glossary.js decides on "${phrase}" of "${term}", which ${GLOSSARY} does not avoid.`);
-  const doubled = NARROWED.filter(({ term, phrase }) => findEntry(LEFT_OUT, term, phrase)).map(
+  const doubled = narrowed.filter(({ term, phrase }) => findEntry(leftOut, term, phrase)).map(
     ({ term, phrase }) => `harness/glossary.js both narrows and leaves out "${phrase}" of "${term}".`,
   );
-  const silent = [...NARROWED, ...LEFT_OUT, ...UNQUOTED, ...EXCLUDED, ...ACCEPTED]
+  const silent = [...narrowed, ...leftOut, ...unquoted, ...excluded, ...accepted]
     .filter(({ reason }) => !reason)
     .map(({ term, phrase, text, pattern }) => `harness/glossary.js gives no reason for "${phrase ?? text ?? pattern}"${term ? ` of "${term}"` : ''}.`);
   const parts = rows.flatMap(row => readUnquotedParts(row).map(text => ({ term: row.term, text })));
   const same = (a, b) => a.term === b.term && a.text === b.text;
   const unread = parts
-    .filter(part => !UNQUOTED.some(entry => same(entry, part)))
+    .filter(part => !unquoted.some(entry => same(entry, part)))
     .map(({ term, text }) => `The avoid cell of "${term}" has "${text}", which quotes no phrase: quote it or list it in UNQUOTED of harness/glossary.js.`);
-  const gone = UNQUOTED.filter(entry => !parts.some(part => same(entry, part))).map(
+  const gone = unquoted.filter(entry => !parts.some(part => same(entry, part))).map(
     ({ term, text }) => `UNQUOTED of harness/glossary.js lists "${text}" of "${term}", which its avoid cell does not have.`,
   );
 
@@ -198,7 +202,7 @@ function readTextSpots({ files }) {
   return Object.entries(files).flatMap(([file, text]) => [
     { file, text: dropQuotations(file, text) },
     { file, text: file, line: null, isPath: true },
-    { file, text: file.replace(/[-_]/g, ' '), line: null, isPath: true },
+    { file, text: file.replace(/_/g, ' '), line: null, isPath: true },
   ]);
 }
 
@@ -451,6 +455,7 @@ const isAccepted = ({ file, phrase, source }, accepted = ACCEPTED) => accepted.s
 
 module.exports = {
   ACCEPTED,
+  DECISIONS,
   GLOSSARY,
   ROOT_DIRECTORY,
   SCOPES,

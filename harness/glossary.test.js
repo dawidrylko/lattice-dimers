@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { test } = require('node:test');
-const { ACCEPTED, GLOSSARY, ROOT_DIRECTORY, SCOPES, SWITCH_ATTRIBUTES, checkClaimStatuses, checkDecisions, findPhrases, isAccepted, isExcluded, listRules, readTree } = require('./glossary');
+const { ACCEPTED, DECISIONS, GLOSSARY, ROOT_DIRECTORY, SCOPES, SWITCH_ATTRIBUTES, checkClaimStatuses, checkDecisions, findPhrases, isAccepted, isExcluded, listRules, readTree } = require('./glossary');
 const { NOTEBOOK, REJECTED, PASSING } = require('./fixtures/glossaryCases');
 
 const glossary = fs.readFileSync(path.join(ROOT_DIRECTORY, GLOSSARY), 'utf-8');
@@ -14,6 +14,20 @@ const claims = status => ({ files: { [NOTEBOOK]: `| claim | status | evidence | 
 
 test('every avoid cell of the glossary is enforced, narrowed or left out with a reason', () => {
   assert.deepEqual(checkDecisions(glossary), []);
+});
+
+test('a decision made twice, without a reason or on a text that is gone is reported', () => {
+  const [{ term, phrase }] = DECISIONS.narrowed;
+  const report = (list, entry) => checkDecisions(glossary, { ...DECISIONS, [list]: [...DECISIONS[list], entry] });
+
+  assert.deepEqual(report('leftOut', { term, phrase, reason: 'a' }), [`harness/glossary.js both narrows and leaves out "${phrase}" of "${term}".`]);
+  assert.deepEqual(report('unquoted', { term, text: 'gone', reason: 'a' }), [`UNQUOTED of harness/glossary.js lists "gone" of "${term}", which its avoid cell does not have.`]);
+
+  for (const list of Object.keys(DECISIONS)) {
+    const [entry, ...rest] = DECISIONS[list];
+
+    assert.match(checkDecisions(glossary, { ...DECISIONS, [list]: [{ ...entry, reason: '' }, ...rest] }).join('\n'), /^harness\/glossary\.js gives no reason for "[^\n]*$/);
+  }
 });
 
 test(`${Object.keys(tree.files).length} files keep the ${rules.length} phrases the glossary avoids out`, () => {
@@ -100,7 +114,7 @@ test('the OEIS texts and the recorded outputs are not read, the papers and the s
     assert.ok(isExcluded(file), `${file} is read.`);
   }
 
-  for (const file of ['oeis/A401673/README.md', 'research/king-entropy/rerun/2026-10/COMPARISON.md', 'research/king-entropy/paper/king-entropy.tex', 'js/core/modular.js', 'site/template.html']) {
+  for (const file of ['oeis/A401673/README.md', 'research/king-entropy/rerun/2026-10/COMPARISON.md', 'research/king-entropy/paper/king-entropy.tex', 'js/core/modular.js', 'site/template.html', 'oeis/editorRules.js', 'harness/fixtures/oeis-draft-A402163.html']) {
     assert.ok(file in tree.files, `${file} is not read.`);
   }
 });
