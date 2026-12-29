@@ -177,7 +177,7 @@ On the torus the rows close as well. The steps down and down-right out of row $h
 
 The column rule does not look at the row. The row rule is taken only for an even $h$, so rows $h - 1$ and 0 have the parities of any two neighbours. Every triangle of the torus therefore has the counts above, for all four seam signs. `row_lower` needs the even $h$ at the row seam.
 
-This is the face condition only. A torus is not planar, so Lemma 8.3.3 does not apply, and the four Pfaffians need a theorem for the torus.
+This is the face condition only. A torus is not planar, so Lemma 8.3.3 does not apply, and the four Pfaffians need a theorem for the torus; the tori notebook applies one in [The four Pfaffians](03-tori.md#the-four-pfaffians).
 
 ### Squares of the domino boards
 
