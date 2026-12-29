@@ -79,8 +79,9 @@ perfect matching of the \emph{king's graph} on the board, the graph whose edges 
 chessboard king distance $1$. The numbers $Z(K, L)$ of such tilings form the array
 A239264 of the OEIS \cite{oeisA239264}, and $Z(2n, 2n)$ is A239273 \cite{oeisA239273}; related
 entries such as A239265, A239268 and A243510 \cite{oeisA239265,oeisA239268,oeisA243510} record
-further exact counts. None of these entries gives the growth constant, i.e.\ the entropy per
-site
+further exact counts. Before this work none of these entries gave the growth constant; A239273
+now quotes it, and its decimal expansion is A401669 \cite{oeisA401669}. The constant is the
+entropy per site
 \[
   s = \lim_{K, L \to \infty} \frac{\log Z(K, L)}{KL}.
 \]
@@ -95,7 +96,8 @@ king's graph is not planar (the
 $5 \times 5$ board already has $72 > 3\cdot 25 - 6$ edges), but planarity is only sufficient for a
 Pfaffian orientation. We show that no king board with both sides at least $3$ and an even number of cells has one
 (Theorem~\ref{thm:pfaff}), so a single Pfaffian cannot count its domicule tilings, and no
-determinantal formula for $Z$ is known. Wildeboer and Seidel \cite{wildeboerseidel2020} give a
+determinantal formula for $Z$ with a number of terms polynomial in the size of the board is known.
+Wildeboer and Seidel \cite{wildeboerseidel2020} give a
 ``pre-Kasteleyn'' orientation of this lattice under which the Pfaffian weights each dimer
 covering $D$ by $(-1)^{n_c(D)}$, up to a sign that may depend on the topological sector, where
 $n_c(D)$ is the number of pairs of crossing diagonal dimers; on a board, which has a single
@@ -104,7 +106,10 @@ $\pm\sum_D (-1)^{n_c(D)}$. They note that the unsigned problem is not
 addressable by Pfaffian methods. Yao and Kivelson \cite{yaokivelson2012} write the variant without
 crossing dimers as a Grassmann integral with a quartic interaction. Wildeboer, Nussinov and Seidel
 \cite{wildeboernussinovseidel2020} and Wildeboer et al.\ \cite{wildeboer2026} solve different,
-constrained dimer models on lattices with crossed plaquettes.
+constrained dimer models on lattices with crossed plaquettes. Giuliani, Renzi and Toninelli
+\cite{giulianirenzitoninelli2023} prove Gaussian height fluctuations for a bipartite model whose
+non-planar edges carry a small weight; the king's graph is not bipartite, and its diagonals have
+weight one.
 
 Sandvik and Moessner \cite{sandvikmoessner2006} (see also the earlier preprint \cite{sandvik2003})
 simulated dimers on the nearest- and next-nearest-neighbour bonds of the square lattice by Monte
@@ -117,7 +122,7 @@ non-attacking kings (independent sets of the king's graph, OEIS A247413 \cite{oe
 dimer constant. Series expansions for dimer and monomer--dimer problems on the standard two- and
 three-dimensional lattices go back to Nagle \cite{nagle1966} and Gaunt \cite{gaunt1969}; Nagle's
 expansion has the Bethe approximation as its zeroth order (Table~\ref{tab:context}). To our
-knowledge no numerical value of $s$ has been published.
+knowledge no numerical value of $s$ was published before this work.
 
 \emph{Related methods.} Calkin and Wilf \cite{calkinwilf1998} bounded the hard-square entropy by
 eigenvalues of strip transfer matrices; Friedland and Peled \cite{friedlandpeled2005} developed
@@ -936,8 +941,12 @@ Nor do the cylinders give a proven upper bound. At every odd circumference $w = 
 cylinder value $f_w$ lies below the estimate of $s$, by $2.5\cdot10^{-3}$ at $w = 3$ and
 $6.7\cdot10^{-15}$ at $w = 25$ (Table~\ref{tab:odd} lists $w \ge 13$); on even cylinders the sector
 $p = 0$ lies above it at every width we computed, but we have no argument that makes it a bound. The
-comparison is with the estimate, so this is evidence, not a proof. We state the two sign properties
-that the data show instead.
+comparison is with the estimate, so this is evidence, not a proof.
+For the cubic lattice He \cite{he2026} obtains an upper bound from periodic transfer layers, through
+Csikv\'ari's inequality $\mathrm{pm}(H) \le \mathrm{pm}(G)^2$ for the numbers of perfect matchings of
+a bipartite graph $G$ and a $2$-lift $H$ of it. The inequality fails without bipartiteness: the
+hexagon is a $2$-lift of the triangle and has two perfect matchings, the triangle none.
+We state the two sign properties that the data show instead.
 
 \begin{conjecture}\label{conj:Linf}
 Let $a_0 = a_1 = 0$ and $a_k = \log\lambda_k$ for $k \ge 2$.
