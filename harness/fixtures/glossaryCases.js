@@ -57,6 +57,8 @@ const REJECTED = [
   { term: '`domino-rectangle-float`', phrase: 'domino-rectangle-number', tree: inFile('spec/README.md', 'See `domino-rectangle-number`.') },
   { term: 'wide prime', phrase: '61-bit prime', tree: inFile(NOTEBOOK, 'It counts modulo 61-bit primes.') },
   { term: 'wide prime', phrase: '61-bit prime', tree: inFile('CITATION.cff', 'abstract: counted modulo 61-bit primes') },
+  { term: 'wide prime', phrase: '61-bit prime', tree: inFile('.zenodo.json', '{ "description": "counted modulo 61-bit primes" }') },
+  { term: 'wide prime', phrase: '61-bit prime', tree: inFile('docs/release/zenodo.json', '{ "description": "counted modulo 61-bit primes" }') },
   { term: 'wide prime', phrase: 'big prime', tree: inFile('rust/core/src/a.rs', '// one big prime') },
   { term: 'wide prime', phrase: 'long prime', tree: inFile(NOTEBOOK, 'One long prime.') },
   { term: 'narrow prime', phrase: 'small prime', tree: inFile(NOTEBOOK, 'Two small primes.') },
@@ -81,7 +83,7 @@ const PASSING = [
   { name: 'the status column of a Claims section', tree: inFile(NOTEBOOK, '| claim | status | evidence | route |\n| --- | --- | --- | --- |\n| a | proved in Lean (for even h) | b | c |\n') },
   { name: 'the Surface switch and the plural menu item', tree: { ...inFile(TEMPLATE, '<button type="button" data-surface="torus">Torus</button>'), ...inMenu('Tori') } },
   { name: 'a sentence that a count matches an entry', tree: inFile(NOTEBOOK, 'The count for n = 9 matches OEIS A004003.') },
-  { name: 'the prime factors of a count', tree: inFile(NOTEBOOK, 'a(n) has small prime factors, one big prime divisor and an extra prime factor. It factors into small primes, b(n) factors into two small primes.') },
+  { name: 'the prime factors of a count', tree: inFile(NOTEBOOK, 'a(n) has small prime factors, one big prime divisor and an extra prime factor. It factors into small primes, b(n) factors into two small primes, c(n) factors into 2 small primes.') },
   { name: 'the size of a wide prime in code', tree: inFile('rust/core/src/modular.rs', '// the largest 61-bit prime') },
   { name: 'words that only contain a phrase', tree: inFile(NOTEBOOK, 'Asking graphs, extra primed, all-latticed.') },
 ];

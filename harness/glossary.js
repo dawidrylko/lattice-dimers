@@ -203,7 +203,7 @@ function readTextSpots({ files }) {
 }
 
 function readDocumentSpots(tree) {
-  return readTextSpots(tree).filter(({ file, isPath }) => !isPath && /\.(md|html|tex|cff|txt)$|^\.zenodo\.json$/.test(file));
+  return readTextSpots(tree).filter(({ file, isPath }) => !isPath && /\.(md|html|tex|cff|txt)$|(^|\/)\.?zenodo\.json$/.test(file));
 }
 
 function readProseSpots({ files }) {
@@ -345,7 +345,7 @@ function buildPattern({ phrase, unless, notAfter }, isWhole) {
 
   const end = isPrefix ? '' : `s?(?![\\p{L}\\p{N}_])${unless ? `(?!${WORD_BREAK}(?:${unless}))` : ''}`;
 
-  const start = `(?<![\\p{L}\\p{N}_])${notAfter ? `(?<!\\b${notAfter}(?:${WORD_BREAK}\\p{L}+)?${WORD_BREAK})` : ''}`;
+  const start = `(?<![\\p{L}\\p{N}_])${notAfter ? `(?<!\\b${notAfter}(?:${WORD_BREAK}[\\p{L}\\p{N}]+)?${WORD_BREAK})` : ''}`;
 
   return new RegExp(`${start}${isPrefix ? words : words.replace(/s$/, '')}${end}`, 'giu');
 }
