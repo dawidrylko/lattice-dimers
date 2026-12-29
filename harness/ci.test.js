@@ -23,6 +23,9 @@ const GENERATOR_JOBS = ['rust', 'python', 'repository'];
 const PYTHON_JOB = 'python';
 const PYTEST = 'python -m pytest python/tests';
 const SITE_TEST_JOB = 'site-tests';
+const RELEASE_WORKFLOW = '.github/workflows/release-metadata.yml';
+const RELEASE_CHECK = 'node --test harness/metadata.test.js';
+const read = file => fs.readFileSync(path.join(ROOT, file), 'utf-8');
 const indent = line => line.length - line.trimStart().length;
 
 function readNeeds(job) {
@@ -234,6 +237,7 @@ test('Changes runs every job on push, schedule and dispatch, and on a pull reque
     [['python/lattice_dimers/core/modular.py'], ['python', 'benchmarks']],
     [['js/core/modular.js'], ['javascript', 'benchmarks', ...site, 'macos']],
     [['.github/workflows/pages.yml'], []],
+    [['.github/workflows/release-metadata.yml'], []],
     [['js/README.md'], []],
     [['rust/README.md'], []],
     [['python/README.md'], []],
@@ -352,7 +356,6 @@ test('CI runs every job on master after a merge and cancels only superseded pull
 });
 
 test('CI and the benchmark image pin the Rust of rust/Cargo.toml, and Dependabot leaves the CI pin alone, since the tags of dtolnay/rust-toolchain name Rust releases, some not out yet', () => {
-  const read = file => fs.readFileSync(path.join(ROOT, file), 'utf-8');
   const rustVersion = /^rust-version = "(\d+\.\d+)"$/m.exec(read('rust/Cargo.toml'));
   assert.ok(rustVersion, 'rust/Cargo.toml has no rust-version = "<major>.<minor>"');
   const release = new RegExp(`^${rustVersion[1].replace('.', '\\.')}\\.\\d+$`);
@@ -365,4 +368,51 @@ test('CI and the benchmark image pin the Rust of rust/Cargo.toml, and Dependabot
   const actions = /- package-ecosystem: "github-actions"\n([\s\S]*?)(?=\n  - package-ecosystem|$)/.exec(read('.github/dependabot.yml'));
   assert.ok(actions, '.github/dependabot.yml has no github-actions entry');
   assert.match(actions[1], /\n {4}ignore:\n(?: {6}- .*\n(?: {8}.*\n)*)*? {6}- dependency-name: "dtolnay\/rust-toolchain"/);
+});
+
+test('the release metadata workflow runs for the tags of both release lines alone, may only read, and passes the tag through the environment', () => {
+  const workflow = read(RELEASE_WORKFLOW);
+  const actions = text => [...text.matchAll(/uses: (\S+)/g)].map(match => match[1]);
+  const pinned = actions(read('.github/workflows/ci.yml'));
+  const [triggers] = workflow.match(/^on:\n(?: .*\n)+/m) ?? [];
+  const [step] = workflow.match(/^ {6}- run: .*\n(?: {8}.*\n?)*/m) ?? [];
+
+  assert.equal(triggers, 'on:\n  push:\n    tags: ["v*", "king-entropy-v*"]\n');
+  assert.deepEqual(workflow.match(/^ *permissions:.*\n(?: .*\n)*/gm), ['permissions:\n  contents: read\n']);
+  assert.doesNotMatch(workflow, /continue-on-error|^ *if:/m);
+  assert.equal(workflow.match(/\brun:/g).length, 1);
+  assert.equal(step.trimEnd(), `      - run: ${RELEASE_CHECK}\n        env:\n          RELEASE_TAG: \${{ github.ref_name }}`);
+  assert.deepEqual(actions(workflow).filter(action => !pinned.includes(action)), []);
+});
+
+test('the command of the release metadata workflow passes for the tag of the root metadata and fails for a tag of the other line, another version and a malformed tag', () => {
+  const [, command] = read(RELEASE_WORKFLOW).match(/^ {6}- run: (.*)$/m);
+  const [, tag] = read('.zenodo.json').match(/\/tree\/([^"]+)"/);
+  const other = tag.startsWith('king-entropy-') ? 'v1.2.0' : 'king-entropy-v1.1.0';
+  const statusOf = releaseTag => {
+    const { NODE_TEST_CONTEXT, ...environment } = process.env;
+
+    return spawnSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', command], { cwd: ROOT, env: { ...environment, RELEASE_TAG: releaseTag }, encoding: 'utf-8' }).status;
+  };
+
+  assert.deepEqual([tag, other, `${tag}9`, 'v1', '$(exit 0)'].map(statusOf), [0, 1, 1, 1, 1]);
+});
+
+test('both release instructions check the tag before they push it and wait for the workflow before they release it', () => {
+  for (const [file, tag, title] of [
+    ['docs/release/README.md', 'v1.2.0', 'v1.2.0'],
+    ['research/king-entropy/release/ZENODO.md', '<TAG>', 'king-entropy <VERSION>'],
+  ]) {
+    const blocks = [...read(file).matchAll(/^ {3}```bash\n([\s\S]*?)^ {3}```$/gm)].map(match => match[1].split('\n').map(line => line.trim()).filter(Boolean));
+    const push = blocks.find(lines => lines.some(line => line.startsWith('git push origin'))) ?? [];
+    const release = blocks.filter(lines => lines.some(line => line.startsWith('gh release create')));
+
+    assert.deepEqual(push.slice(0, 2), ['git diff --quiet <SHA> &&', `RELEASE_TAG=${tag} ${RELEASE_CHECK} &&`], file);
+    assert.ok(push[2]?.startsWith(`git tag -a ${tag} <SHA> -m "${title}`) && push[2].endsWith(' &&'), `${file}: ${push[2]}`);
+    assert.deepEqual(push.slice(3), [`git push origin ${tag} &&`, `gh run list --repo dawidrylko/lattice-dimers --workflow ${path.basename(RELEASE_WORKFLOW)} --branch ${tag} --commit <SHA>`], file);
+    assert.equal(release.length, 1, `${file} creates the release in ${release.length} blocks.`);
+    assert.equal(release[0].length, 2, file);
+    assert.equal(release[0][0], 'gh run watch <RUN> --repo dawidrylko/lattice-dimers --exit-status &&', file);
+    assert.ok(release[0][1].startsWith(`gh release create ${tag} `) && release[0][1].includes(` --title "${title}" `), `${file}: ${release[0][1]}`);
+  }
 });

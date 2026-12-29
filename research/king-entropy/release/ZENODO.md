@@ -196,16 +196,25 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
    ]
    ```
 4. Zenodo, GitHub settings: switch the toggle for `dawidrylko/lattice-dimers` on.
-5. Check out the merge commit of step 3 on master (`<SHA>`), then check, tag and release it, never as
-   latest. The `&&` stop the release when the working tree is not that commit or the check fails:
+5. Check out the merge commit of step 3 on master (`<SHA>`, in full), then check and tag it. The `&&` stop
+   the tag when the working tree is not that commit or the check fails. The last command lists the run
+   of [`release-metadata.yml`](../../../.github/workflows/release-metadata.yml) for the tag, `<RUN>`;
+   repeat it until the run is there:
    ```bash
    git diff --quiet <SHA> &&
    RELEASE_TAG=<TAG> node --test harness/metadata.test.js &&
    git tag -a <TAG> <SHA> -m "king-entropy <VERSION>: code, data and outputs of the king's graph entropy paper" &&
    git push origin <TAG> &&
+   gh run list --repo dawidrylko/lattice-dimers --workflow release-metadata.yml --branch <TAG> --commit <SHA>
+   ```
+   Release the tag, never as latest, and only through the wait for that run, which stops when the run
+   fails. The run cannot stop a release made without waiting, for example in the GitHub interface:
+   ```bash
+   gh run watch <RUN> --repo dawidrylko/lattice-dimers --exit-status &&
    gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "king-entropy <VERSION>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
    ```
-   `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
+   After a failed run make no release: delete the tag here and on GitHub, correct the metadata and
+   start again at step 3. `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
 6. Wait for the Zenodo record, check its title, creator, license, keywords and the three relations on
    the record page, and write down its version DOI `<DOI_SOFT>` (cite the version, not the concept
    DOI). The tagged snapshot still carries the placeholders below; that is expected.
