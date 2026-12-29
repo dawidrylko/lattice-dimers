@@ -22,7 +22,7 @@ Entries of the [OEIS](https://oeis.org/) this repository has contributed to. Eac
 
 Lines of these entries that say "Conjecture" or "conjectured", with the route that would turn each into a proved line. The OEIS takes a proof in a comment or a link to one, so a proof needs no Lean. Lean suits a finite combinatorial statement whose hand proof is easy to get wrong, and an asymptotic statement goes into a written proof. The line on the OEIS changes only after the proof is merged here and a reviewer in a fresh context has tried to refute it. The README of each entry lists every statement of the entry, conjecture or not, with its status in its Claims section.
 
-| entry | line | route | state on 2 December 2026 |
+| entry | line | route | state |
 | --- | --- | --- | --- |
 | [A401673](A401673/) | $T(n, n^2) = 1$ and $T(n, n^2 - 1) = n^2 (n + 1)$ | Lean, [`A401673.lean`](../research/formal/A401673.lean) (#186) | proved; the two `%F` lines say so since the edit approved 2 December 2026, revision #12 |
 | [A399633](A399633/) | $a(n) \sim 2 \cdot \mathrm{A247548}^{2n^2}$ | written proof: [The four Pfaffians](../notes/triangular-lattice/03-tori.md#the-four-pfaffians) and [The asymptotic](../notes/triangular-lattice/03-tori.md#the-asymptotic) | proved on 29 December 2026; the published `%F` line still says "Conjecture" |
