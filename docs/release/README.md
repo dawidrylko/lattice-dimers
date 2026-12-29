@@ -1,6 +1,6 @@
 # Zenodo metadata and the solver release
 
-The repository has two release lines, and Zenodo archives every GitHub release of both as a new version under one concept DOI, 10.5281/zenodo.23686292. It reads the metadata from the root [`.zenodo.json`](../../.zenodo.json) of the released tag, under that name only; [`CITATION.cff`](../../CITATION.cff) counts only when a tag has no such file. A wrong file therefore archives a release under the other line's title.
+The repository has two release lines, and Zenodo archives every GitHub release of both. By the code of its [GitHub integration](https://github.com/inveniosoftware/invenio-rdm-records/blob/master/invenio_rdm_records/services/vcs/release.py) each later release becomes a new version under the concept DOI of the first one, 10.5281/zenodo.23686292. This is expected and not observed: on 29 December 2026 `king-entropy-v1.0.0` is the only archived release, and no solver release has gone through the integration. Zenodo [reads the metadata](https://github.com/zenodo/zenodo-rdm/blob/master/site/zenodo_rdm/vcs/release.py) from the root [`.zenodo.json`](../../.zenodo.json) of the released tag, under that name only; [`CITATION.cff`](../../CITATION.cff) counts only when a tag has no such file. A wrong file therefore archives a release under the other line's title.
 
 | release line | tags | metadata | instructions |
 | --- | --- | --- | --- |
@@ -31,4 +31,4 @@ The commands name `v1.2.0`; a later release replaces the number everywhere, in `
    git push origin v1.2.0 &&
    gh release create v1.2.0 --repo dawidrylko/lattice-dimers --verify-tag --latest --title "v1.2.0" --generate-notes --notes-start-tag v1.1.0
    ```
-6. Wait for the Zenodo record and check its title, creator, license, keywords, version and the link to the tag. A mistake in them is corrected by editing the metadata of the record on Zenodo and in `zenodo.json`; it needs no new tag. The papers and the README cite the version DOI of the king-entropy archive, which the new version does not change.
+6. Wait for the Zenodo record and check its title, creator, license, keywords, version and the link to the tag. A mistake in them is corrected by editing the metadata of the record on Zenodo and in `zenodo.json`; it needs no new tag. The record of `king-entropy-v1.0.0` got its ORCID iD that way on 27 October 2026, without a new version. The papers and the README cite the version DOI of the king-entropy archive, which the new version does not change.

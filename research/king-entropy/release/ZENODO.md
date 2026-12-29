@@ -9,9 +9,10 @@ integration from the release `king-entropy-v1.0.0` with the metadata in the root
 record, which its later versions share, is 10.5281/zenodo.23686292.
 
 Zenodo applies the root `.zenodo.json` of the released tag to every release of the repository while
-the toggle is on, ahead of `CITATION.cff`. The toggle stays on after this release. Zenodo files
-every later release of the repository as a new version under the same concept DOI, so a solver
-release (`v1.2.0` and later) becomes the newest version of the king-entropy record. Each release
+the toggle is on, ahead of `CITATION.cff`. The toggle stays on after this release. By the code of
+its GitHub integration Zenodo files every later release of the repository as a new version under the
+same concept DOI, so a solver release (`v1.2.0` and later) is expected to become the newest version
+of the king-entropy record; until a second release is archived this is not observed. Each release
 line therefore keeps its own metadata, king-entropy in [`zenodo.json`](zenodo.json) beside this file
 and the solvers in [`docs/release/zenodo.json`](../../../docs/release/zenodo.json), and the root
 file is a copy of one of them, which at a tag must be the file of the line being released;
@@ -81,7 +82,10 @@ Description:
 
 ## Release runbook
 
-`<TAG>` stands for the tag of the release being made, `king-entropy-v1.0.0` for the first one.
+`<TAG>` stands for the tag of the release being made and `<VERSION>` for its version,
+`king-entropy-v1.0.0` and `v1.0.0` for the first one. Steps 1, 2, 4, 7 and 9 are written for that
+first release: they create the preprints, switch the toggle on and fill in the DOIs of
+`king-entropy-v1.0.0`, so do not follow them as they stand for a later release.
 `<DOI_PAPER>`, `<DOI_LNOTE>` and `<DOI_SOFT>` stand for bare DOIs of the form `10.5281/zenodo.N`;
 the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
 
@@ -197,9 +201,9 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
    ```bash
    git diff --quiet <SHA> &&
    RELEASE_TAG=<TAG> node --test harness/metadata.test.js &&
-   git tag -a <TAG> <SHA> -m "<TAG>: code, data and outputs of the king's graph entropy paper" &&
+   git tag -a <TAG> <SHA> -m "king-entropy <VERSION>: code, data and outputs of the king's graph entropy paper" &&
    git push origin <TAG> &&
-   gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "<TAG>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
+   gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "king-entropy <VERSION>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
    ```
    `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
 6. Wait for the Zenodo record, check its title, creator, license, keywords and the three relations on

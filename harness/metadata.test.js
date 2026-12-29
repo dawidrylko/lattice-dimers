@@ -32,7 +32,18 @@ function readCitation() {
     .join(' ');
   const keywords = block('keywords').map(line => line.replace(/^\s*- /, '').replace(/^"|"$/g, ''));
 
-  return { title, abstract, keywords };
+  const authors = block('authors')
+    .join('\n')
+    .split(/^ {2}- /m)
+    .slice(1)
+    .map(author => {
+      const field = key => (author.match(new RegExp(`^ *${key}: (.*)$`, 'm')) ?? [])[1];
+
+      return { name: `${field('family-names')}, ${field('given-names')}`, orcid: field('orcid')?.replace('https://orcid.org/', '') };
+    });
+  const license = (lines.find(line => line.startsWith('license: ')) ?? '').slice('license: '.length);
+
+  return { title, abstract, keywords, authors, license };
 }
 
 function readReadmeAbstract() {
@@ -381,6 +392,21 @@ function checkZenodo({ root, contents, versions }, releaseTag) {
   return errors;
 }
 
+function checkZenodoCredits(contents, { authors, license }) {
+  return RELEASE_LINES.flatMap(({ name, file }) => {
+    const metadata = JSON.parse(contents[name]);
+    const creators = metadata.creators ?? [];
+
+    return [
+      ['names of the creators', creators.map(creator => creator.name).join('; '), authors.map(author => author.name).join('; ')],
+      ['ORCID iDs of the creators', creators.map(creator => creator.orcid).join('; '), authors.map(author => author.orcid).join('; ')],
+      ['license', metadata.license, license],
+    ]
+      .filter(([, actual, expected]) => !expected || actual !== expected)
+      .map(([field, actual, expected]) => `The ${field} in ${file}: ${actual}; in CITATION.cff: ${expected}.`);
+  });
+}
+
 function runCheck(name, check) {
   test(name, () => {
     assert.deepEqual(check(), []);
@@ -431,4 +457,31 @@ test('the Zenodo check accepts each release with its own metadata and refuses th
     assert.equal(errors.length, expected.length, errors.join('\n') || `No error for ${releaseTag}.`);
     expected.forEach((pattern, index) => assert.match(errors[index], pattern));
   }
+});
+
+runCheck('the creators and license of the Zenodo metadata against CITATION.cff', () => checkZenodoCredits(readZenodo().contents, readCitation()));
+
+test('the credits check names each field of each release line that differs from CITATION.cff', () => {
+  const { contents } = readZenodo();
+  const citation = readCitation();
+
+  for (const { name, file } of RELEASE_LINES) {
+    const metadata = JSON.parse(contents[name]);
+    const [creator] = metadata.creators;
+    const cases = [
+      [{ creators: [{ ...creator, name: 'Other, Name' }] }, 'names of the creators'],
+      [{ creators: [{ ...creator, orcid: '0000-0000-0000-0000' }] }, 'ORCID iDs of the creators'],
+      [{ creators: [{ name: creator.name }] }, 'ORCID iDs of the creators'],
+      [{ license: 'CC-BY-4.0' }, 'license'],
+    ];
+
+    for (const [change, field] of cases) {
+      const errors = checkZenodoCredits({ ...contents, [name]: JSON.stringify({ ...metadata, ...change }) }, citation);
+
+      assert.equal(errors.length, 1, errors.join('\n') || `No error for the ${field} of ${file}.`);
+      assert.ok(errors[0].startsWith(`The ${field} in ${file}: `), errors[0]);
+    }
+  }
+
+  assert.equal(checkZenodoCredits(contents, { authors: [], license: '' }).length, 3 * RELEASE_LINES.length);
 });
