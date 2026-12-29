@@ -102,8 +102,16 @@ function checkAuthors(where, authorText, record) {
   }
 
   const expected = record.authors.map(({ given, family }) => [...initials(given), family].join(' '));
+  const names = authorText.split(/, | and /);
+  const matches = expected.every((name, index) => {
+    const { family } = record.authors[index];
+    const start = name.slice(0, name.length - family.length + 1);
+    const inCapitals = family === family.toUpperCase();
 
-  return authorText.split(/, | and /).join('|') === expected.join('|')
+    return names[index] === name || (inCapitals && names[index]?.startsWith(start) && names[index].toUpperCase() === name.toUpperCase());
+  });
+
+  return matches && names.length === expected.length
     ? []
     : [`${where} names the authors "${authorText}"; the DOI record has ${expected.join(', ')}.`];
 }
@@ -300,7 +308,7 @@ function updateSnapshot() {
   console.log(`harness/references.json: ${dois.length} DOI records from doi.org`);
 }
 
-module.exports = { CITATION, checkAdjacent, checkConsistency, checkFile, checkSnapshot, listReferenceFiles, readSnapshot, splitNote, stripCode };
+module.exports = { CITATION, checkAdjacent, checkAuthors, checkConsistency, checkFile, checkSnapshot, listReferenceFiles, readSnapshot, splitNote, stripCode };
 
 if (require.main === module) {
   if (process.argv[2] !== '--update') {

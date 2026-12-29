@@ -33,6 +33,25 @@
     "page": "198-231",
     "year": 2000
   },
+  "10.1007/s00220-007-0302-7": {
+    "type": "journal-article",
+    "authors": [
+      {
+        "given": "David",
+        "family": "Cimasoni"
+      },
+      {
+        "given": "Nicolai",
+        "family": "Reshetikhin"
+      }
+    ],
+    "title": "Dimers on Surface Graphs and Spin Structures. I",
+    "container": "Communications in Mathematical Physics",
+    "volume": "275",
+    "issue": "1",
+    "page": "187-208",
+    "year": 2007
+  },
   "10.1007/s00493-008-2150-2": {
     "type": "journal-article",
     "authors": [
@@ -62,6 +81,21 @@
     "issue": "12",
     "page": "1209-1225",
     "year": 1961
+  },
+  "10.1016/j.tcs.2004.03.020": {
+    "type": "journal-article",
+    "authors": [
+      {
+        "given": "Eric",
+        "family": "Rémila"
+      }
+    ],
+    "title": "The lattice structure of the set of domino tilings of a polygon",
+    "container": "Theoretical Computer Science",
+    "volume": "322",
+    "issue": "2",
+    "page": "409-422",
+    "year": 2004
   },
   "10.1016/s0304-0208(08)73644-2": {
     "type": "book-chapter",
@@ -162,6 +196,21 @@
     "number": "144504",
     "year": 2006
   },
+  "10.1142/s0217979206036478": {
+    "type": "journal-article",
+    "authors": [
+      {
+        "given": "F. Y.",
+        "family": "WU"
+      }
+    ],
+    "title": "DIMERS ON TWO-DIMENSIONAL LATTICES",
+    "container": "International Journal of Modern Physics B",
+    "volume": "20",
+    "issue": "32",
+    "page": "5357-5371",
+    "year": 2006
+  },
   "10.37236/888": {
     "type": "journal-article",
     "authors": [
@@ -202,20 +251,5 @@
     ],
     "title": "Log-convexity of strip dimer counts on the king's graph",
     "year": 2026
-  },
-  "10.1016/j.tcs.2004.03.020": {
-    "type": "journal-article",
-    "authors": [
-      {
-        "given": "Eric",
-        "family": "Rémila"
-      }
-    ],
-    "title": "The lattice structure of the set of domino tilings of a polygon",
-    "container": "Theoretical Computer Science",
-    "volume": "322",
-    "issue": "2",
-    "page": "409-422",
-    "year": 2004
   }
 }
