@@ -7,30 +7,33 @@ const GLOSSARY = 'docs/glossary.md';
 const DEFAULT_SCOPES = ['text'];
 
 const NARROWED = [
-  { term: 'domino, dominoes', phrase: 'Straight', scopes: ['switch'] },
-  { term: 'triangular lattice', phrase: 'Triangular', scopes: ['menu'] },
-  { term: 'cylinder, cylinders', phrase: 'Tori and cylinders', scopes: ['title', 'menu', 'switch'] },
-  { term: 'torus, tori', phrase: 'Torus', scopes: ['menu'] },
-  { term: 'torus, tori', phrase: 'torus.html', scopes: ['page'] },
-  { term: 'twisted', phrase: 'twisted', scopes: ['prose'] },
-  { term: 'notebook title', phrase: 'The triangular lattice on tori', scopes: ['title'] },
-  { term: 'notebook title', phrase: 'Dominoes on cylinders', scopes: ['title'] },
-  { term: 'notebook skeleton', phrase: 'How the counts are made', scopes: ['heading'] },
-  { term: 'checked against column', phrase: 'status', scopes: ['column'] },
-  { term: 'OEIS entries section', phrase: 'Related entries', scopes: ['heading'] },
-  { term: 'OEIS entries section', phrase: 'OEIS', scopes: ['heading'] },
-  { term: 'menu heading', phrase: 'Diagonal pieces', scopes: ['menu'] },
-  { term: 'Gallery, Benchmarks', phrase: 'Benchmark', scopes: ['switch'] },
-  { term: 'Count switch', phrase: 'Diagonal pieces', scopes: ['switch'] },
-  { term: 'Count switch', phrase: 'Any number', scopes: ['switch'] },
-  { term: 'Count switch', phrase: 'Each number', scopes: ['switch'] },
-  { term: 'Rectangles, Cylinders, Tori', phrase: 'Square', scopes: ['menu'] },
-  { term: 'Rectangles, Cylinders, Tori', phrase: 'Board', scopes: ['menu'] },
-  { term: 'Rectangles, Cylinders, Tori', phrase: 'rectangle.html', scopes: ['page'] },
-  { term: 'Rectangles, Cylinders, Tori', phrase: 'cylinder.html', scopes: ['page'] },
-  { term: 'Rectangles, Cylinders, Tori', phrase: 'torus.html', scopes: ['page'] },
-  { term: 'algorithm', phrase: 'tiling', scopes: ['id'] },
-  { term: 'algorithm', phrase: 'periodic', scopes: ['id'] },
+  { term: 'domino, dominoes', phrase: 'Straight', scopes: ['switch'], reason: 'avoided as the name of a kind of tiling; a straight piece keeps the word' },
+  { term: 'triangular lattice', phrase: 'Triangular', scopes: ['menu'], reason: 'avoided alone as a menu label' },
+  { term: 'cylinder, cylinders', phrase: 'Tori and cylinders', scopes: ['title', 'menu', 'switch'], reason: 'avoided as the name of a notebook or a tab; a section on both surfaces may name both' },
+  { term: 'torus, tori', phrase: 'Torus', scopes: ['menu'], reason: 'avoided as a menu label; the Surface switch names one torus' },
+  { term: 'torus, tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
+  { term: 'twisted', phrase: 'twisted', scopes: ['prose'], unless: 'cuts?|swaps?', reason: 'avoided in the prose of the notebooks and the site; the code and the research notes use it, and a twisted cut or swap is a term of its own' },
+  { term: 'notebook title', phrase: 'The triangular lattice on tori', scopes: ['title'], reason: 'avoided as a title; a sentence may say it' },
+  { term: 'notebook title', phrase: 'Dominoes on cylinders', scopes: ['title'], reason: 'avoided as a title; a benchmark table has this name' },
+  { term: 'notebook skeleton', phrase: 'How the counts are made', scopes: ['heading'], reason: 'avoided as a section' },
+  { term: 'checked against column', phrase: 'status', scopes: ['column'], reason: 'avoided as the header of a result table' },
+  { term: 'checked against column', phrase: 'matches OEIS', scopes: ['cell'], reason: 'avoided as the value of a column; a sentence may say that a count matches OEIS A004003' },
+  { term: 'OEIS entries section', phrase: 'Related entries', scopes: ['heading'], reason: 'avoided as a heading' },
+  { term: 'OEIS entries section', phrase: 'OEIS', scopes: ['heading'], reason: 'avoided alone as a heading' },
+  { term: 'menu heading', phrase: 'Diagonal pieces', scopes: ['menu'], reason: 'avoided as an item of a menu' },
+  { term: 'Gallery, Benchmarks', phrase: 'Benchmark', scopes: ['switch'], reason: 'avoided as the label of the tab' },
+  { term: 'Count switch', phrase: 'Diagonal pieces', scopes: ['switch'], reason: 'avoided as the label of the switch' },
+  { term: 'Count switch', phrase: 'Any number', scopes: ['switch', 'menu'], reason: 'avoided as a label, which the menus repeat' },
+  { term: 'Count switch', phrase: 'Each number', scopes: ['switch', 'menu'], reason: 'avoided as a label, which the menus repeat' },
+  { term: 'Rectangles, Cylinders, Tori', phrase: 'Square', scopes: ['menu'], reason: 'avoided for the Rectangles item' },
+  { term: 'Rectangles, Cylinders, Tori', phrase: 'Board', scopes: ['menu'], reason: 'avoided for the Rectangles item' },
+  { term: 'Rectangles, Cylinders, Tori', phrase: 'rectangle.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
+  { term: 'Rectangles, Cylinders, Tori', phrase: 'cylinder.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
+  { term: 'Rectangles, Cylinders, Tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
+  { term: 'algorithm', phrase: 'tiling', scopes: ['id'], reason: 'avoided in names; js/tilingRenderer.js and identifiers of the code have it, so only ids are read' },
+  { term: 'algorithm', phrase: 'periodic', scopes: ['id', 'program'], reason: 'avoided in names; comments use the word' },
+  { term: 'wide prime', phrase: 'big prime', scopes: ['text'], unless: 'factor|divisor', reason: 'a big prime factor is no wide prime' },
+  { term: 'narrow prime', phrase: 'small prime', scopes: ['text'], unless: 'factor|divisor', reason: 'a small prime factor is no narrow prime' },
 ];
 
 const LEFT_OUT = [
@@ -39,7 +42,9 @@ const LEFT_OUT = [
   { term: 'crossing sign', phrase: 'crossing sign', reason: 'the right name of the other sign; only the meaning tells the two apart' },
   { term: 'crossing sign', phrase: 'crossing', reason: 'the name of a field, which the cell explains' },
   { term: 'algorithm', phrase: 'js/renderer/cylinderTorus.js', reason: 'an example of a name without the avoided words' },
-  { term: 'algorithm', phrase: 'js/tilingRenderer.js', reason: 'an example, and a file name with tiling in it, so file names and identifiers are left out' },
+  { term: 'algorithm', phrase: 'js/tilingRenderer.js', reason: 'an example, not a phrase' },
+  { term: 'implementation', phrase: 'reference implementation', reason: 'right for a program outside this repository' },
+  { term: 'editor rule', phrase: 'style check', reason: 'right for a check of code style' },
   { term: '`Check`', phrase: 'the CI job', reason: 'right with the name of a job after it' },
   { term: 'copied count', phrase: 'known count', reason: 'the right name of a count a solver here checks' },
   { term: 'time of the count', phrase: 'wall-clock time', reason: 'the right name of the time of a whole process' },
@@ -52,12 +57,21 @@ const LEFT_OUT = [
 ];
 
 const UNQUOTED = [
-  { term: 'notebook content', reason: 'describes a layout; harness/notebookContent.test.js checks it' },
-  { term: 'Claims section', reason: 'describes a file' },
-  { term: 'claim status', reason: 'the status column takes only the words of the meaning cell, which checkClaimStatuses enforces' },
-  { term: 'reduction', reason: 'both words depend on what the theorem assumes' },
-  { term: 'menu group', reason: 'describes a link' },
+  { term: 'notebook', text: 'the method note was split into the notebooks on 2026-11-05', reason: 'history' },
+  { term: 'notebook title', text: 'an OEIS number in a title', reason: 'site/test/site.test.js checks the titles' },
+  { term: 'notebook content', text: 'a chart only where two things are compared', reason: 'harness/notebookContent.test.js requires the chart' },
+  { term: 'notebook content', text: 'a formula of a solver left inline', reason: 'harness/notebookContent.test.js requires the math block' },
+  { term: 'Claims section', text: 'claim register as a separate file', reason: 'describes a file' },
+  { term: 'claim status', text: 'observed', reason: 'checkClaimStatuses takes only the words of the meaning cell' },
+  { term: 'claim status', text: 'verified', reason: 'checkClaimStatuses takes only the words of the meaning cell' },
+  { term: 'claim status', text: 'conjectured as a status', reason: 'checkClaimStatuses takes only the words of the meaning cell' },
+  { term: 'reduction', text: 'conditional proof for a theorem with free hypotheses', reason: 'depends on what the theorem assumes' },
+  { term: 'reduction', text: 'open step for a hypothesis', reason: 'depends on what the theorem assumes' },
+  { term: 'menu group', text: 'a link on the group label itself', reason: 'describes a link' },
+  { term: 'algorithm', text: 'a name per language', reason: 'harness/portCheck.js compares the ids with the files of each language' },
 ];
+
+const EXPLANATION = /^(also|as|except|since|where|which) /;
 
 const EXCLUDED = [
   { pattern: /^docs\/glossary\.md$/, reason: 'the glossary quotes every avoided phrase' },
@@ -68,16 +82,18 @@ const EXCLUDED = [
   { pattern: /^oeis\/A\d{6}\/(A\d{6}|b\d{6})\.txt$/, reason: 'texts quoted as they stand on the OEIS' },
   { pattern: /^oeis\/editorRules\.js$/, reason: 'quotes OEIS texts and the titles of linked pages' },
   { pattern: /^benchmarks\/results\//, reason: 'recorded output' },
-  { pattern: /^research\/king-entropy\/(data|logs|out|rerun|replication\/out)\//, reason: 'recorded output' },
+  { pattern: /^research\/king-entropy\/(data|logs|out|replication\/out)\//, reason: 'recorded output' },
+  { pattern: /^research\/king-entropy\/rerun\/(?!.*\.(md|sh)$)/, reason: 'recorded output; the reports and the script beside it are read' },
   { pattern: /^research\/crossing-polynomial\/out\//, reason: 'recorded output' },
 ];
 
 const ACCEPTED = [
-  { file: 'research/king-entropy/src/cw.py', phrase: 'king lattice', reason: 'printed into out/out_cw.txt, which keeps it until the output is recomputed' },
-  { file: 'notes/triangular-lattice/03-tori.md', phrase: 'extra prime', reason: 'waits for the next edit of the notebook' },
+  { file: 'research/king-entropy/src/cw.py', phrase: 'king lattice', match: 'Every reflection line of the king lattice', reason: 'printed into out/out_cw.txt, which keeps it until the output is recomputed' },
+  { file: 'notes/triangular-lattice/03-tori.md', phrase: 'extra prime', match: 'both check every result against an extra prime', reason: 'waits for the next edit of the notebook' },
 ];
 
-const COMMENT_BREAK = '(?:\\s+|[ \\t]*\\n[ \\t]*(?:\\*|\\/\\/[/!]?|#|--|%|>)[ \\t]*)';
+const SWITCH_ATTRIBUTES = ['data-tab=', 'data-pieces=', 'data-surface=', 'data-count=', 'class="label"'];
+const WORD_BREAK = '(?:[-~]|\\s+|[ \\t]*\\n[ \\t]*(?:\\*|\\/\\/[/!]?|#|--|%|>)[ \\t]*)';
 const blank = text => text.replace(/[^\n]/g, ' ');
 const lineAt = (text, index) => text.slice(0, index).split('\n').length;
 const isMarkdown = file => file.endsWith('.md');
@@ -117,11 +133,19 @@ function readPhrases({ avoid }) {
   return [...avoid.matchAll(/"([^"]+)"|`([^`]+)`/g)].map(([, quoted, code]) => quoted ?? code);
 }
 
+function readUnquotedParts({ avoid }) {
+  return avoid
+    .replace(/"[^"]+"|`[^`]+`|\([^()]*\)/g, quoted => quoted.replace(/[,;]/g, ' '))
+    .split(/[,;] /)
+    .map(part => part.trim())
+    .filter(part => part && !/["`]/.test(part) && !EXPLANATION.test(part));
+}
+
 function listRules(glossary) {
   return readRows(glossary).flatMap(row =>
     readPhrases(row)
       .filter(phrase => !findEntry(LEFT_OUT, row.term, phrase))
-      .map(phrase => ({ term: row.term, phrase, scopes: findEntry(NARROWED, row.term, phrase)?.scopes ?? DEFAULT_SCOPES })),
+      .map(phrase => ({ scopes: DEFAULT_SCOPES, ...findEntry(NARROWED, row.term, phrase), term: row.term, phrase })),
   );
 }
 
@@ -134,15 +158,19 @@ function checkDecisions(glossary) {
   const doubled = NARROWED.filter(({ term, phrase }) => findEntry(LEFT_OUT, term, phrase)).map(
     ({ term, phrase }) => `harness/glossary.js both narrows and leaves out "${phrase}" of "${term}".`,
   );
-  const unquoted = rows.filter(row => row.avoid && !readPhrases(row).length).map(({ term }) => term);
-  const unread = unquoted
-    .filter(term => !UNQUOTED.some(entry => entry.term === term))
-    .map(term => `The avoid cell of "${term}" quotes no phrase, so the check cannot read it: quote the phrase or list the row in UNQUOTED of harness/glossary.js.`);
-  const quoted = UNQUOTED.filter(({ term }) => !unquoted.includes(term)).map(
-    ({ term }) => `UNQUOTED of harness/glossary.js lists "${term}", whose avoid cell is empty, gone or quotes a phrase.`,
+  const silent = [...NARROWED, ...LEFT_OUT, ...UNQUOTED, ...EXCLUDED, ...ACCEPTED]
+    .filter(({ reason }) => !reason)
+    .map(({ term, phrase, text, pattern }) => `harness/glossary.js gives no reason for "${phrase ?? text ?? pattern}"${term ? ` of "${term}"` : ''}.`);
+  const parts = rows.flatMap(row => readUnquotedParts(row).map(text => ({ term: row.term, text })));
+  const same = (a, b) => a.term === b.term && a.text === b.text;
+  const unread = parts
+    .filter(part => !UNQUOTED.some(entry => same(entry, part)))
+    .map(({ term, text }) => `The avoid cell of "${term}" has "${text}", which quotes no phrase: quote it or list it in UNQUOTED of harness/glossary.js.`);
+  const gone = UNQUOTED.filter(entry => !parts.some(part => same(entry, part))).map(
+    ({ term, text }) => `UNQUOTED of harness/glossary.js lists "${text}" of "${term}", which its avoid cell does not have.`,
   );
 
-  return [...stale, ...doubled, ...unread, ...quoted];
+  return [...stale, ...doubled, ...silent, ...unread, ...gone];
 }
 
 function dropQuotations(file, text) {
@@ -152,10 +180,16 @@ function dropQuotations(file, text) {
     return linkless;
   }
 
-  return linkless.replace(/^## References\n[\s\S]*?(?=^## |(?![\s\S]))/gm, section => section.replace(/^\d+\. .*$/gm, blank));
+  return linkless.replace(/^## References\n[\s\S]*?(?=^## |(?![\s\S]))/gm, blank).replace(/^\*\*References[\s\S]*?(?=\n\n|(?![\s\S]))/gm, blank);
 }
 
-const dropFences = text => text.replace(/^```[\s\S]*?^```$/gm, blank);
+const dropFences = text => text.replace(/^```[\s\S]*?^```[ \t]*$/gm, blank);
+
+function keepLabels(tag) {
+  const labels = [...tag.matchAll(/\b(?:title|aria-label)="([^"]*)"/g)].map(match => ({ start: match.index + match[0].length - 1 - match[1].length, value: match[1] }));
+
+  return labels.reduce((text, { start, value }) => text.slice(0, start) + value + text.slice(start + value.length), blank(tag));
+}
 
 function readTextSpots({ files }) {
   return Object.entries(files).flatMap(([file, text]) => [
@@ -172,7 +206,7 @@ function readProseSpots({ files }) {
     }
 
     if (file.startsWith('site/') && file.endsWith('.html')) {
-      return [{ file, text: text.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, blank).replace(/<[^>]*>/g, blank) }];
+      return [{ file, text: text.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, blank).replace(/<[^>]*>/g, keepLabels) }];
     }
 
     return [];
@@ -200,12 +234,40 @@ function readTitleSpots(tree) {
   return readHeadingSpots(tree).filter(({ file, level }) => file.startsWith('notes/') && level === 1);
 }
 
+function readHeader(text, start) {
+  let depth = 0;
+
+  for (let at = start; at < text.length; at++) {
+    depth += { '[': 1, ']': -1 }[text[at]] ?? 0;
+
+    if (!depth) {
+      return text.slice(start, at + 1);
+    }
+  }
+
+  return text.slice(start);
+}
+
+function readLiterals(code) {
+  return [...code.matchAll(/(['"`])(.*?)\1/g)].map(match => ({ value: match[2], index: match.index }));
+}
+
 function readColumnSpots({ files }) {
   return Object.entries(files)
     .filter(([file]) => isNotebook(file))
     .flatMap(([file, text]) =>
-      [...text.matchAll(/\btable\(\s*\[([^\]]*)\]/g)].flatMap(call =>
-        [...call[1].matchAll(/(['"`])(.*?)\1/g)].map(([, , header]) => ({ file, text: header, line: lineAt(text, call.index) })),
+      [...text.matchAll(/\btable\(\s*(?=\[)/g)].flatMap(call =>
+        readLiterals(readHeader(text, call.index + call[0].length)).map(({ value }) => ({ file, text: value, line: lineAt(text, call.index) })),
+      ),
+    );
+}
+
+function readCellSpots({ files }) {
+  return Object.entries(files)
+    .filter(([file]) => isNotebook(file))
+    .flatMap(([file, text]) =>
+      [...text.matchAll(/^```js run\n([\s\S]*?)^```/gm)].flatMap(cell =>
+        readLiterals(cell[0].replace(/^```js run/, blank)).map(({ value, index }) => ({ file, text: value, line: lineAt(text, cell.index + index) })),
       ),
     );
 }
@@ -214,16 +276,20 @@ function readSwitchSpots({ files }) {
   return Object.entries(files)
     .filter(([file]) => file.startsWith('site/') && file.endsWith('.html'))
     .flatMap(([file, text]) =>
-      [...text.matchAll(/<(a|button)\b[^>]*\bdata-(?:tab|pieces|surface|count)="[^"]*"[^>]*>([^<]*)<\/\1>/g)].map(match => ({
+      [...text.matchAll(new RegExp(`<(a|button|span)\\b[^>]*\\b(${SWITCH_ATTRIBUTES.join('|')})[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map(match => ({
         file,
-        text: match[2].trim(),
+        attribute: match[2],
+        text: match[3].replace(/<[^>]*>/g, '').trim(),
         line: lineAt(text, match.index),
       })),
     );
 }
 
 function readMenuSpots({ nav }) {
-  return nav.flatMap(({ label, items = [] }) => [label, ...items.map(item => item.label)]).map(text => ({ file: 'site/chrome.js', text, line: null }));
+  return nav
+    .flatMap(({ label, lead, items = [] }) => [label, lead, ...items.flatMap(item => [item.label, item.heading])])
+    .filter(Boolean)
+    .map(text => ({ file: 'site/chrome.js', text, line: null }));
 }
 
 function readPageSpots({ files, nav }) {
@@ -237,49 +303,62 @@ function readPageSpots({ files, nav }) {
   ];
 }
 
+function readProgramSpots({ files }) {
+  return Object.keys(files)
+    .filter(file => /\.(js|py|rs)$/.test(file))
+    .map(file => ({ file, text: path.basename(file).replace(/_/g, '-'), line: null }));
+}
+
 const SCOPES = {
   text: { read: readTextSpots, place: 'in the text' },
   prose: { read: readProseSpots, place: 'in the prose of a notebook or of the site' },
   title: { read: readTitleSpots, place: 'in the title of a note' },
   heading: { read: readSectionSpots, place: 'as a heading of a notebook', isWhole: true },
   column: { read: readColumnSpots, place: 'as a column of a notebook table', isWhole: true },
+  cell: { read: readCellSpots, place: 'as a value in a notebook cell', isWhole: true },
   switch: { read: readSwitchSpots, place: 'as the label of a tab or a switch', isWhole: true },
   menu: { read: readMenuSpots, place: 'as a label of the menu', isWhole: true },
   page: { read: readPageSpots, place: 'as the name of a page', isWhole: true },
   id: { read: ({ algorithms }) => algorithms.map(text => ({ file: 'spec/algorithms.json', text, line: null })), place: 'in the id of an algorithm' },
+  program: { read: readProgramSpots, place: 'in the name of a program' },
 };
 
-function buildPattern(phrase, isWhole) {
+function buildPattern({ phrase, unless }, isWhole) {
   const isPrefix = phrase.endsWith('*');
   const words = phrase
     .replace(/\*$/, '')
     .split(' ')
     .map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    .join(COMMENT_BREAK);
+    .join(WORD_BREAK);
 
   if (isWhole) {
     return new RegExp(`^${words}$`, 'gi');
   }
 
-  return new RegExp(`(?<![\\p{L}\\p{N}_])${words}${isPrefix ? '' : 's?(?![\\p{L}\\p{N}_])'}`, 'giu');
+  const end = isPrefix ? '' : `s?(?![\\p{L}\\p{N}_])${unless ? `(?!${WORD_BREAK}(?:${unless}))` : ''}`;
+
+  return new RegExp(`(?<![\\p{L}\\p{N}_])${isPrefix ? words : words.replace(/s$/, '')}${end}`, 'giu');
 }
 
 function findPhrases(tree, glossary) {
   const spots = Object.fromEntries(Object.entries(SCOPES).map(([scope, { read }]) => [scope, read(tree)]));
   const findings = new Map();
 
-  for (const { term, phrase, scopes } of listRules(glossary)) {
+  for (const rule of listRules(glossary)) {
+    const { term, phrase, scopes } = rule;
+
     for (const scope of scopes) {
       const { place, isWhole } = SCOPES[scope];
 
       for (const { file, text, line, isPath } of spots[scope]) {
-        for (const match of text.matchAll(buildPattern(phrase, isWhole))) {
+        for (const match of text.matchAll(buildPattern(rule, isWhole))) {
           const at = line === undefined ? lineAt(text, match.index) : line;
           const finding = {
             term,
             phrase,
             scope,
             file,
+            source: text.split('\n')[lineAt(text, match.index) - 1],
             message: `${file}${at ? `:${at}` : ''} has "${phrase}" ${isPath ? 'in its path' : place}; ${GLOSSARY} avoids it in the row "${term}".`,
           };
 
@@ -314,16 +393,19 @@ function checkClaimStatuses({ files }, glossary) {
 
   return Object.entries(files)
     .filter(([file]) => isMarkdown(file))
-    .flatMap(([file, text]) =>
-      [...text.matchAll(/^\| claim \| status \|.*\n\|[-| ]+\n((?:\|.*(?:\n|$))*)/gm)].flatMap(table =>
-        table[1]
-          .split('\n')
-          .filter(Boolean)
+    .flatMap(([file, text]) => {
+      const tables = [...text.matchAll(/^\|\s*claim\s*\|\s*status\s*\|.*\n\|[-:| ]+\n((?:\|.*(?:\n|$))+)/gim)];
+      const sections = [...text.matchAll(/^## Claims$/gm)];
+
+      return [
+        ...(tables.length < sections.length ? [`${file} has a section Claims without a table of the columns claim and status.`] : []),
+        ...tables
+          .flatMap(table => table[1].split('\n').filter(Boolean))
           .map(row => row.split(/(?<!\\)\|/)[2]?.trim() ?? '')
           .filter(status => !statuses.some(word => new RegExp(`^${word}(?![A-Za-z])`).test(status)))
           .map(status => `${file} has the claim status "${status}"; ${GLOSSARY} allows ${statuses.join(', ')}.`),
-      ),
-    );
+      ];
+    });
 }
 
 function readTree() {
@@ -352,13 +434,14 @@ function readTree() {
   };
 }
 
-const isAccepted = ({ file, phrase }) => ACCEPTED.some(entry => entry.file === file && entry.phrase === phrase);
+const isAccepted = ({ file, phrase, source }, accepted = ACCEPTED) => accepted.some(entry => entry.file === file && entry.phrase === phrase && source.includes(entry.match));
 
 module.exports = {
   ACCEPTED,
   GLOSSARY,
   ROOT_DIRECTORY,
   SCOPES,
+  SWITCH_ATTRIBUTES,
   checkClaimStatuses,
   checkDecisions,
   findPhrases,
