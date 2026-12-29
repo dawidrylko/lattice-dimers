@@ -5,8 +5,8 @@ usage: python3 src/lweight.py > out/out_lweight.txt
 Second table: asymmetric weights, x_dl on down-left and x_dr on down-right diagonals
 ((1, 0) is the triangular lattice up to reflection, where (L) fails from m = 5 on).
 
-x = 0 is the square lattice (symmetric transfer, (L) holds by Cauchy-Schwarz), x = 1 the king
-lattice, x -> infinity the two diagonal sublattices. Exact rational arithmetic (Fractions),
+x = 0 is the square lattice (symmetric transfer, (L) holds by Cauchy-Schwarz), x = 1 the king's
+graph, x -> infinity the two diagonal sublattices. Exact rational arithmetic (Fractions),
 free strips of width m <= 9, 2q <= 40. Same cell transfer as tmfast.step (state layout
 identical), with the two diagonal moves (offsets w-1 and w+1) weighted by x; checked
 against tmfast at x = 0 (lattice 'sq') and x = 1 (lattice 'king').

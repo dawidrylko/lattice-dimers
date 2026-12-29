@@ -28,7 +28,7 @@ The table lists each mathematical statement of this entry and of this README wit
 
 | claim | status | evidence | route |
 | --- | --- | --- | --- |
-| $a(n) = \mathrm{tr}(M_{2n}^{2n})$ for the transfer $M_{2n}$ of the cylinder of circumference 2n. | checked | terms a(0) to a(6) agree between two programs; a(7) and a(8) come from the modular program alone with one extra prime; terms up to n = 8 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | Lean: the transfer identity with a periodic boundary |
+| $a(n) = \mathrm{tr}(M_{2n}^{2n})$ for the transfer $M_{2n}$ of the cylinder of circumference 2n. | checked | terms a(0) to a(6) agree between two programs; a(7) and a(8) come from the modular program alone with one check prime; terms up to n = 8 agree with [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) | Lean: the transfer identity with a periodic boundary |
 | Conjecture: $a(n) \sim 2 \exp(4 s n^2)$. | estimated | $\log(a(8)/2)/256 - s = 4.5 \cdot 10^{-10}$ | stays open: the Pfaffian of the king's graph gives a signed count with the crossing sign, not the number of tilings |
 | Rotating or reflecting the columns keeps the count of a boundary set, so the generator runs one set per orbit. | checked | 2250 orbit runs on the 16 × 16 torus agree with the full run | written proof: a symmetry argument of a few lines |
 

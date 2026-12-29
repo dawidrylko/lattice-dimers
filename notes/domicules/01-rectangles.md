@@ -288,7 +288,7 @@ Every count on this page is checked in more than one independent way:
 - the PARI/GP programs run in CI against the same data;
 - unranking is checked against an enumeration of every tiling of the small boards, and every unranked tiling is checked for coverage;
 - the Markov chain is checked with chi-squared tests on $2 \times 2$ and $4 \times 4$;
-- the modular solver checks every result against an extra prime.
+- the modular solver checks every result against a check prime.
 
 The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests), the known values in [`spec/cases/`](../../spec/cases).
 
