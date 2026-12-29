@@ -374,14 +374,27 @@ test('the release metadata workflow runs for the tags of both release lines alon
   const workflow = read(RELEASE_WORKFLOW);
   const actions = text => [...text.matchAll(/uses: (\S+)/g)].map(match => match[1]);
   const pinned = actions(read('.github/workflows/ci.yml'));
-  const [triggers] = workflow.match(/^on:\n(?: .*\n)+/m) ?? [];
-  const [step] = workflow.match(/^ {6}- run: .*\n(?: {8}.*\n?)*/m) ?? [];
 
-  assert.equal(triggers, 'on:\n  push:\n    tags: ["v*", "king-entropy-v*"]\n');
-  assert.deepEqual(workflow.match(/^ *permissions:.*\n(?: .*\n)*/gm), ['permissions:\n  contents: read\n']);
-  assert.doesNotMatch(workflow, /continue-on-error|^ *if:/m);
-  assert.equal(workflow.match(/\brun:/g).length, 1);
-  assert.equal(step.trimEnd(), `      - run: ${RELEASE_CHECK}\n        env:\n          RELEASE_TAG: \${{ github.ref_name }}`);
+  assert.deepEqual(workflow.replace(/(uses: [^\s@]+)@\S+/g, '$1').split('\n').filter(Boolean), [
+    'name: Release metadata',
+    'on:',
+    '  push:',
+    '    tags: ["v*", "king-entropy-v*"]',
+    'permissions:',
+    '  contents: read',
+    'jobs:',
+    '  metadata:',
+    '    name: Metadata',
+    '    runs-on: ubuntu-latest',
+    '    steps:',
+    '      - uses: actions/checkout',
+    '      - uses: actions/setup-node',
+    '        with:',
+    '          node-version-file: js/.nvmrc',
+    `      - run: ${RELEASE_CHECK}`,
+    '        env:',
+    '          RELEASE_TAG: ${{ github.ref_name }}',
+  ]);
   assert.deepEqual(actions(workflow).filter(action => !pinned.includes(action)), []);
 });
 
@@ -399,8 +412,11 @@ test('the command of the release metadata workflow passes for the tag of the roo
 });
 
 test('both release instructions check the tag before they push it and wait for the workflow before they release it', () => {
+  const solverPage = 'docs/release/README.md';
+  const [, solverTag] = read(solverPage).match(/^ *git push origin (v\d+\.\d+\.\d+) &&$/m) ?? [];
+
   for (const [file, tag, title] of [
-    ['docs/release/README.md', 'v1.2.0', 'v1.2.0'],
+    [solverPage, solverTag, solverTag],
     ['research/king-entropy/release/ZENODO.md', '<TAG>', 'king-entropy <VERSION>'],
   ]) {
     const blocks = [...read(file).matchAll(/^ {3}```bash\n([\s\S]*?)^ {3}```$/gm)].map(match => match[1].split('\n').map(line => line.trim()).filter(Boolean));
@@ -411,6 +427,7 @@ test('both release instructions check the tag before they push it and wait for t
     assert.ok(push[2]?.startsWith(`git tag -a ${tag} <SHA> -m "${title}`) && push[2].endsWith(' &&'), `${file}: ${push[2]}`);
     assert.deepEqual(push.slice(3), [`git push origin ${tag} &&`, `gh run list --repo dawidrylko/lattice-dimers --workflow ${path.basename(RELEASE_WORKFLOW)} --branch ${tag} --commit <SHA>`], file);
     assert.equal(release.length, 1, `${file} creates the release in ${release.length} blocks.`);
+    assert.equal(read(file).match(/gh release create/g).length, 1, `${file} names the release command more than once.`);
     assert.equal(release[0].length, 2, file);
     assert.equal(release[0][0], 'gh run watch <RUN> --repo dawidrylko/lattice-dimers --exit-status &&', file);
     assert.ok(release[0][1].startsWith(`gh release create ${tag} `) && release[0][1].includes(` --title "${title}" `), `${file}: ${release[0][1]}`);
