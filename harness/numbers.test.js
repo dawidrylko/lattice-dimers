@@ -11,6 +11,7 @@ const SUMMARY_FILES = [
   'CITATION.cff',
   'research/king-entropy/README.md',
   'research/king-entropy/release/ZENODO.md',
+  'research/king-entropy/release/zenodo.json',
   'oeis/A401669/A401669.txt',
 ];
 const SUPERSCRIPTS = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
