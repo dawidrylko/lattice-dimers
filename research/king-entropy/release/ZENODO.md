@@ -3,7 +3,7 @@
 Three published records: the software archive
 [10.5281/zenodo.23686293](https://doi.org/10.5281/zenodo.23686293), minted by the Zenodo GitHub
 integration from the release `king-entropy-v1.0.0` with the metadata in the root
-[`.zenodo.json`](../../../.zenodo.json), and two preprints with the metadata below, the paper
+`.zenodo.json` of that tag, and two preprints with the metadata below, the paper
 [10.5281/zenodo.23686056](https://doi.org/10.5281/zenodo.23686056) and the companion note
 [10.5281/zenodo.23686087](https://doi.org/10.5281/zenodo.23686087). The concept DOI of the software
 record, which its later versions share, is 10.5281/zenodo.23686292.
@@ -81,6 +81,7 @@ Description:
 
 ## Release runbook
 
+`<TAG>` stands for the tag of the release being made, `king-entropy-v1.0.0` for the first one.
 `<DOI_PAPER>`, `<DOI_LNOTE>` and `<DOI_SOFT>` stand for bare DOIs of the form `10.5281/zenodo.N`;
 the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
 
@@ -153,7 +154,7 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
    - Update every file that quotes a number that changed, found with `git grep` on the old value:
      the two papers, `paper/NUMBERS.md`, `oeis-draft.txt`, `notes/`, `proofs/`,
      `replication/REPORT.md`, the descriptions above, `release/zenodo.json` (copied over the root
-     `.zenodo.json` in step 3), and at the root `README.md`, `notes/00-research.md` and
+     `.zenodo.json` in the same commit), and at the root `README.md`, `notes/00-research.md` and
      `site/build.js`. Update also the provenance sentences that the reruns make untrue: which
      outputs record SHAs under `king-entropy-v0.1.0` (this directory's `README.md`,
      `paper/NUMBERS.md` and Section "Reproducibility" of `paper/king-entropy.tex`), which machine
@@ -172,30 +173,32 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
    without publishing. Write down `<DOI_PAPER>` and `<DOI_LNOTE>`.
 2. In each draft add the `references` relation to the other preprint's DOI (resource type
    Publication / Preprint) and save, still without publishing.
-3. On a `d/*` branch set in `release/zenodo.json` the relations of the software record, with the tag of
-   this release in the third entry, copy the file over the root `.zenodo.json`, check it with the tag
-   of this release and merge it. At the root of the repository:
+3. On a `d/*` branch set in `release/zenodo.json` the relations of the software record, with `<TAG>`
+   in the third entry, copy the file over the root `.zenodo.json`, check it with `<TAG>` and merge
+   it. At the root of the repository:
    ```bash
    cp research/king-entropy/release/zenodo.json .zenodo.json
-   RELEASE_TAG=king-entropy-v1.0.0 node --test harness/metadata.test.js
+   RELEASE_TAG=<TAG> node --test harness/metadata.test.js
    ```
-   Zenodo reads the file from the tag, so a mistake here can be fixed only by a new tag. The list
-   replaces the link to the tag's tree that Zenodo adds when `.zenodo.json` has none, so the third
-   entry puts it back:
+   Zenodo reads the file from the tag, so check it before the tag; a mistake found later is
+   corrected by editing the metadata of the record. The list replaces the link to the tag's tree
+   that Zenodo adds when `.zenodo.json` has none, so the third entry puts it back:
    ```json
    "related_identifiers": [
      {"identifier": "<DOI_PAPER>", "relation": "isSupplementTo", "resource_type": "publication-preprint", "scheme": "doi"},
      {"identifier": "<DOI_LNOTE>", "relation": "isSupplementTo", "resource_type": "publication-preprint", "scheme": "doi"},
-     {"identifier": "https://github.com/dawidrylko/lattice-dimers/tree/king-entropy-v1.0.0", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"}
+     {"identifier": "https://github.com/dawidrylko/lattice-dimers/tree/<TAG>", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"}
    ]
    ```
 4. Zenodo, GitHub settings: switch the toggle for `dawidrylko/lattice-dimers` on.
-5. Check out the merge commit of step 3 on master (`<SHA>`), run the check of step 3 on it again, then
-   tag and release it, never as latest:
+5. Check out the merge commit of step 3 on master (`<SHA>`), then check, tag and release it, never as
+   latest. The `&&` stop the release when the working tree is not that commit or the check fails:
    ```bash
-   git tag -a king-entropy-v1.0.0 <SHA> -m "king-entropy v1.0.0: code, data and outputs of the king's graph entropy paper"
-   git push origin king-entropy-v1.0.0
-   gh release create king-entropy-v1.0.0 --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "king-entropy v1.0.0" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
+   git diff --quiet <SHA> &&
+   RELEASE_TAG=<TAG> node --test harness/metadata.test.js &&
+   git tag -a <TAG> <SHA> -m "<TAG>: code, data and outputs of the king's graph entropy paper" &&
+   git push origin <TAG> &&
+   gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "<TAG>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
    ```
    `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
 6. Wait for the Zenodo record, check its title, creator, license, keywords and the three relations on
