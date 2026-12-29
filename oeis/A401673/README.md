@@ -12,7 +12,7 @@
 
 Approved 29 December 2026, revision #16.
 
-The edit of 2 December 2026 replaced the conjecture of the `%F` line, proved in Lean (see Notes), by two lines, `T(n,n^2) = 1.` and `T(n,n^2-1) = A011379(n) = n^2*(n+1) for n >= 1.`; the bound $n \ge 1$ is the hypothesis of `T_top_sub_one`, since row 0 has no $k = -1$. It moved the notebook link to `notes/domicules/rectangles-by-diagonal-pieces.html`, the page that `notes/diagonals.html` redirects to, and added a link to [`A401673.lean`](../../research/formal/A401673.lean) pinned to the commit of #186. The comment on how rows 0..10 were computed stays, the author's choice, and keeps its row of `ACCEPTED` in [`editorRules.js`](../editorRules.js) under `comment-provenance`.
+The edit of 2 December 2026, approved the same day at revision #12, replaced the conjecture of the `%F` line, proved in Lean (see Notes), by two lines, `T(n,n^2) = 1.` and `T(n,n^2-1) = A011379(n) = n^2*(n+1) for n >= 1.`; the bound $n \ge 1$ is the hypothesis of `T_top_sub_one`, since row 0 has no $k = -1$. It moved the notebook link to `notes/domicules/rectangles-by-diagonal-pieces.html`, the page that `notes/diagonals.html` redirects to, and added a link to [`A401673.lean`](../../research/formal/A401673.lean) pinned to the commit of #186. The comment on how rows 0..10 were computed stays, the author's choice, and keeps its row of `ACCEPTED` in [`editorRules.js`](../editorRules.js) under `comment-provenance`.
 
 ## Files
 
