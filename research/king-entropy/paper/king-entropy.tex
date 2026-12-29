@@ -79,12 +79,12 @@ perfect matching of the \emph{king's graph} on the board, the graph whose edges 
 chessboard king distance $1$. The numbers $Z(K, L)$ of such tilings form the array
 A239264 of the OEIS \cite{oeisA239264}, and $Z(2n, 2n)$ is A239273 \cite{oeisA239273}; related
 entries such as A239265, A239268 and A243510 \cite{oeisA239265,oeisA239268,oeisA243510} record
-further exact counts. Before this work none of these entries gave the growth constant; A239273
-now quotes it, and its decimal expansion is A401669 \cite{oeisA401669}. The constant is the
-entropy per site
+further exact counts. This paper is about their growth, measured by the entropy per site
 \[
   s = \lim_{K, L \to \infty} \frac{\log Z(K, L)}{KL}.
 \]
+Before this work none of these entries gave its value; A239273 now quotes it, and its decimal
+expansion is A401669 \cite{oeisA401669}.
 
 For dominoes (the square lattice) $s$ is known exactly, $G/\pi$ with Catalan's constant $G$, by
 the Pfaffian method of Kasteleyn and of Temperley and Fisher \cite{kasteleyn1961,
@@ -96,7 +96,7 @@ king's graph is not planar (the
 $5 \times 5$ board already has $72 > 3\cdot 25 - 6$ edges), but planarity is only sufficient for a
 Pfaffian orientation. We show that no king board with both sides at least $3$ and an even number of cells has one
 (Theorem~\ref{thm:pfaff}), so a single Pfaffian cannot count its domicule tilings, and no
-determinantal formula for $Z$ with a number of terms polynomial in the size of the board is known.
+formula for $Z$ as a sum of polynomially many determinants or Pfaffians of polynomial size is known.
 Wildeboer and Seidel \cite{wildeboerseidel2020} give a
 ``pre-Kasteleyn'' orientation of this lattice under which the Pfaffian weights each dimer
 covering $D$ by $(-1)^{n_c(D)}$, up to a sign that may depend on the topological sector, where
@@ -942,11 +942,12 @@ cylinder value $f_w$ lies below the estimate of $s$, by $2.5\cdot10^{-3}$ at $w 
 $6.7\cdot10^{-15}$ at $w = 25$ (Table~\ref{tab:odd} lists $w \ge 13$); on even cylinders the sector
 $p = 0$ lies above it at every width we computed, but we have no argument that makes it a bound. The
 comparison is with the estimate, so this is evidence, not a proof.
-For the cubic lattice He \cite{he2026} obtains an upper bound from periodic transfer layers, through
+For the cubic lattice Q.~He \cite{he2026} obtains such a bound from periodic transfer layers, through
 Csikv\'ari's inequality $\mathrm{pm}(H) \le \mathrm{pm}(G)^2$ for the numbers of perfect matchings of
 a bipartite graph $G$ and a $2$-lift $H$ of it. The inequality fails without bipartiteness: the
-hexagon is a $2$-lift of the triangle and has two perfect matchings, the triangle none.
-We state the two sign properties that the data show instead.
+hexagon is a $2$-lift of the triangle and has two perfect matchings, the triangle none. The king's
+graph is not bipartite, so this argument does not apply to it as it stands, and we state instead the
+two sign properties that the data show.
 
 \begin{conjecture}\label{conj:Linf}
 Let $a_0 = a_1 = 0$ and $a_k = \log\lambda_k$ for $k \ge 2$.
