@@ -1,0 +1,48 @@
+{
+  "upload_type": "software",
+  "title": "Lattice Dimers: exact solvers for domino and domicule tilings of rectangles, cylinders and tori",
+  "creators": [
+    {
+      "name": "Ryłko, Dawid",
+      "orcid": "0009-0008-6307-9015"
+    }
+  ],
+  "description": "<p>Command-line solvers in Rust, Python and JavaScript that count the dimer coverings (perfect matchings) of boards on three lattices: the square lattice, whose perfect matchings are domino tilings; the king's graph, the square lattice with both diagonals, whose perfect matchings are domicule tilings; and the triangular lattice, the square lattice with one diagonal in every square face, counted alongside them for comparison. The boards are rectangles, cylinders and tori.</p><p>Every algorithm is implemented in all three languages. The methods are transfer by rows or by cells with integers of any size, transfer by cells modulo primes with the Chinese remainder theorem, Pfaffians modulo primes in polynomial time for cylinders and tori on the square and the triangular lattice, and the product formula as a resultant for the domino tilings of the 2n × 2n square. The polynomial solvers give one count for each number of diagonal pieces. The counts are exact, except those of <code>domino-rectangle-float</code>, which uses floating-point numbers and is exact up to the 10 × 10 board.</p><p>Every implementation is checked against the contract and the known counts in <code>spec/</code>. The snapshot also holds a JavaScript renderer that numbers, samples and draws tilings, notebooks that explain the methods, benchmarks, and the b-files and PARI/GP programs of the OEIS entries this repository contributed to. The code is MIT; text and data are CC BY 4.0, and copies of OEIS entry texts are CC BY-SA 4.0 (see the License section of the README). The research on the dimer entropy of the king's graph is in the same repository and is released under its own <code>king-entropy</code> tags.</p>",
+  "license": "MIT",
+  "keywords": [
+    "dimer model",
+    "dimer coverings",
+    "perfect matchings",
+    "domino tiling",
+    "domicule tiling",
+    "square lattice",
+    "triangular lattice",
+    "king's graph",
+    "cylinder",
+    "torus",
+    "transfer matrix",
+    "Pfaffian",
+    "resultant",
+    "Chinese remainder theorem",
+    "Rust",
+    "Python",
+    "JavaScript",
+    "OEIS A004003",
+    "OEIS A239264",
+    "OEIS A239273",
+    "OEIS A309117",
+    "OEIS A399633",
+    "OEIS A401669",
+    "OEIS A401670",
+    "OEIS A401673",
+    "OEIS A401988",
+    "OEIS A402163",
+    "OEIS A402345",
+    "OEIS A402693",
+    "OEIS A403080"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "https://github.com/dawidrylko/lattice-dimers/tree/v1.2.0", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"}
+  ]
+}
