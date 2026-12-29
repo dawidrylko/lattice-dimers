@@ -232,6 +232,7 @@ jobs:
       - run: pnpm -C js test:markdown
       - run: pnpm -C js test:numbers
       - run: pnpm -C js test:metadata
+      - run: pnpm -C js test:glossary
       - run: pnpm -C js test:ci
       - id: pari
         uses: mamba-org/setup-micromamba@v3

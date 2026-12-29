@@ -3,8 +3,8 @@ repository (data/zex/*.json of research/king-entropy and the test data of the
 JavaScript solvers in spec/cases/domicule-rectangle-bigint.json at the repository root).
 
 For each zex file the same (lattice, bc, m, K) is recomputed with kd.c + CRT
-(the number of primes chosen from the size of the counts; one extra prime
-checks), except the free king boards m >= 21, which are read from
+(the number of primes chosen from the size of the counts, and one check
+prime), except the free king boards m >= 21, which are read from
 out/counts_free.json (computed by counts.py).
 
 Run: python3 compare_counts.py > out/compare_counts.txt

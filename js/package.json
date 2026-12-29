@@ -83,6 +83,7 @@
     "test:markdown": "cd .. && node --test harness/markdown.test.js harness/references.test.js harness/oeisEntries.test.js harness/notebookContent.test.js",
     "test:numbers": "cd .. && node --test harness/numbers.test.js",
     "test:metadata": "cd .. && node --test harness/metadata.test.js",
+    "test:glossary": "cd .. && node --test harness/glossary.test.js",
     "test:ci": "cd .. && node --test harness/ci.test.js",
     "test:site": "cd .. && node --test site/test/",
     "site:build": "cd .. && node site/build.js",

@@ -223,7 +223,7 @@ Every count on this page is checked in more than one independent way:
 - the Kasteleyn determinant of the PARI/GP program agrees up to $16 \times 16$ in CI, and the b-file that [`oeis/A401988/b401988.js`](../../oeis/A401988/b401988.js) builds from the same determinant agrees with the stored squares up to $22 \times 22$;
 - the numbering of the drawings is checked against the count, and every numbered tiling for coverage and for the missing down-left diagonal;
 - the Markov chain is checked with chi-squared tests on $2 \times 2$ and $4 \times 4$, and for reaching every tiling of the $2 \times 3$, $3 \times 4$, $4 \times 5$ and $5 \times 4$ boards;
-- the modular solver checks every result against an extra prime.
+- the modular solver checks every result against a check prime.
 
 The tests are in [`harness/`](../../harness), [`js/test/`](../../js/test), [`python/tests/`](../../python/tests) and [`rust/tests/`](../../rust/tests).
 
