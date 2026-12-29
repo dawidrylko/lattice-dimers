@@ -5,10 +5,11 @@
 ## Contribution
 
 - The new entry with the b-file of $n = 0, \dots, 37$, submitted 11 November 2026.
+- An edit, submitted 29 December 2026: the cross-reference "Row sums of A403080."
 
 ## Status
 
-Approved 23 November 2026, revision #16.
+Approved 29 December 2026, revision #20.
 
 ## Files
 
@@ -42,4 +43,4 @@ The primes differ. `b401988.js` takes enough primes below $2^{26}$ for their pro
 
 `buildBFiles.js` checks the terms that `spec/cases/` holds, up to the $22 \times 22$ board. The terms up to $n = 11$ also agree with a dense determinant and with a transfer matrix in exact integers. $a(37)$, the last term, has 994 digits; $a(38)$ has 1049, more than the 1000 digits a b-file line may hold.
 
-The b-file of $n = 0, \dots, 36$ was uploaded as `b401988_1.txt` and replaced by the one of $n = 0, \dots, 37$, uploaded as `b401988_2.txt`, and installed as `b401988.txt` on approval (revision #16). Editors added the MathWorld link and the cross-references to A220546 and A401671 (revisions #10 and #11) and the arXiv version of the article of Fendley, Moessner and Sondhi beside its DOI (revision #13). The entry was approved at revision #15.
+The b-file of $n = 0, \dots, 36$ was uploaded as `b401988_1.txt` and replaced by the one of $n = 0, \dots, 37$, uploaded as `b401988_2.txt`, and installed as `b401988.txt` on approval (revision #16). Editors added the MathWorld link and the cross-references to A220546 and A401671 (revisions #10 and #11) and the arXiv version of the article of Fendley, Moessner and Sondhi beside its DOI (revision #13). The entry was approved at revision #15, and the edit with the cross-reference to A403080 at revision #20.
