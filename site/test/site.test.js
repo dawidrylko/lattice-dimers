@@ -180,7 +180,7 @@ const NOTES = [
   },
   {
     slug: 'triangular-lattice/tori',
-    cells: 4, figures: 1,
+    cells: 5, figures: 1,
     group: 'Triangular lattice',
     h1: 'Triangular lattice: tilings of the 2n × 2n torus',
     sections: ['The problem', 'The Pfaffian solver', 'The Modular solver', 'The BigInt solver', 'Numbering', 'The counts', 'PARI/GP', 'Verification', 'Claims', 'The OEIS entries', 'References'],
