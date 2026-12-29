@@ -186,7 +186,7 @@ This is a Riemann sum of $\log P$ on a shifted grid. $P$ is $6 + 2\cos 2p - 2\co
 F = \frac{1}{16\pi^2} \int_{-\pi}^{\pi}\!\int_{-\pi}^{\pi} \log P(p, q)\, dp\, dq
 ```
 
-the constant is $\mathrm{A247548} = e^{2F}$. The value of $s$ in [The counts](#the-counts) is this mean of $\frac14 \log P$ taken over a grid, so $F$ is the entropy per site $s$.
+the constant is $\mathrm{A247548} = e^{2F}$. Wu [4] gives $2F$ as the entropy per dimer of the triangular lattice: equation (24) with all three weights equal to 1 is this integral, and Table 1 lists $e^{2F} = 2.356527353$. A dimer covers two sites, so $F$ is the entropy per site $s$ of [The counts](#the-counts).
 
 On real arguments $P \ge 3$, because $\cos\mu + \cos\nu + \cos(\mu + \nu) \ge -\frac32$. Give $p$ and $q$ imaginary parts of at most $0.14$ in absolute value. A cosine changes by at most $e^c - 1$ when its argument moves by $ic$, so $P$ changes by at most $4(e^{0.28} - 1) + 2(e^{0.56} - 1) < 2.8$. The real part of $P$ stays positive, and $\log P$ is analytic and bounded on this strip. Its Fourier coefficients $c_{jk}$ satisfy $\lvert c_{jk} \rvert \le C e^{-0.14(\lvert j \rvert + \lvert k \rvert)}$. The mean of $\log P$ over the grid differs from the integral mean by the sum of $\pm c_{hj, wk}$ over $(j, k) \ne (0, 0)$. With $m = \min(h, w)$ this is $O(e^{-0.14 m})$, for all four grids. Therefore
 
@@ -201,7 +201,7 @@ a(n) = 2\, e^{4n^2 F} \bigl(1 + O(n^2 e^{-0.28 n})\bigr) \sim 2 \cdot \mathrm{A2
 \qquad \lim_{n\to\infty} \frac{\log a(n)}{4n^2} = F = \frac{\log \mathrm{A247548}}{2} .
 ```
 
-The rate $0.28$ is what this short estimate gives, not the true one. The cell evaluates the two formulas in floating point: the count from the four products of $P$, and its ratio to $2\, e^{4n^2F}$.
+For large $n$ the ratio $\log a(n) / (4n^2)$ falls towards $F$ from above. Its excess is $\log 2 / (4n^2)$ plus an exponentially small error, and one step of $n$ lowers the first term by about $\log 2 / (2n^3)$, which outweighs that error. The rate $0.28$ is what this short estimate gives and is not claimed to be sharp. The cell evaluates the two formulas in floating point: the count from the four products of $P$, and its ratio to $2\, e^{4n^2F}$.
 
 ```js run
 const { testCasesOf } = require('./js/core/cases');
@@ -252,7 +252,7 @@ The table lists each mathematical statement of this notebook with its [claim sta
 | --- | --- | --- | --- |
 | On the triangular lattice torus with the orientation of Fendley, Moessner and Sondhi, the count is half of the sum of three of the four Pfaffians minus the fourth. | cited | Fendley, Moessner and Sondhi [1] | none |
 | With the signs of `A401988.gp` inside the board, one of the four combinations gives the four classes of seam parities the same sign, so $a$ is the largest absolute value. | proved in writing | [The four Pfaffians](#the-four-pfaffians) with Theorems 5.1 and 5.3 of [3]; the face counts in Lean (`row_upper`, `row_lower`, `col_upper` and `col_lower` in [`TriangularKasteleyn.lean`](../../research/formal/TriangularKasteleyn.lean)); also the Pfaffian and the modular solver agree up to $16 \times 16$, and the Pfaffian solver with the eleven tori of Table I of [1] ([Verification](#verification)) | Lean: the face counts are there; the theorem of [3] is not formalized here |
-| On a torus with both sides even, $a = \frac12 \sum_{u,v} \lvert \mathrm{Pf}\, K_{uv} \rvert$, and exactly one of the four Pfaffians differs in sign from the other three. | proved in writing | [The four Pfaffians](#the-four-pfaffians); also the generators of A399633 for $n \le 40$ | Lean: linear algebra, apart from the theorem of [3] |
+| On a torus with both sides even, $a = \frac12 \sum_{u,v} \lvert \mathrm{Pf}\, K_{uv} \rvert$, and exactly one of the four Pfaffians differs in sign from the other three. | proved in writing | [The four Pfaffians](#the-four-pfaffians) | Lean: linear algebra, apart from the theorem of [3] |
 | $a(n) \sim 2 \cdot \mathrm{A247548}^{2n^2}$ on the $2n \times 2n$ torus, with relative error $O(n^2 e^{-0.28n})$. | proved in writing | [The asymptotic](#the-asymptotic); also the ratio of its cell for $n \le 8$, in floating point | none |
 | The torus count is the trace of the $h$-th power of the row transfer, and the cell-by-cell scan gives it with one run per rotation class, weighted by its size; mirror images are not used, since they turn the diagonals. | checked | the three solvers agree up to $8 \times 8$, the modular and the Pfaffian one up to $16 \times 16$ ([Verification](#verification)) | Lean: a combinatorial transfer identity |
 | $\ln a / (2n)^2$ tends to $s$, and for all large enough $n$ it falls towards $s$ from above. | proved in writing | [The asymptotic](#the-asymptotic): the difference is $(\log 2 + O(n^2 e^{-0.28n})) / (2n)^2$ | none |
@@ -291,4 +291,5 @@ table(['board', 'OEIS', 'solver', 'checked at'], [['2n × 2n torus', 'A399633', 
 
 1. P. Fendley, R. Moessner and S. L. Sondhi. Classical dimers on the triangular lattice. *Physical Review B* 66(21):214513, 2002. [doi:10.1103/PhysRevB.66.214513](https://doi.org/10.1103/PhysRevB.66.214513)
 2. OEIS Foundation Inc. The On-Line Encyclopedia of Integer Sequences, entry [OEIS A399633](https://oeis.org/A399633). [oeis.org](https://oeis.org)
-3. D. Cimasoni and N. Reshetikhin. Dimers on surface graphs and spin structures. I. *Communications in Mathematical Physics* 275(1):187-208, 2007. Theorems 5.1 and 5.3 in the numbering of the arXiv version, [math-ph/0608070](https://arxiv.org/abs/math-ph/0608070). [doi:10.1007/s00220-007-0302-7](https://doi.org/10.1007/s00220-007-0302-7)
+3. D. Cimasoni and N. Reshetikhin. Dimers on surface graphs and spin structures. I. *Communications in Mathematical Physics* 275(1):187-208, 2007. Section 5.1, Corollaries 3.3 and 4.3, Lemma 5.2, Theorems 5.1 and 5.3, in the numbering of the arXiv version. [doi:10.1007/s00220-007-0302-7](https://doi.org/10.1007/s00220-007-0302-7), [arXiv:math-ph/0608070](https://arxiv.org/abs/math-ph/0608070)
+4. F. Y. Wu. Dimers on two-dimensional lattices. *International Journal of Modern Physics B* 20(32):5357-5371, 2006. Equation (24) and Table 1. [doi:10.1142/S0217979206036478](https://doi.org/10.1142/S0217979206036478), [arXiv:cond-mat/0303251](https://arxiv.org/abs/cond-mat/0303251)

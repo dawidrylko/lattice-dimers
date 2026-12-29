@@ -125,7 +125,7 @@ chart({
 
 ## Three lattices on the torus
 
-Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ is expected to have no surface or corner term, where $s$ is the entropy per site [2]; this is not proved.
+Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ is expected to have no surface or corner term, where $s$ is the entropy per site [2]. Of the three lattices here it is proved only for the triangular one with even $L$, where $c = \log 2$ ([The asymptotic](../triangular-lattice/03-tori.md#the-asymptotic)).
 
 The cell divides the torus count by $e^{sL^2}$ on the king's graph and, for comparison, on the square lattice of the [domino tori](../dominoes/03-tori.md) and on the [triangular lattice](../triangular-lattice/03-tori.md), and the chart under the table draws the same ratios with 2 as a dashed line. For the square lattice $s = G/\pi$ ([OEIS A143233](https://oeis.org/A143233) [1], $G$ is Catalan's constant). The triangular value comes from the Kasteleyn computation in `research/king-entropy/out/out_validate.txt`, the king's graph value from `research/king-entropy/data/errbar.json`.
 
@@ -192,7 +192,7 @@ chart({
 
 The square lattice is critical, and on the boards of the table its ratio stays well above 2, between 2.42 and 2.57, and still changes in the second decimal place from $10 \times 10$ to $12 \times 12$. On the triangular lattice and on the king's graph the ratio approaches 2 on these boards.
 
-[The paper](https://dawidrylko.github.io/lattice-dimers/papers/king-entropy.pdf) suggests where the constant comes from: it splits the cylinder transfer matrix of even circumference $w$ by the parity of the dimers crossing a loop around the axis, and in all its data the two sector values bracket $s$, $f^{(0)}_w > s > f^{(1)}_w$, and approach it exponentially fast. The paper lists the bracket as an open problem. A torus of even side $L$ is the trace of the $L$-th power of that matrix, so each sector contributes about $e^{sL^2}$ and $Z \approx 2 e^{sL^2}$. How fast the ratio gets there is a separate question: on the king's graph the distance to 2 shrinks by a factor of about 8 per step of 2 in $L$. The approach to 2 and the factor 8 are observations on the boards of the table, not proofs.
+[The paper](https://dawidrylko.github.io/lattice-dimers/papers/king-entropy.pdf) suggests where the constant comes from: it splits the cylinder transfer matrix of even circumference $w$ by the parity of the dimers crossing a loop around the axis, and in all its data the two sector values bracket $s$, $f^{(0)}_w > s > f^{(1)}_w$, and approach it exponentially fast. The paper lists the bracket as an open problem. A torus of even side $L$ is the trace of the $L$-th power of that matrix, so each sector contributes about $e^{sL^2}$ and $Z \approx 2 e^{sL^2}$. How fast the ratio gets there is a separate question: on the king's graph the distance to 2 shrinks by a factor of about 8 per step of 2 in $L$. On the triangular lattice the approach to 2 is proved for even $L$ ([The asymptotic](../triangular-lattice/03-tori.md#the-asymptotic)). On the king's graph it is an observation on the boards of the table, and so is the factor 8.
 
 With no surface term, $\log(Z/2)/L^2$ can be compared with $s$ directly. The difference shrinks exponentially in $L$, with no fit and no extrapolation model. It is a consistency check on the value of $s$ from the paper and not an independent estimate, because the constant 2 was itself read off against $s$; at $16 \times 16$ the two agree to $4.5 \cdot 10^{-10}$.
 
