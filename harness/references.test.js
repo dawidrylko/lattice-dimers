@@ -18,6 +18,8 @@ test('a surname the DOI record stores in capitals may be cited in normal case, a
 
   assert.deepEqual(checkAuthors('item', 'F. Y. Wu', capitals), []);
   assert.equal(checkAuthors('item', 'F. Y. Wo', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'f. y. wu', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'F. Y. wu', capitals).length, 1);
   assert.equal(checkAuthors('item', 'F. Y. Wu, A. Nobody', capitals).length, 1);
   assert.equal(checkAuthors('item', 'F. Y. WU', mixed).length, 1);
 });

@@ -125,7 +125,7 @@ chart({
 
 ## Three lattices on the torus
 
-Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ is expected to have no surface or corner term, where $s$ is the entropy per site [2]. Of the three lattices here it is proved only for the triangular one with even $L$, where $c = \log 2$ ([The asymptotic](../triangular-lattice/03-tori.md#the-asymptotic)).
+Since a torus has no boundary, $\log Z(L \times L) = s L^2 + c + o(1)$ is expected to have no surface or corner term, where $s$ is the entropy per site [2]. For the triangular lattice with even $L$ it is proved, with $c = \log 2$ ([The asymptotic](../triangular-lattice/03-tori.md#the-asymptotic)).
 
 The cell divides the torus count by $e^{sL^2}$ on the king's graph and, for comparison, on the square lattice of the [domino tori](../dominoes/03-tori.md) and on the [triangular lattice](../triangular-lattice/03-tori.md), and the chart under the table draws the same ratios with 2 as a dashed line. For the square lattice $s = G/\pi$ ([OEIS A143233](https://oeis.org/A143233) [1], $G$ is Catalan's constant). The triangular value comes from the Kasteleyn computation in `research/king-entropy/out/out_validate.txt`, the king's graph value from `research/king-entropy/data/errbar.json`.
 
