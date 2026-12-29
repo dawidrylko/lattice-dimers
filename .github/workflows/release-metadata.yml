@@ -1,0 +1,22 @@
+name: Release metadata
+
+on:
+  push:
+    tags: ["v*", "king-entropy-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    name: Metadata
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: js/.nvmrc
+      - run: node --test harness/metadata.test.js
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}

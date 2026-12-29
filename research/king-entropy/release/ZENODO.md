@@ -8,10 +8,13 @@ integration from the release `king-entropy-v1.0.0` with the metadata in the root
 [10.5281/zenodo.23686087](https://doi.org/10.5281/zenodo.23686087). The concept DOI of the software
 record, which its later versions share, is 10.5281/zenodo.23686292.
 
-Zenodo applies the root `.zenodo.json` of the released tag to every release of the repository while
-the toggle is on, ahead of `CITATION.cff`. The toggle stays on after this release. Zenodo files
-every later release of the repository as a new version under the same concept DOI, so a solver
-release (`v1.2.0` and later) becomes the newest version of the king-entropy record. Each release
+Zenodo [applies](https://github.com/zenodo/zenodo-rdm/blob/804e913611893182c12ec591af20ec037bdc5479/site/zenodo_rdm/vcs/release.py)
+the root `.zenodo.json` of the released tag to every release of the repository while
+the toggle is on, ahead of `CITATION.cff`. The toggle stays on after this release. By the code of
+its [GitHub integration](https://github.com/inveniosoftware/invenio-rdm-records/blob/2f177652cb19231af8713a0d748a356618f4be88/invenio_rdm_records/services/vcs/release.py)
+Zenodo files every later release of the repository as a new version under the
+same concept DOI, so a solver release (`v1.2.0` and later) is expected to become the newest version
+of the king-entropy record; until a second release is archived this is not observed. Each release
 line therefore keeps its own metadata, king-entropy in [`zenodo.json`](zenodo.json) beside this file
 and the solvers in [`docs/release/zenodo.json`](../../../docs/release/zenodo.json), and the root
 file is a copy of one of them, which at a tag must be the file of the line being released;
@@ -81,7 +84,11 @@ Description:
 
 ## Release runbook
 
-`<TAG>` stands for the tag of the release being made, `king-entropy-v1.0.0` for the first one.
+`<TAG>` stands for the tag of the release being made and `<VERSION>` for its version,
+`king-entropy-v1.0.0` and `v1.0.0` for the first one. Steps 1, 2, 4, 7 and 9 and the
+placeholders of step 6 are written for that first release: the steps create the preprints, switch
+the toggle on and fill in the DOIs of `king-entropy-v1.0.0`, so do not follow them as they stand for
+a later release.
 `<DOI_PAPER>`, `<DOI_LNOTE>` and `<DOI_SOFT>` stand for bare DOIs of the form `10.5281/zenodo.N`;
 the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
 
@@ -192,16 +199,27 @@ the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
    ]
    ```
 4. Zenodo, GitHub settings: switch the toggle for `dawidrylko/lattice-dimers` on.
-5. Check out the merge commit of step 3 on master (`<SHA>`), then check, tag and release it, never as
-   latest. The `&&` stop the release when the working tree is not that commit or the check fails:
+5. Check out the merge commit of step 3 on master (`<SHA>`, in full), then check and tag it. The `&&` stop
+   the tag when the working tree is not that commit or the check fails. The last command lists the run
+   of [`release-metadata.yml`](../../../.github/workflows/release-metadata.yml) for the tag, `<RUN>`;
+   repeat it until the run is there:
    ```bash
    git diff --quiet <SHA> &&
    RELEASE_TAG=<TAG> node --test harness/metadata.test.js &&
-   git tag -a <TAG> <SHA> -m "<TAG>: code, data and outputs of the king's graph entropy paper" &&
+   git tag -a <TAG> <SHA> -m "king-entropy <VERSION>: code, data and outputs of the king's graph entropy paper" &&
    git push origin <TAG> &&
-   gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "<TAG>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
+   gh run list --repo dawidrylko/lattice-dimers --workflow release-metadata.yml --branch <TAG> --commit <SHA>
    ```
-   `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
+   Release the tag, never as latest, and only through the wait for that run, which stops when the run
+   fails. The run cannot stop a release made without waiting, for example in the GitHub interface:
+   ```bash
+   gh run watch <RUN> --repo dawidrylko/lattice-dimers --exit-status &&
+   gh release create <TAG> --repo dawidrylko/lattice-dimers --verify-tag --latest=false --title "king-entropy <VERSION>" --notes "Code, data and outputs behind research/king-entropy/paper/king-entropy.tex and king-entropy-log-convexity.tex."
+   ```
+   If the log of a failed run shows that the test did not run, for example after a failed download or
+   a runner error, start it again with `gh run rerun <RUN> --repo dawidrylko/lattice-dimers` and
+   repeat the wait. If the test failed, make no release: delete the tag here and on GitHub, correct
+   the metadata and start again at step 3. `king-entropy-v0.1.0` stays; the outputs cite its SHAs.
 6. Wait for the Zenodo record, check its title, creator, license, keywords and the three relations on
    the record page, and write down its version DOI `<DOI_SOFT>` (cite the version, not the concept
    DOI). The tagged snapshot still carries the placeholders below; that is expected.
