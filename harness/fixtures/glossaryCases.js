@@ -39,6 +39,7 @@ const REJECTED = [
   { term: 'Count switch', phrase: 'Diagonal pieces', tree: inFile(TEMPLATE, '<button type="button" data-count="diagonal">Diagonal pieces</button>') },
   { term: 'Count switch', phrase: 'Any number', tree: inFile(TEMPLATE, '<button type="button" data-count="all">Any number</button>') },
   { term: 'Count switch', phrase: 'Each number', tree: inFile(TEMPLATE, '<button type="button" data-count="diagonal">Each number</button>') },
+  { term: 'Count switch', phrase: 'Diagonal pieces', tree: inFile(TEMPLATE, '<label class="label" for="diagonals">Diagonal pieces</label>') },
   { term: 'Count switch', phrase: 'Diagonal pieces', tree: inFile(TEMPLATE, '<span class="label" id="counts-label">Diagonal pieces</span>') },
   { term: 'Count switch', phrase: 'Any number', tree: inFile(TEMPLATE, '<button type="button" data-count="all"><span>Any number</span></button>') },
   { term: 'Count switch', phrase: 'Any number', tree: { nav: [{ label: 'Domicules', lead: 'Any number', items: [] }] } },
@@ -79,7 +80,8 @@ const PASSING = [
   { name: 'the status column of a Claims section', tree: inFile(NOTEBOOK, '| claim | status | evidence | route |\n| --- | --- | --- | --- |\n| a | proved in Lean (for even h) | b | c |\n') },
   { name: 'the Surface switch and the plural menu item', tree: { ...inFile(TEMPLATE, '<button type="button" data-surface="torus">Torus</button>'), ...inMenu('Tori') } },
   { name: 'a sentence that a count matches an entry', tree: inFile(NOTEBOOK, 'The count for n = 9 matches OEIS A004003.') },
-  { name: 'the prime factors of a count', tree: inFile(NOTEBOOK, 'a(n) has small prime factors and one big prime divisor.') },
+  { name: 'the prime factors of a count', tree: inFile(NOTEBOOK, 'a(n) has small prime factors, one big prime divisor and an extra prime factor. It factors into small primes.') },
+  { name: 'the size of a wide prime in code', tree: inFile('rust/core/src/modular.rs', '// the largest 61-bit prime') },
   { name: 'words that only contain a phrase', tree: inFile(NOTEBOOK, 'Asking graphs, extra primed, all-latticed.') },
 ];
 

@@ -4,7 +4,7 @@ The words this repository uses for its pieces, lattices, surfaces, signs, site a
 
 Three exceptions. The OEIS entry texts in [`oeis/`](../oeis) are quoted as they stand on the OEIS, so they keep the OEIS wording ("diagonal domicule", the link text of a `%H` line). An avoided name is avoided as the name of one notebook, page or tab; a section that describes two surfaces together may name both. Text that a script prints into a recorded output keeps its wording until the output is recomputed, so [`research/king-entropy/src/cw.py`](../research/king-entropy/src/cw.py) still prints "king lattice" into `out/out_cw.txt`.
 
-`pnpm -C js test:glossary` reads the avoid column. A phrase quoted there fails it anywhere in the repository but in the files that [`harness/glossary.js`](../harness/glossary.js) excludes, such as recorded outputs and quoted texts. The same file lists the phrases it looks for only in some places, such as the menu labels, and those it leaves to the reader, each with its reason.
+`pnpm -C js test:glossary` reads the avoid column. A phrase quoted there fails it anywhere in the repository, except in the files that [`harness/glossary.js`](../harness/glossary.js) excludes, such as recorded outputs and quoted texts, and in the findings it lists as accepted. The same file lists the phrases it looks for only in some places, such as the menu labels, and those it leaves to the reader, each with its reason.
 
 ## Pieces
 

@@ -12,12 +12,12 @@ const NARROWED = [
   { term: 'cylinder, cylinders', phrase: 'Tori and cylinders', scopes: ['title', 'menu', 'switch'], reason: 'avoided as the name of a notebook or a tab; a section on both surfaces may name both' },
   { term: 'torus, tori', phrase: 'Torus', scopes: ['menu'], reason: 'avoided as a menu label; the Surface switch names one torus' },
   { term: 'torus, tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
-  { term: 'twisted', phrase: 'twisted', scopes: ['prose'], unless: 'cuts?|swaps?', reason: 'avoided in the prose of the notebooks and the site; the code and the research notes use it, and a twisted cut or swap is a term of its own' },
+  { term: 'twisted', phrase: 'twisted', scopes: ['prose'], unless: 'cuts?|swaps?', reason: 'avoided in the prose of the notebooks and the site; the code and the research notes use it, and a twisted cut or swap is a term of its own; text that a script of the site writes is not read' },
   { term: 'notebook title', phrase: 'The triangular lattice on tori', scopes: ['title'], reason: 'avoided as a title; a sentence may say it' },
   { term: 'notebook title', phrase: 'Dominoes on cylinders', scopes: ['title'], reason: 'avoided as a title; a benchmark table has this name' },
   { term: 'notebook skeleton', phrase: 'How the counts are made', scopes: ['heading'], reason: 'avoided as a section' },
   { term: 'checked against column', phrase: 'status', scopes: ['column'], reason: 'avoided as the header of a result table' },
-  { term: 'checked against column', phrase: 'matches OEIS', scopes: ['cell'], reason: 'avoided as the value of a column; a sentence may say that a count matches OEIS A004003' },
+  { term: 'checked against column', phrase: 'matches OEIS', scopes: ['cell'], reason: 'avoided as the value of a column; a sentence may say that a count matches OEIS A004003; a literal inside a template literal is not read' },
   { term: 'OEIS entries section', phrase: 'Related entries', scopes: ['heading'], reason: 'avoided as a heading' },
   { term: 'OEIS entries section', phrase: 'OEIS', scopes: ['heading'], reason: 'avoided alone as a heading' },
   { term: 'menu heading', phrase: 'Diagonal pieces', scopes: ['menu'], reason: 'avoided as an item of a menu' },
@@ -32,8 +32,10 @@ const NARROWED = [
   { term: 'Rectangles, Cylinders, Tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
   { term: 'algorithm', phrase: 'tiling', scopes: ['id'], reason: 'avoided in names; js/tilingRenderer.js and identifiers of the code have it, so only ids are read' },
   { term: 'algorithm', phrase: 'periodic', scopes: ['id', 'program'], reason: 'avoided in names; comments use the word' },
-  { term: 'wide prime', phrase: 'big prime', scopes: ['text'], unless: 'factor|divisor', reason: 'a big prime factor is no wide prime' },
-  { term: 'narrow prime', phrase: 'small prime', scopes: ['text'], unless: 'factor|divisor', reason: 'a small prime factor is no narrow prime' },
+  { term: 'wide prime', phrase: '61-bit prime', scopes: ['document'], reason: 'avoided in prose; the code may name the size' },
+  { term: 'wide prime', phrase: 'big prime', scopes: ['text'], unless: 'factor|divisor', notAfter: 'into', reason: 'a big prime factor is no wide prime' },
+  { term: 'narrow prime', phrase: 'small prime', scopes: ['text'], unless: 'factor|divisor', notAfter: 'into', reason: 'a small prime factor is no narrow prime' },
+  { term: 'check prime', phrase: 'extra prime', scopes: ['text'], unless: 'factor|divisor', reason: 'an extra prime factor is no check prime' },
 ];
 
 const LEFT_OUT = [
@@ -57,6 +59,7 @@ const LEFT_OUT = [
 ];
 
 const UNQUOTED = [
+  { term: "king's graph", text: 'also in a list next to the square and triangular lattices', reason: 'extends the phrases before it to lists; king alone is also the value of the lattice option' },
   { term: 'notebook', text: 'the method note was split into the notebooks on 2026-11-05', reason: 'history' },
   { term: 'notebook title', text: 'an OEIS number in a title', reason: 'site/test/site.test.js checks the titles' },
   { term: 'notebook content', text: 'a chart only where two things are compared', reason: 'harness/notebookContent.test.js requires the chart' },
@@ -71,7 +74,7 @@ const UNQUOTED = [
   { term: 'algorithm', text: 'a name per language', reason: 'harness/portCheck.js compares the ids with the files of each language' },
 ];
 
-const EXPLANATION = /^(also|as|except|since|where|which) /;
+const EXPLANATION = /^(since|where|which) /;
 
 const EXCLUDED = [
   { pattern: /^docs\/glossary\.md$/, reason: 'the glossary quotes every avoided phrase' },
@@ -199,6 +202,10 @@ function readTextSpots({ files }) {
   ]);
 }
 
+function readDocumentSpots(tree) {
+  return readTextSpots(tree).filter(({ file, isPath }) => !isPath && /\.(md|html|tex)$/.test(file));
+}
+
 function readProseSpots({ files }) {
   return Object.entries(files).flatMap(([file, text]) => {
     if (file.startsWith('notes/') && isMarkdown(file)) {
@@ -276,7 +283,7 @@ function readSwitchSpots({ files }) {
   return Object.entries(files)
     .filter(([file]) => file.startsWith('site/') && file.endsWith('.html'))
     .flatMap(([file, text]) =>
-      [...text.matchAll(new RegExp(`<(a|button|span)\\b[^>]*\\b(${SWITCH_ATTRIBUTES.join('|')})[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map(match => ({
+      [...text.matchAll(new RegExp(`<(a|button|span|label)\\b[^>]*\\b(${SWITCH_ATTRIBUTES.join('|')})[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map(match => ({
         file,
         attribute: match[2],
         text: match[3].replace(/<[^>]*>/g, '').trim(),
@@ -311,6 +318,7 @@ function readProgramSpots({ files }) {
 
 const SCOPES = {
   text: { read: readTextSpots, place: 'in the text' },
+  document: { read: readDocumentSpots, place: 'in the prose' },
   prose: { read: readProseSpots, place: 'in the prose of a notebook or of the site' },
   title: { read: readTitleSpots, place: 'in the title of a note' },
   heading: { read: readSectionSpots, place: 'as a heading of a notebook', isWhole: true },
@@ -323,7 +331,7 @@ const SCOPES = {
   program: { read: readProgramSpots, place: 'in the name of a program' },
 };
 
-function buildPattern({ phrase, unless }, isWhole) {
+function buildPattern({ phrase, unless, notAfter }, isWhole) {
   const isPrefix = phrase.endsWith('*');
   const words = phrase
     .replace(/\*$/, '')
@@ -337,7 +345,9 @@ function buildPattern({ phrase, unless }, isWhole) {
 
   const end = isPrefix ? '' : `s?(?![\\p{L}\\p{N}_])${unless ? `(?!${WORD_BREAK}(?:${unless}))` : ''}`;
 
-  return new RegExp(`(?<![\\p{L}\\p{N}_])${isPrefix ? words : words.replace(/s$/, '')}${end}`, 'giu');
+  const start = `(?<![\\p{L}\\p{N}_])${notAfter ? `(?<!\\b${notAfter}${WORD_BREAK})` : ''}`;
+
+  return new RegExp(`${start}${isPrefix ? words : words.replace(/s$/, '')}${end}`, 'giu');
 }
 
 function findPhrases(tree, glossary) {
@@ -393,19 +403,22 @@ function checkClaimStatuses({ files }, glossary) {
 
   return Object.entries(files)
     .filter(([file]) => isMarkdown(file))
-    .flatMap(([file, text]) => {
-      const tables = [...text.matchAll(/^\|\s*claim\s*\|\s*status\s*\|.*\n\|[-:| ]+\n((?:\|.*(?:\n|$))+)/gim)];
-      const sections = [...text.matchAll(/^## Claims$/gm)];
+    .flatMap(([file, text]) =>
+      dropFences(text)
+        .split(/^(?=## )/m)
+        .flatMap(section => {
+          const tables = [...section.matchAll(/^\|\s*claim\s*\|\s*status\s*\|.*\n\|[-:| ]+\n((?:\|.*(?:\n|$))+)/gim)];
 
-      return [
-        ...(tables.length < sections.length ? [`${file} has a section Claims without a table of the columns claim and status.`] : []),
-        ...tables
-          .flatMap(table => table[1].split('\n').filter(Boolean))
-          .map(row => row.split(/(?<!\\)\|/)[2]?.trim() ?? '')
-          .filter(status => !statuses.some(word => new RegExp(`^${word}(?![A-Za-z])`).test(status)))
-          .map(status => `${file} has the claim status "${status}"; ${GLOSSARY} allows ${statuses.join(', ')}.`),
-      ];
-    });
+          return [
+            ...(section.startsWith('## Claims\n') && !tables.length ? [`${file} has a section Claims without a table of the columns claim and status.`] : []),
+            ...tables
+              .flatMap(table => table[1].split('\n').filter(Boolean))
+              .map(row => row.split(/(?<!\\)\|/)[2]?.trim() ?? '')
+              .filter(status => !statuses.some(word => new RegExp(`^${word}(?![A-Za-z])`).test(status)))
+              .map(status => `${file} has the claim status "${status}"; ${GLOSSARY} allows ${statuses.join(', ')}.`),
+          ];
+        }),
+    );
 }
 
 function readTree() {
@@ -448,6 +461,5 @@ module.exports = {
   isAccepted,
   isExcluded,
   listRules,
-  readClaimStatuses,
   readTree,
 };

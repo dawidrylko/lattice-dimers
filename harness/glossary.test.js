@@ -46,6 +46,11 @@ test('every claim status is one of the words of the glossary', () => {
   assert.ok(Object.values(tree.files).some(text => /^## Claims$/m.test(text)));
   assert.equal(checkClaimStatuses({ files: { [NOTEBOOK]: '## Claims\n\n| Claim | Status |\n| :--- | ---: |\n| a | verified |\n' } }, glossary).length, 1);
   assert.equal(checkClaimStatuses({ files: { [NOTEBOOK]: '## Claims\n\n| statement | status |\n| --- | --- |\n| a | open |\n' } }, glossary).length, 1);
+  assert.equal(
+    checkClaimStatuses({ files: { [NOTEBOOK]: '## Claims\n\n| statement | status |\n| --- | --- |\n| a | b |\n\n## More\n\n| claim | status |\n| --- | --- |\n| a | open |\n' } }, glossary).length,
+    1,
+  );
+  assert.deepEqual(checkClaimStatuses({ files: { [NOTEBOOK]: '```md\n## Claims\n```\n' } }, glossary), []);
 
   for (const status of ['observed', 'verified', 'conjectured', 'checkedly', '']) {
     assert.equal(checkClaimStatuses(claims(status), glossary).length, 1, `The status "${status}" passes.`);
