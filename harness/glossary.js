@@ -12,7 +12,7 @@ const NARROWED = [
   { term: 'cylinder, cylinders', phrase: 'Tori and cylinders', scopes: ['title', 'menu', 'switch'], reason: 'avoided as the name of a notebook or a tab; a section on both surfaces may name both' },
   { term: 'torus, tori', phrase: 'Torus', scopes: ['menu'], reason: 'avoided as a menu label; the Surface switch names one torus' },
   { term: 'torus, tori', phrase: 'torus.html', scopes: ['page'], reason: 'avoided as a page; texts name it as a redirect' },
-  { term: 'twisted', phrase: 'twisted', scopes: ['prose'], unless: 'cuts?|swaps?', reason: 'avoided in the prose of the notebooks and the site; the code and the research notes use it, and a twisted cut or swap is a term of its own; text that a script of the site writes is not read' },
+  { term: 'twisted', phrase: 'twisted', scopes: ['prose'], unless: 'cuts?|swaps?', reason: 'avoided in the prose of the notebooks and the site; the code and the research notes use it, and a twisted cut or swap is a term of its own; text that a notebook cell or a script of the site writes is not read' },
   { term: 'notebook title', phrase: 'The triangular lattice on tori', scopes: ['title'], reason: 'avoided as a title; a sentence may say it' },
   { term: 'notebook title', phrase: 'Dominoes on cylinders', scopes: ['title'], reason: 'avoided as a title; a benchmark table has this name' },
   { term: 'notebook skeleton', phrase: 'How the counts are made', scopes: ['heading'], reason: 'avoided as a section' },
@@ -203,7 +203,7 @@ function readTextSpots({ files }) {
 }
 
 function readDocumentSpots(tree) {
-  return readTextSpots(tree).filter(({ file, isPath }) => !isPath && /\.(md|html|tex)$/.test(file));
+  return readTextSpots(tree).filter(({ file, isPath }) => !isPath && /\.(md|html|tex|cff|txt)$|^\.zenodo\.json$/.test(file));
 }
 
 function readProseSpots({ files }) {
@@ -345,7 +345,7 @@ function buildPattern({ phrase, unless, notAfter }, isWhole) {
 
   const end = isPrefix ? '' : `s?(?![\\p{L}\\p{N}_])${unless ? `(?!${WORD_BREAK}(?:${unless}))` : ''}`;
 
-  const start = `(?<![\\p{L}\\p{N}_])${notAfter ? `(?<!\\b${notAfter}${WORD_BREAK})` : ''}`;
+  const start = `(?<![\\p{L}\\p{N}_])${notAfter ? `(?<!\\b${notAfter}(?:${WORD_BREAK}\\p{L}+)?${WORD_BREAK})` : ''}`;
 
   return new RegExp(`${start}${isPrefix ? words : words.replace(/s$/, '')}${end}`, 'giu');
 }
