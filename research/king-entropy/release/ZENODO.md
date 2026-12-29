@@ -10,7 +10,8 @@ record, which its later versions share, is 10.5281/zenodo.23686292.
 
 Zenodo applies the root `.zenodo.json` of the released tag to every release of the repository while
 the toggle is on, ahead of `CITATION.cff`. The toggle stays on after this release. By the code of
-its GitHub integration Zenodo files every later release of the repository as a new version under the
+its [GitHub integration](https://github.com/inveniosoftware/invenio-rdm-records/blob/2f177652cb19231af8713a0d748a356618f4be88/invenio_rdm_records/services/vcs/release.py)
+Zenodo files every later release of the repository as a new version under the
 same concept DOI, so a solver release (`v1.2.0` and later) is expected to become the newest version
 of the king-entropy record; until a second release is archived this is not observed. Each release
 line therefore keeps its own metadata, king-entropy in [`zenodo.json`](zenodo.json) beside this file
@@ -83,9 +84,10 @@ Description:
 ## Release runbook
 
 `<TAG>` stands for the tag of the release being made and `<VERSION>` for its version,
-`king-entropy-v1.0.0` and `v1.0.0` for the first one. Steps 1, 2, 4, 7 and 9 are written for that
-first release: they create the preprints, switch the toggle on and fill in the DOIs of
-`king-entropy-v1.0.0`, so do not follow them as they stand for a later release.
+`king-entropy-v1.0.0` and `v1.0.0` for the first one. Steps 1, 2, 4, 7 and 9 and the
+placeholders of step 6 are written for that first release: the steps create the preprints, switch
+the toggle on and fill in the DOIs of `king-entropy-v1.0.0`, so do not follow them as they stand for
+a later release.
 `<DOI_PAPER>`, `<DOI_LNOTE>` and `<DOI_SOFT>` stand for bare DOIs of the form `10.5281/zenodo.N`;
 the `.tex`, `.bib` and OEIS files wrap them as shown in step 7.
 

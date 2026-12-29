@@ -483,5 +483,7 @@ test('the credits check names each field of each release line that differs from 
     }
   }
 
-  assert.equal(checkZenodoCredits(contents, { authors: [], license: '' }).length, 3 * RELEASE_LINES.length);
+  const bare = Object.fromEntries(RELEASE_LINES.map(({ name }) => [name, JSON.stringify({ creators: [], license: '' })]));
+
+  assert.equal(checkZenodoCredits(bare, { authors: [], license: '' }).length, 3 * RELEASE_LINES.length);
 });
