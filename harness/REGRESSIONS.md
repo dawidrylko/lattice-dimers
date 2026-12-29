@@ -131,6 +131,9 @@ A row that names `test` was shown against `harness/testRunner.js`, which is gone
 | the keywords of the site named three of the nine OEIS entries | #138 | `test:metadata`, the OEIS keywords of the site (new) | `site/template.html` and `site/build.js` from `d565810` |
 | the OEIS editors corrected the same kinds of defect in entry texts from this repository: DATA cut short, `more` next to a b-file, how the terms were checked in COMMENTS, a formula that points to the program, a program copied from a related entry, links to notes that redirect, missing MathWorld links, the order and form of LINKS and CROSSREFS, signatures, EXTENSIONS for b-file terms | the OEIS revisions named in [`fixtures/oeisRuleCases.js`](fixtures/oeisRuleCases.js) | `test:oeis`, the editor rules, one case per correction (new) | each case holds the text from before the edit; the copy of A402163 with its DATA cut back to a(0)-a(8) |
 | the copy of A402163 kept the keyword `changed` that the OEIS sets on its own | #149 | `test:oeis`, the entry texts against the editor rules (new) | `%K A402163 nonn,changed` |
+| a wrong author, ORCID iD or license in the Zenodo metadata of a release line passed the checks | #209 | `test:metadata`, the creators and license against `CITATION.cff` (new) | `"license": "CC-BY-4.0"` in `research/king-entropy/release/zenodo.json` |
+| nothing checked the root `.zenodo.json` against a pushed tag, so a forgotten copy could reach the release | #209 | `test:ci`, the release metadata workflow and the wait in both release instructions (new) | no `release-metadata.yml`; both instructions from `1299c2a` |
+| the king-entropy instructions gave the release the bare tag as its title | #209 | `test:ci`, the release instructions (new) | `--title "<TAG>"` |
 
 ## Research scripts
 

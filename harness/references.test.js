@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { checkAdjacent, checkConsistency, checkFile, checkSnapshot, listReferenceFiles, readSnapshot } = require('./references');
+const { checkAdjacent, checkAuthors, checkConsistency, checkFile, checkSnapshot, listReferenceFiles, readSnapshot } = require('./references');
 
 const files = listReferenceFiles();
 const snapshot = readSnapshot();
@@ -10,6 +10,18 @@ test(`${files.length} References sections match their DOI records and are number
     files.flatMap(file => checkFile(file, snapshot)),
     [],
   );
+});
+
+test('a surname the DOI record stores in capitals may be cited in normal case, any other may not change case', () => {
+  const capitals = { authors: [{ given: 'F. Y.', family: 'WU' }] };
+  const mixed = { authors: [{ given: 'F. Y.', family: 'Wu' }] };
+
+  assert.deepEqual(checkAuthors('item', 'F. Y. Wu', capitals), []);
+  assert.equal(checkAuthors('item', 'F. Y. Wo', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'f. y. wu', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'F. Y. wu', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'F. Y. Wu, A. Nobody', capitals).length, 1);
+  assert.equal(checkAuthors('item', 'F. Y. WU', mixed).length, 1);
 });
 
 test('two citations side by side are one citation [n, m]', () => {
