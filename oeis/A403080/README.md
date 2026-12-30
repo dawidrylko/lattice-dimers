@@ -16,7 +16,7 @@ Revision #6 submits the entry. On review an editor extended the data with the fi
 
 | file | content |
 | --- | --- |
-| [A403080.txt](A403080.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [A403080.txt](A403080.txt) | the full entry text as published, with the data on one `%S` line and without the keywords `new` and `changed` |
 | [b403080.txt](b403080.txt) | rows 0..10, 341 terms, identical to the b-file the OEIS installed on 9 December 2026; rows 0..8 are printed alike by the generators [`b403080.rs`](b403080.rs), [`b403080.py`](b403080.py) and [`b403080.js`](b403080.js), rows 9 and 10 come from the solvers of the site; its terms up to row 8 are checked against [`spec/cases/any-lattice-rectangle-polynomial-modular.json`](../../spec/cases/any-lattice-rectangle-polynomial-modular.json) |
 | [A403080.gp](A403080.gp) | the program of the `%o` lines |
 | [b403080.rs](b403080.rs) | the generator of the b-file in Rust |

@@ -14,7 +14,7 @@ Approved 17 November 2026, revision #12.
 
 | file | content |
 | --- | --- |
-| [A402345.txt](A402345.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [A402345.txt](A402345.txt) | the full entry text as published, with the data on one `%S` line and without the keywords `new` and `changed` |
 | [b402345.txt](b402345.txt) | $n = 0, \dots, 44$, printed alike by the generators [`b402345.rs`](b402345.rs), [`b402345.py`](b402345.py) and [`b402345.js`](b402345.js); identical to the b-file the OEIS installed on 17 November 2026; its terms up to $n = 10$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) |
 | [A402345.gp](A402345.gp) | the program of the `%o` lines |
 | [b402345.rs](b402345.rs) | the generator of the b-file in Rust |

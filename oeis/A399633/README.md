@@ -14,7 +14,7 @@ Approved 1 December 2026, revision #128.
 
 | file | content |
 | --- | --- |
-| [A399633.txt](A399633.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [A399633.txt](A399633.txt) | the full entry text as published, with the data on one `%S` line and without the keywords `new` and `changed` |
 | [b399633.txt](b399633.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b399633.rs`](b399633.rs), [`b399633.py`](b399633.py) and [`b399633.js`](b399633.js); identical to the b-file the OEIS installed on 1 December 2026; its terms up to $n = 8$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json), and the [triangular tori notebook](../../notes/triangular-lattice/03-tori.md) checks those up to $n = 10$ and at $n = 20$ against the Pfaffian solver |
 | [A399633.gp](A399633.gp) | the program of the `%o` lines |
 | [b399633.rs](b399633.rs) | the generator of the b-file in Rust |

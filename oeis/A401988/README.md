@@ -15,7 +15,7 @@ Approved 29 December 2026, revision #20.
 
 | file | content |
 | --- | --- |
-| [A401988.txt](A401988.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [A401988.txt](A401988.txt) | the full entry text as published, with the data on one `%S` line and without the keywords `new` and `changed` |
 | [b401988.txt](b401988.txt) | $n = 0, \dots, 37$, printed alike by the generators [`b401988.rs`](b401988.rs), [`b401988.py`](b401988.py) and [`b401988.js`](b401988.js); identical to the b-file the OEIS installed on 23 November 2026; its terms up to $n = 11$ are checked against [`spec/cases/any-lattice-rectangle-modular.json`](../../spec/cases/any-lattice-rectangle-modular.json) |
 | [A401988.gp](A401988.gp) | the program of the `%o` lines |
 | [b401988.rs](b401988.rs) | the generator of the b-file in Rust |

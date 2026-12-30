@@ -14,7 +14,7 @@ Approved 1 December 2026, revision #8.
 
 | file | content |
 | --- | --- |
-| [A402693.txt](A402693.txt) | the full entry text as published, with the data on one `%S` line and without the keyword `new` |
+| [A402693.txt](A402693.txt) | the full entry text as published, with the data on one `%S` line and without the keywords `new` and `changed` |
 | [b402693.txt](b402693.txt) | $n = 0, \dots, 36$, printed alike by the generators [`b402693.rs`](b402693.rs), [`b402693.py`](b402693.py) and [`b402693.js`](b402693.js); identical to the b-file the OEIS installed on 1 December 2026; its terms up to $n = 10$ are checked against [`spec/cases/any-lattice-cylinder-torus-modular.json`](../../spec/cases/any-lattice-cylinder-torus-modular.json) and [`spec/cases/any-lattice-cylinder-torus-polynomial-modular.json`](../../spec/cases/any-lattice-cylinder-torus-polynomial-modular.json) |
 | [A402693.gp](A402693.gp) | the program of the `%o` lines |
 | [b402693.rs](b402693.rs) | the generator of the b-file in Rust |
