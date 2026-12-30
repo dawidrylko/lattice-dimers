@@ -1198,6 +1198,12 @@ const ACCEPTED = [
     match: '63221268292096,156076459931488',
     reason: `${APPROVED_AS_IS} (#8, Sean A. Irvine, 2026-12-09), after he appended the first five terms of row 5 in #7`,
   },
+  {
+    entry: 'A403080',
+    rule: 'line-period',
+    match: 'true for n <= 10. [See Yang (2026)',
+    reason: `${APPROVED_AS_IS} (#15, Sean A. Irvine, 2026-12-23), after another contributor appended a signed note in brackets to the line in #10`,
+  },
 ];
 
 function leadingPeople(authors) {
