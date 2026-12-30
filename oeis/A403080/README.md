@@ -8,9 +8,9 @@
 
 ## Status
 
-Approved 9 December 2026, revision #9.
+Approved 23 December 2026, revision #15.
 
-Revision #6 submits the entry. On review an editor extended the data with the first five terms of row 5, taken from the b-file (revision #7), and approved it (revision #8). The b-file was uploaded as `b403080_1.txt` and installed as `b403080.txt` on approval (revision #9).
+Revision #6 submits the entry. On review an editor extended the data with the first five terms of row 5, taken from the b-file (revision #7), and approved it (revision #8). The b-file was uploaded as `b403080_1.txt` and installed as `b403080.txt` on approval (revision #9). Revisions #10 to #15 are an edit by another contributor: a link and a note on the `%F` line of the conjecture. The Claims section below lists only the evidence of this repository.
 
 ## Files
 
